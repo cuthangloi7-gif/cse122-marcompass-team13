@@ -1,0 +1,511 @@
+/* ==========================================================================
+   MarCompass – Responsive (SV1)
+   Breakpoints: 1199.98px (lg), 991.98px (md), 767.98px (sm), 575.98px (xs)
+   ========================================================================== */
+
+@media (max-width: 1199.98px) {
+  .mc-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mc-flip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mc-campaign-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mc-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mc-timeline {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  }
+
+  .mc-hero-inner {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .mc-navbar-inner {
+    flex-wrap: wrap;
+    min-height: 64px;
+    padding: 0.7rem 0;
+  }
+
+  .mc-nav-toggle {
+    display: inline-flex;
+  }
+
+  .mc-nav-menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid var(--mc-line);
+    border-radius: 18px;
+    box-shadow: var(--mc-shadow);
+    z-index: 1040;
+  }
+
+  .mc-nav-menu.is-open {
+    display: flex;
+  }
+
+  .mc-nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+  }
+
+  .mc-nav-link {
+    padding: 0.65rem 0.9rem;
+    border-radius: 12px;
+  }
+
+  .mc-nav-actions {
+    flex-wrap: wrap;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--mc-line);
+  }
+
+  .mc-user-name {
+    max-width: 200px;
+  }
+
+  .mc-hero {
+    padding: 3.25rem 0 5.5rem;
+  }
+
+  .mc-hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-hero-art {
+    max-width: 330px;
+    margin-top: 0.5rem;
+  }
+
+  .mc-wizard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-guide-card {
+    position: static;
+  }
+
+  .mc-segment-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-persona {
+    position: static;
+  }
+
+  .mc-exercise-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-ex-side {
+    position: static;
+  }
+
+  .mc-ex-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mc-dash-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-journey-board {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-stage {
+    min-height: 0;
+  }
+
+  .mc-stage-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    align-items: start;
+  }
+
+  .mc-mini-journey {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  .mc-stepper .mc-step {
+    flex: 0 0 auto;
+    min-width: 118px;
+  }
+
+  .mc-footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mc-footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .mc-auth-card {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+  }
+
+  .mc-auth-side {
+    padding: 1.9rem;
+    gap: 1.25rem;
+  }
+
+  .mc-auth-side h2 {
+    font-size: 1.45rem;
+  }
+
+  .mc-auth-benefits {
+    display: none;
+  }
+
+  .mc-auth-main {
+    padding: 1.9rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .mc-section {
+    padding: 2.75rem 0;
+  }
+
+  .mc-section-tight {
+    padding: 2.25rem 0;
+  }
+
+  .mc-section-head {
+    margin-bottom: 1.75rem;
+  }
+
+  .mc-stats {
+    margin-top: -2.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mc-feature-grid,
+  .mc-flip-grid,
+  .mc-campaign-grid,
+  .mc-p-grid,
+  .mc-mine-grid,
+  .mc-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-page-head {
+    padding: 2rem 0 1.75rem;
+  }
+
+  .mc-page {
+    padding: 1.5rem 0 2.75rem;
+  }
+
+  .mc-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mc-search {
+    max-width: none;
+    flex-basis: auto;
+  }
+
+  .mc-cta-band {
+    padding: 1.75rem;
+    border-radius: 22px;
+  }
+
+  .mc-banner {
+    padding: 1.35rem;
+    gap: 1rem;
+    border-radius: 20px;
+  }
+
+  .mc-banner-emoji {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    font-size: 2rem;
+  }
+
+  .mc-panel {
+    padding: 1.2rem;
+    border-radius: 18px;
+  }
+
+  .mc-editor-card {
+    padding: 1.25rem;
+    border-radius: 18px;
+  }
+
+  .mc-editor-title {
+    font-size: 1.18rem;
+  }
+
+  .mc-ex-detail {
+    padding: 1.25rem;
+    border-radius: 18px;
+  }
+
+  .mc-ex-title {
+    font-size: 1.15rem;
+  }
+
+  .mc-persona {
+    padding: 1.2rem;
+    border-radius: 18px;
+  }
+
+  .mc-map-card {
+    padding: 1rem 0.85rem 0.75rem;
+    border-radius: 18px;
+  }
+
+  .mc-ex-side-head {
+    align-items: center;
+  }
+
+  .mc-ex-list {
+    display: flex;
+    flex-direction: row;
+    gap: 0.6rem;
+    overflow-x: auto;
+    padding: 0.15rem 0.15rem 0.5rem;
+    margin-inline: -0.15rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mc-ex-item {
+    min-width: 232px;
+    max-width: 260px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  .mc-table {
+    min-width: 560px;
+  }
+
+  .mc-journey-toolbar {
+    padding: 0.9rem;
+  }
+
+  .mc-wizard-actions {
+    align-items: stretch;
+  }
+
+  .mc-wizard-actions-right {
+    margin-left: 0;
+  }
+
+  .mc-guide-card {
+    padding: 1.2rem;
+  }
+
+  .mc-dialog.mc-dialog,
+  .mc-dialog.mc-dialog-lg {
+    width: calc(100vw - 1.5rem);
+    max-width: calc(100vw - 1.5rem);
+    --bs-dialog-margin: 0.75rem;
+  }
+
+  .mc-dialog .dialog-body {
+    padding: 1rem 1.15rem;
+  }
+
+  .mc-dialog .dialog-header {
+    padding: 1rem 1.15rem;
+  }
+
+  .mc-dialog .dialog-footer {
+    padding: 0.9rem 1.15rem;
+  }
+
+  .mc-toast-stack {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    max-width: none;
+  }
+
+  .mc-check-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-footer {
+    margin-top: 2.5rem;
+  }
+
+  .mc-footer-inner {
+    padding: 2.25rem 0 1.5rem;
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .mc-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-stat {
+    padding: 1.05rem 1.15rem;
+  }
+
+  .mc-kpi-grid {
+    gap: 0.75rem;
+  }
+
+  .mc-kpi {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .mc-kpi-value {
+    font-size: 1.5rem;
+  }
+
+  .mc-kpi-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .mc-kpi-label {
+    font-size: 0.78rem;
+  }
+
+  .mc-topic-emoji {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .mc-mastery-row {
+    grid-template-columns: 104px minmax(0, 1fr) 40px;
+    gap: 0.55rem;
+  }
+
+  .mc-score-row {
+    grid-template-columns: 112px minmax(0, 1fr) 42px;
+    gap: 0.55rem;
+  }
+
+  .mc-hero {
+    padding: 2.5rem 0 5rem;
+  }
+
+  .mc-hero-actions .mc-btn {
+    flex: 1 1 auto;
+  }
+
+  .mc-hero-art {
+    max-width: 270px;
+  }
+
+  .mc-orbit-chip {
+    padding: 0.4rem 0.68rem;
+    font-size: 0.76rem;
+  }
+
+  .mc-compass-core span {
+    font-size: 1.7rem;
+  }
+
+  .mc-compass-core small {
+    font-size: 0.6rem;
+  }
+
+  .mc-auth {
+    padding: 1.25rem 0 2.5rem;
+  }
+
+  .mc-auth-side,
+  .mc-auth-main {
+    padding: 1.35rem;
+  }
+
+  .mc-auth-card {
+    border-radius: 22px;
+  }
+
+  .mc-demo-btn {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+
+  .mc-demo-go {
+    margin-left: auto;
+  }
+
+  .mc-persona-stats {
+    gap: 0.4rem;
+  }
+
+  .mc-persona-stat b {
+    font-size: 0.82rem;
+  }
+
+  .mc-welcome-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    font-size: 1.05rem;
+  }
+
+  .mc-check-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-footer-brand {
+    grid-column: auto;
+  }
+
+  .mc-flip {
+    height: 480px;
+  }
+
+  .mc-mini-progress {
+    gap: 0.3rem;
+  }
+
+  .mc-answer-block {
+    padding: 0.95rem;
+  }
+
+  .mc-score-banner {
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+  }
+
+  .mc-summary-grid {
+    gap: 0.75rem;
+  }
+
+  .mc-form-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -73,7 +73,9 @@ Trang đăng nhập có nút đăng nhập nhanh cho 2 tài khoản sinh viên d
 ├── docs/
 │   ├── screen-list.md             # Danh sách màn hình & trạng thái
 │   └── ai-usage-report.md         # Khai báo sử dụng AI
-└── design/figma-link.txt          # Link thiết kế (Figma/Canva) — SV1 cập nhật
+└── design/
+    ├── figma-link.txt             # Link thiết kế (Figma/Canva) — SV1 cập nhật
+    └── mockup-outline.md          # Đề cương bố cục để vẽ mockup 8 màn hình
 ```
 
 ## 5. Màn hình (phạm vi SV1 — Khách & Sinh viên)
@@ -114,6 +116,7 @@ Chi tiết từng màn hình xem tại [docs/screen-list.md](docs/screen-list.md
 
 - [docs/screen-list.md](docs/screen-list.md) — danh sách màn hình, luồng và trạng thái.
 - [docs/ai-usage-report.md](docs/ai-usage-report.md) — khai báo minh bạch việc sử dụng AI khi xây dựng.
+- [design/mockup-outline.md](design/mockup-outline.md) — đề cương bố cục, màu sắc, chữ và trạng thái để vẽ mockup Figma/Canva.
 - [design/figma-link.txt](design/figma-link.txt) — nơi cập nhật link Figma/Canva và video demo.
 
 ## 9. Việc còn lại của SV1

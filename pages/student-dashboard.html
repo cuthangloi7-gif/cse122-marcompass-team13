@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard sinh viên | MarCompass</title>
+  <meta name="description" content="Dashboard học tập của sinh viên MarCompass: tiến độ theo chương, điểm trung bình, mức thành thạo 4P, bài nộp gần đây và chiến dịch của bạn.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div id="mc-header"></div>
+
+  <main>
+    <section class="mc-page-head">
+      <div class="container">
+        <div class="mc-page-head-row">
+          <div class="mc-welcome">
+            <div class="mc-welcome-avatar" id="dashAvatar" aria-hidden="true">–</div>
+            <div>
+              <span class="mc-eyebrow">Dashboard sinh viên</span>
+              <h1 class="mc-page-title" id="dashGreeting">Xin chào!</h1>
+              <p class="mc-page-desc" id="dashSub">Đang tải dữ liệu học tập…</p>
+            </div>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <a class="mc-btn mc-btn-primary" href="student-campaign-sim.html">+ Xây chiến dịch 4P</a>
+            <a class="mc-btn mc-btn-outline" href="student-exercise.html">Làm bài tập</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mc-page">
+      <div class="container" id="dashContent" aria-live="polite">
+        <div class="mc-kpi-grid">
+          <div class="mc-skeleton" style="height: 132px; border-radius: 20px;"></div>
+          <div class="mc-skeleton" style="height: 132px; border-radius: 20px;"></div>
+          <div class="mc-skeleton" style="height: 132px; border-radius: 20px;"></div>
+          <div class="mc-skeleton" style="height: 132px; border-radius: 20px;"></div>
+        </div>
+        <div class="mc-dash-grid">
+          <div class="mc-dash-col">
+            <div class="mc-skeleton" style="height: 320px; border-radius: 22px;"></div>
+            <div class="mc-skeleton" style="height: 240px; border-radius: 22px;"></div>
+          </div>
+          <div class="mc-dash-col">
+            <div class="mc-skeleton" style="height: 280px; border-radius: 22px;"></div>
+            <div class="mc-skeleton" style="height: 190px; border-radius: 22px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="mc-footer"></div>
+
+  <script type="module" src="../js/modules/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+MarCompass - BTL-13 - Nhom 13 - LINK THIET KE (SV1 cap nhat)
+
+Link Figma/Canva (mockup 8 man hinh Khach + Sinh vien):
+  - Chua co -> SV1 tu thiet ke va dan link vao day.
+    Vi du: https://www.figma.com/design/...  hoac  https://www.canva.com/design/...
+
+Link video demo OBS (luong Khach + Sinh vien):
+  - Chua co -> SV1 quay video va dan link (Google Drive / YouTube unlisted) vao day.
+
+Ghi chu: 8 man hinh can mockup:
+  1. Trang chu (index.html)
+  2. Case study / Thu vien chien dich (pages/visitor-campaign-gallery.html)
+  3. Mo phong 4P xem truoc (pages/visitor-sim-preview.html)
+  4. Dang nhap (pages/login.html)
+  5. Dashboard sinh vien (pages/student-dashboard.html)
+  6. Studio 4P (pages/student-campaign-sim.html)
+  7. Customer Journey (pages/student-journey.html)
+  8. Ban do phan khuc (pages/student-segment.html) + Bai tap (pages/student-exercise.html)

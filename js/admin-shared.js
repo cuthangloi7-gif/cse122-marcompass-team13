@@ -1,17 +1,13 @@
-import { escapeHtml, icon, initials, pageUrl, qsa, showToast } from "./main.js";
+import { escapeHtml, icon, initials, pageUrl, qsa, showToast, ROLE_LABELS, roleLabel } from "./main.js";
+
+export { ROLE_LABELS, roleLabel };
 
 /* ==========================================================================
    MarCompass – Tầng dùng riêng cho khu vực Quản trị viên (SV3)
-   Không sửa js/api.js hay js/main.js của SV1; chỉ bổ sung helper.
+   Không sửa js/api.js của SV1; nhãn vai trò lấy thẳng từ js/main.js.
    ========================================================================== */
 
 export const ADMIN_HOME = "admin-dashboard.html";
-
-export const ROLE_LABELS = {
-  student: "Sinh viên",
-  teacher: "Giảng viên",
-  admin: "Quản trị viên"
-};
 
 export const ROLE_TONE = {
   student: "primary",
@@ -34,10 +30,6 @@ export const CAMPAIGN_TONE = {
 
 export function userStatus(user) {
   return user && user.status === "locked" ? "locked" : "active";
-}
-
-export function roleLabel(role) {
-  return ROLE_LABELS[role] || role || "Không rõ";
 }
 
 export function statusLabel(status) {

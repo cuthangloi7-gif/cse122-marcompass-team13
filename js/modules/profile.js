@@ -1,4 +1,4 @@
-import { initLayout, pageUrl, escapeHtml, formatDate, initials, showToast } from "../main.js";
+import { initLayout, pageUrl, escapeHtml, formatDate, initials, showToast, ROLE_HOME } from "../main.js";
 import { getSessionUser, list, update } from "../api.js";
 import { validateForm, stateBlock, roleLabel, tag, userStatus } from "../admin-shared.js";
 import { applyPrefs, accountSubnav } from "../account-shared.js";
@@ -7,12 +7,6 @@ applyPrefs();
 
 const user = initLayout({ active: "", requireAuth: true });
 if (!user) throw new Error("redirect");
-
-const ROLE_HOME = {
-  admin: "admin-dashboard.html",
-  teacher: "teacher-dashboard.html",
-  student: "student-dashboard.html"
-};
 
 document.querySelector("[data-mc-subnav]").innerHTML = accountSubnav("profile");
 const homeLink = document.querySelector("[data-mc-home]");

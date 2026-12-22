@@ -1,16 +1,10 @@
-import { initLayout, escapeHtml, pageUrl } from "../main.js";
+import { initLayout, escapeHtml, pageUrl, ROLE_HOME } from "../main.js";
 
 /**
  * Dùng chung cho 403.html và 404.html.
  * Hai trang này công khai nên không bật requireAuth.
  */
 const user = initLayout({ active: "" });
-
-const ROLE_HOME = {
-  admin: "admin-dashboard.html",
-  teacher: "teacher-dashboard.html",
-  student: "student-dashboard.html"
-};
 
 const host = document.querySelector("[data-mc-status]");
 const actions = document.querySelector("[data-mc-actions]");

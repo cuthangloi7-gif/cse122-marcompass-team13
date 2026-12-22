@@ -14,7 +14,7 @@ import {
   CAMPAIGN_TONE
 } from "../admin-shared.js";
 
-const user = initLayout({ active: "admin-config", requireAuth: true });
+const user = initLayout({ active: "admin-config", requireAuth: true, role: "admin" });
 if (!user || !requireAdmin(user)) throw new Error("redirect");
 
 const screen = document.getElementById("configScreen");

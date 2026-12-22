@@ -19,7 +19,7 @@ import {
   validateForm
 } from "../admin-shared.js";
 
-const user = initLayout({ active: "admin-user", requireAuth: true });
+const user = initLayout({ active: "admin-user", requireAuth: true, role: "admin" });
 if (!user || !requireAdmin(user)) throw new Error("redirect");
 
 const screen = document.getElementById("userScreen");

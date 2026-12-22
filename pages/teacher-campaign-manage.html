@@ -1,19 +1,40 @@
-﻿<!DOCTYPE html>
-<html lang="vi">
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Quản lý chiến dịch 4P và case study Marketing dành cho giảng viên MarCompass: thêm, sửa, lọc theo ngành và xuất bản case study dùng chung với sinh viên.">
   <title>Quản lý Chiến dịch & Case study — MarCompass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/teacher.css">
   <link rel="stylesheet" href="../css/teacher-responsive.css">
+  <script src="../js/teacher-auth.js"></script>
 </head>
 <body>
+  <noscript>
+    <p class="mc-noscript">MarCompass cần JavaScript để dựng menu, nội dung và các thao tác trên trang. Vui lòng bật JavaScript trong trình duyệt rồi tải lại trang này.</p>
+  </noscript>
   <div class="app-layout">
     <aside class="sidebar" id="sidebar"></aside>
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
     <div class="main-area">
-      <header class="topbar" id="topbar"></header>
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggleBtn" aria-label="Mở menu">☰</button>
+          <div>
+            <h1 id="topbarTitle">Quản lý chiến dịch &amp; Case study</h1>
+            <div class="topbar-sub" id="topbarSub">Tạo, sửa, xem cấu trúc 4P và lưu trữ các chiến dịch marketing mẫu</div>
+          </div>
+        </div>
+        <div class="actions-group" id="topbarActions">
+          <a href="teacher-analysis.html" class="btn btn-outline btn-sm">Xem phân tích lớp</a>
+        </div>
+      </header>
 
       <main class="page-content">
         <section class="card">

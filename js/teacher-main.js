@@ -32,12 +32,14 @@
         `
       ).join("");
 
+      const teacher = window.MC_TEACHER_USER || { name: "Giảng viên" };
+
       sidebar.innerHTML = `
         <div class="brand">
           <div class="brand-logo">MC</div>
           <div>
             <div class="brand-title">MarCompass</div>
-            <div class="brand-sub">Giảng viên · SV2</div>
+            <div class="brand-sub">Khu giảng viên</div>
           </div>
         </div>
         <ul class="nav-list">${linksHtml}</ul>
@@ -46,9 +48,20 @@
           <button type="button" class="btn btn-outline btn-sm" id="resetDemoBtn" style="color:#fff;background:transparent;border-color:rgba(255,255,255,0.25);">
             Khôi phục dữ liệu mẫu
           </button>
-          <div>GV: ThS. Hoàng Lan Phương</div>
+          <button type="button" class="btn btn-outline btn-sm" id="teacherLogoutBtn" style="color:#fff;background:transparent;border-color:rgba(255,255,255,0.25);">
+            Đăng xuất
+          </button>
+          <div>GV: ${escapeHtml(teacher.name)}</div>
         </div>
       `;
+
+      const logoutBtn = document.getElementById("teacherLogoutBtn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          localStorage.removeItem("marcompass_session_v1");
+          location.href = "../index.html?logout=1";
+        });
+      }
 
       const resetBtn = document.getElementById("resetDemoBtn");
       if (resetBtn) {
@@ -61,20 +74,12 @@
       }
     }
 
-    if (topbar) {
-      topbar.innerHTML = `
-        <div class="topbar-left">
-          <button type="button" class="menu-toggle" id="menuToggleBtn" aria-label="Mở menu">☰</button>
-          <div>
-            <h1>${escapeHtml(pageTitle)}</h1>
-            <div class="topbar-sub">${escapeHtml(pageSubtitle || "")}</div>
-          </div>
-        </div>
-        <div class="actions-group">
-          <a href="teacher-analysis.html" class="btn btn-outline btn-sm">Xem phân tích lớp</a>
-        </div>
-      `;
-    }
+    // <h1>, phụ đề và nút menu đã nằm sẵn trong HTML của từng trang để trang
+    // vẫn đúng thứ tự heading khi JavaScript chưa chạy; ở đây chỉ đồng bộ chữ.
+    const titleEl = topbar && topbar.querySelector("#topbarTitle");
+    const subEl = topbar && topbar.querySelector("#topbarSub");
+    if (titleEl) titleEl.textContent = pageTitle;
+    if (subEl) subEl.textContent = pageSubtitle || "";
 
     const toggleBtn = document.getElementById("menuToggleBtn");
     if (toggleBtn && sidebar && backdrop) {
@@ -119,6 +124,8 @@
       container = document.createElement("div");
       container.id = "toastContainer";
       container.className = "toast-container";
+      container.setAttribute("role", "status");
+      container.setAttribute("aria-live", "polite");
       document.body.appendChild(container);
     }
     const toast = document.createElement("div");
@@ -140,15 +147,47 @@
     container.innerHTML = `<div class="state-box error"><strong>Có lỗi xảy ra</strong>${escapeHtml(text)}</div>`;
   }
 
+  const FOCUSABLE =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  let modalReturnFocus = null;
+
   function openModal(id) {
     const el = document.getElementById(id);
-    if (el) el.classList.add("open");
+    if (!el) return;
+    modalReturnFocus = document.activeElement;
+    el.classList.add("open");
+    const first = el.querySelectorAll(FOCUSABLE)[0];
+    if (first) first.focus();
   }
 
   function closeModal(id) {
     const el = document.getElementById(id);
-    if (el) el.classList.remove("open");
+    if (!el) return;
+    el.classList.remove("open");
+    if (modalReturnFocus && modalReturnFocus.isConnected) modalReturnFocus.focus();
+    modalReturnFocus = null;
   }
+
+  document.addEventListener("keydown", (event) => {
+    const open = document.querySelector(".modal-backdrop.open");
+    if (!open) return;
+    if (event.key === "Escape") {
+      closeModal(open.id);
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items = Array.from(open.querySelectorAll(FOCUSABLE)).filter((el) => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
 
   // Xoa het thong bao loi cu trong form
   function clearFormErrors(form) {

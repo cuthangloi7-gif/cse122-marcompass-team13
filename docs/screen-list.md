@@ -52,3 +52,28 @@ Cập nhật: 21/12/2026 · Phụ trách đợt này: SV1 (Khách + Sinh viên +
 
 > Khu vực quản trị chỉ truy cập được bằng tài khoản `admin@e.tlu.edu.vn` (mật khẩu `123456`). Vai trò khác bị chuyển hướng sang `pages/403.html`.
 
+
+## 5. Màn hình dùng chung do SV3 bổ sung (mục "Màn hình dùng chung" của đề bài)
+
+Đề bài liệt kê `index.html, login.html, register.html, forgot-password.html, profile.html, settings.html, notifications.html, 403.html, 404.html (xem xét trong bảng kiểm kê)`. SV1 đã làm `index.html` và `login.html`, SV3 đã làm `403.html`/`404.html`; năm màn còn lại được bổ sung đợt này để nghiệp vụ chạy từ đầu đến cuối và điều hướng không đứt.
+
+| # | Màn hình | File | Vai trò | Trạng thái | Chức năng chính | Dữ liệu dùng |
+|---|---|---|---|---|---|---|
+| 15 | Đăng ký | `pages/register.html` | Khách | Hoàn thành | Validate họ tên ≥ 4 ký tự, email đúng định dạng và chưa tồn tại, mật khẩu ≥ 6 và nhập lại khớp, MSSV 8–12 chữ số và chưa trùng, lớp bắt buộc với sinh viên; chọn vai trò tự ẩn/hiện trường riêng; chặn submit khi đang gửi; trạng thái thành công kèm nút tới trang đăng nhập | `users` |
+| 16 | Quên mật khẩu | `pages/forgot-password.html` | Khách | Hoàn thành | Luồng 3 bước có thanh tiến trình: nhập email (báo lỗi nếu không có trong kho) → nhận mã giả lập 6 số hiển thị tại chỗ, hết hạn 5 phút, gửi lại được → đặt mật khẩu mới có thước đo độ mạnh 5 mức; ghi ngược `password` vào `users` | `users` |
+| 17 | Hồ sơ của tôi | `pages/profile.html` | Dùng chung | Hoàn thành | Thẻ danh tính đọc từ phiên đăng nhập, bảng thông tin theo vai trò, sửa họ tên/MSSV/lớp hoặc bộ môn/lớp phụ trách, đổi mật khẩu có kiểm tra mật khẩu hiện tại, mục hoạt động tổng hợp chiến dịch tự tạo và bài đã nộp, điều hướng "Về Dashboard" đúng vai trò | `users`, `campaigns`, `submissions`, `exercises` |
+| 18 | Cài đặt | `pages/settings.html` | Dùng chung | Hoàn thành | Ba nhóm tuỳ chọn lưu trong `marcompass_prefs_v1`: chế độ Sáng/Tối/Theo hệ thống, bốn màu nhấn đổi token `--mc-primary` + gradient, hiệu ứng chuyển động đầy đủ/giảm thiểu; bật tắt bản tin tóm tắt; bảng liệt kê dung lượng từng khoá localStorage; checklist khả năng tiếp cận | session, `localStorage` |
+| 19 | Thông báo | `pages/notifications.html` | Dùng chung | Hoàn thành | Danh sách **suy ra từ dữ liệu thật** theo vai trò (bài đã chấm/còn chờ/bị từ chối, chiến dịch nháp, bài sắp đến hạn, case chờ duyệt, tài khoản bị khoá, bản ghi thiếu `status`), 5 chip lọc kèm số đếm, đánh dấu từng cái hoặc tất cả đã đọc lưu vào `marcompass_read_notif_v1`, trạng thái rỗng và lỗi có nút thử lại | `users`, `campaigns`, `exercises`, `submissions`, `courses` |
+
+### Thay đổi tích hợp đợt này
+
+| File | Thay đổi | Lý do |
+|---|---|---|
+| `js/main.js` | Gọi `applyPrefs()` và `paintNotifBadge(user)` trong `initLayout`; biến chip tên người dùng thành liên kết tới `profile.html`; thêm chuông thông báo có huy hiệu số chưa đọc; thêm cột "Tài khoản" ở footer | Năm màn dùng chung phải tới được từ mọi trang; tuỳ chọn giao diện cần áp dụng toàn dự án chứ không riêng trang của SV3 |
+| `pages/login.html` | Thêm dòng liên kết "Đăng ký" và "Quên mật khẩu" dưới form | Khách không có tài khoản từng bị kẹt ở trang đăng nhập |
+| `js/account-shared.js` | Tệp mới: lưu/đọc tuỳ chọn, sinh CSS theme động, dựng danh sách thông báo, subnav khu tài khoản | Không sửa `css/style.css` của SV1; theme nạp qua `<style id="mc-theme-style">` nên có tác dụng trên mọi trang đã dùng `main.js` |
+| `css/account.css` | Tệp mới: bố cục đăng ký/hồ sơ/cài đặt/thông báo, bước tiến trình, chuông và huy hiệu, skeleton riêng | Theo tiền lệ `css/admin.css`, tránh xung đột khi merge |
+
+### Ảnh chụp kiểm chứng
+
+`design/screenshots/`: `sv3-register-desktop.png`, `sv3-profile-desktop.png`, `sv3-settings-desktop.png` (teal), `sv3-notifications-desktop.png`, `sv3-settings-mobile.png`, và `sv3-student-dashboard-dark.png` — ảnh cuối chứng minh chế độ tối áp dụng cả trên màn hình của SV1.

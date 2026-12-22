@@ -15,7 +15,9 @@ MarCompass là nền tảng web mô phỏng quá trình học Marketing thực h
 
 ## 2. Chạy thử dự án
 
-Dự án dùng ES Modules nên cần chạy qua HTTP server (không mở trực tiếp `file://`):
+**Link demo trực tuyến (gửi giảng viên):** https://marcompass-team13-ueck89x6ow9.qoder.website — bản phát hành công khai từ nhánh `main`, truy cập không cần đăng nhập Qoder; đăng nhập vào web bằng các tài khoản demo ở mục 3. Đã kiểm tra trên bản phát hành: luồng đăng nhập sinh viên vào đúng `student-dashboard.html`, giảng viên và quản trị viên vào đúng khu của mình, và 24 trang không tràn ngang ở 375px.
+
+Chạy cục bộ: dự án dùng ES Modules nên cần chạy qua HTTP server (không mở trực tiếp `file://`):
 
 ```bash
 # Cách 1: Node

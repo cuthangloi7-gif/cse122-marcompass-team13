@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cài đặt hệ thống | MarCompass</title>
+  <meta name="description" content="Tuỳ chọn giao diện MarCompass: chế độ sáng/tối, màu nhấn, giảm hiệu ứng chuyển động và bản tin học tập.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/account.css">
+</head>
+<body>
+  <div id="mc-header"></div>
+  <main>
+    <section class="mc-page mc-account-page">
+      <div class="container">
+        <header class="mc-page-head">
+          <div>
+            <p class="mc-eyebrow">Khu vực dùng chung</p>
+            <h1>Cài đặt</h1>
+            <p>Tuỳ chọn áp dụng cho toàn bộ dự án và được lưu riêng, không đụng vào dữ liệu nghiệp vụ.</p>
+          </div>
+          <button type="button" class="mc-btn mc-btn-outline" data-mc-reset-prefs>Khôi phục mặc định</button>
+        </header>
+        <div data-mc-subnav></div>
+
+        <div class="mc-admin-grid">
+          <section class="mc-card mc-card-pad" aria-labelledby="mcThemeTitle">
+            <h2 id="mcThemeTitle">Chế độ hiển thị</h2>
+            <p class="mc-muted">Kiểm soát thuộc tính <code>data-mc-theme</code> và <code>data-bs-theme</code> của tài liệu.</p>
+            <div class="mc-choice" role="radiogroup" aria-label="Chế độ hiển thị" data-mc-pref="theme"></div>
+          </section>
+
+          <section class="mc-card mc-card-pad" aria-labelledby="mcAccentTitle">
+            <h2 id="mcAccentTitle">Màu nhấn</h2>
+            <p class="mc-muted">Đổi bộ token <code>--mc-primary</code> và gradient thương hiệu.</p>
+            <div class="mc-choice" role="radiogroup" aria-label="Màu nhấn" data-mc-pref="accent"></div>
+            <div class="mc-accent-preview" aria-hidden="true" data-mc-preview>
+              <span class="mc-btn mc-btn-primary mc-btn-sm">Nút chính</span>
+              <span class="mc-chip is-active">Chip đang chọn</span>
+              <span class="mc-bar" style="--mc-w:64%"><span class="mc-bar-fill"></span></span>
+            </div>
+          </section>
+
+          <section class="mc-card mc-card-pad" aria-labelledby="mcMotionTitle">
+            <h2 id="mcMotionTitle">Hiệu ứng chuyển động</h2>
+            <p class="mc-muted">Tắt animation giúp trang ổn định hơn khi quay video hướng dẫn.</p>
+            <div class="mc-choice" role="radiogroup" aria-label="Hiệu ứng chuyển động" data-mc-pref="motion"></div>
+            <div class="mc-motion-demo" aria-hidden="true"><span class="mc-motion-dot"></span></div>
+          </section>
+
+          <section class="mc-card mc-card-pad" aria-labelledby="mcDigestTitle">
+            <h2 id="mcDigestTitle">Thông báo</h2>
+            <p class="mc-muted">Chọn loại thông báo xuất hiện trên trang Thông báo của bạn.</p>
+            <label class="mc-switch-row">
+              <input type="checkbox" data-mc-pref-toggle="digest">
+              <span>Thêm bản tin tóm tắt tài khoản vào danh sách thông báo</span>
+            </label>
+            <div data-mc-digest-state aria-live="polite"></div>
+          </section>
+
+          <section class="mc-card mc-card-pad mc-settings-table" aria-labelledby="mcInfoTitle">
+            <h2 id="mcInfoTitle">Thông tin lưu trữ</h2>
+            <dl class="mc-dl" data-mc-storage aria-live="polite">
+              <div class="mc-skeleton mc-skeleton--rows"></div>
+            </dl>
+          </section>
+
+          <section class="mc-card mc-card-pad" aria-labelledby="mcA11yTitle">
+            <h2 id="mcA11yTitle">Khả năng tiếp cận</h2>
+            <ul class="mc-check-list" data-mc-a11y></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="mc-footer"></div>
+  <script type="module" src="../js/modules/settings.js"></script>
+</body>
+</html>

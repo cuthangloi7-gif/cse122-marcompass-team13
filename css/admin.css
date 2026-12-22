@@ -99,6 +99,7 @@
 }
 
 .mc-bar-fill {
+  display: block;
   height: 100%;
   width: 0;
   border-radius: 999px;
@@ -106,6 +107,7 @@
   transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.mc-bar-fill.mc-tone-primary { background: var(--mc-primary); }
 .mc-bar-fill.mc-tone-success { background: #10b981; }
 .mc-bar-fill.mc-tone-warning { background: #f59e0b; }
 .mc-bar-fill.mc-tone-danger { background: #f43f5e; }

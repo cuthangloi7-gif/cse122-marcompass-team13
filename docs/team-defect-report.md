@@ -60,6 +60,9 @@ location.href = redirectTarget !== fallback ? redirectTarget : pageUrl(HOME[user
 
 Giữ nguyên thông báo soft-fail **chỉ khi** file đích không tồn tại (kiểm tra bằng `fetch(href, { method: "HEAD" })`), để nhánh chưa merge vẫn chạy được.
 
+> ✅ **SV3 đã làm sẵn** — commit `7c4c11e` trên `feature/sv3-quan-tri-vien`: `js/main.js` thêm `resolveRoleHome()` (HEAD-check, soft-fail về `profile.html`) và `initLayout({ role })` tự suy ra vai trò từ tên trang (`student-*`, `teacher-*`, `admin-*`); `js/modules/login.js` bỏ hẳn nhánh `logout()`; `pages/login.html` liệt kê 4 tài khoản demo theo vai trò. Đã test trên trình duyệt: admin vào thẳng `admin-dashboard.html`, giáo viên chưa có trang vẫn nhận được cảnh báo + vào `profile.html`, sinh viên giữ nguyên luồng cũ, 0 lỗi console.
+> **Việc còn lại của SV1:** *review* cách này và dùng chung `ROLE_HOME`/`ROLE_LABELS` ở `js/main.js` — đừng viết router thứ hai song song, kẻo khi merge có hai nguồn sự thật. Mục A2, A3 vẫn thuộc SV1.
+
 ### A2. 🟠 `css/style.css` khoá màu trắng, không có nền tối
 
 3983 dòng, **38 chỗ** `background: #fff` viết cứng trong `.mc-card`, `.mc-chip`, `.mc-panel`…, và **0 khối `@media (prefers-color-scheme: dark)`**.
@@ -170,11 +173,12 @@ Dòng 1 của `pages/teacher-dashboard.html` là `U+FEFF` trước `<!DOCTYPE>`.
 3. **Trello**: import `docs/trello-board.csv` (38 card, 5 list theo đúng đề cương).
 4. **OBS**: mỗi SV ít nhất 1 video; kịch bản phần SV3 ở `docs/sv3-obs-video-outline.md`.
 5. SV3 còn 4 nhánh local cũ (`dev fff3a8e`, `main 7c6b02e`, `docs/team-13-identity 315f108`, `feature/sv3-admin-screens c63213a`) — chưa xoá vì có commit chưa đẩy lên `origin`.
+6. Trạng thái nhánh SV3 hôm nay: `feature/sv3-quan-tri-vien` local = `a689716` + commit docs tiếp theo, **ahead of origin 3–4 commit** vì terminal hiện tại không lấy được credential HTTPS (`could not read Username for 'https://github.com'`). Cần chạy `git push origin feature/sv3-quan-tri-vien` từ terminal có GCM hoặc cấp lại prompt.
 
 ---
 
 ## D. Tóm tắt gửi từng người
 
-**Gửi SV1:** "Sửa `js/modules/login.js:124` — bỏ đoạn logout khi `role !== 'student'`, thay bằng role router trỏ `teacher-dashboard.html` / `admin-dashboard.html`, và thêm 2 trang đó vào whitelist `safeRedirect` ở dòng 7. Không có cái này thì tụi em không quay được luồng giảng viên/quản trị. Ngoài ra đổi `#fff` thành `var(--mc-surface)` trong `css/style.css` (38 chỗ) và thêm `<noscript>`."
+**Gửi SV1:** "Anh/chị ơi, chỗ `js/modules/login.js:124` logout khi `role !== 'student'` đã được SV3 sửa trên nhánh `feature/sv3-quan-tri-vien` (commit `7c4c11e`) bằng `resolveRoleHome()` + guard vai trò trong `initLayout`. nhờ anh/chị review helper đó trong PR #3 và **không viết router thứ hai** ở login.js; ROLE_HOME/ROLE_LABELS giờ lấy từ `js/main.js`. Còn hai việc thuộc nhánh SV1: đổi 38 chỗ `background:#fff` thành `var(--mc-surface)` trong `css/style.css` (SV3 đang phải override tạm để có nền tối), và thêm `<noscript>` vào 8 trang."
 
 **Gửi SV2:** "Nhánh giảng viên đang là web riêng. 3 thứ phải làm: (1) nạp `css/style.css` + `js/main.js` + `js/api.js` và dùng `initLayout({requireAuth:true, role:'teacher'})` — hiện mở thẳng URL là vào được vì không có cổng đăng nhập; (2) bỏ `marcompass_sv2_db_v1`, chuyển sang `js/api.js` để dữ liệu chung với SV1, vì dashboard quản trị đang không thấy bài nộp; (3) thêm `<h1>`, favicon, `meta description`, ESC/focus-trap cho modal, sửa tên tác giả commit từ `SV2` thành họ tên. Chi tiết từng dòng ở `docs/team-defect-report.md` mục B."

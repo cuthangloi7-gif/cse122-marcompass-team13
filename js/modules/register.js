@@ -1,4 +1,4 @@
-import { initLayout, pageUrl, escapeHtml, showToast } from "../main.js";
+import { initLayout, pageUrl, escapeHtml, showToast, resolveRoleHome } from "../main.js";
 import { list, create } from "../api.js";
 import { validateForm, stateBlock, ROLE_LABELS } from "../admin-shared.js";
 import { applyPrefs } from "../account-shared.js";
@@ -7,7 +7,7 @@ applyPrefs();
 
 const user = initLayout({ active: "" });
 if (user) {
-  location.replace(pageUrl(user.role === "admin" ? "admin-dashboard.html" : user.role === "teacher" ? "teacher-dashboard.html" : "student-dashboard.html"));
+  resolveRoleHome(user).then((home) => location.replace(home));
   throw new Error("redirect");
 }
 

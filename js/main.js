@@ -101,7 +101,32 @@ const NAV_ADMIN = [
   { id: "admin-config", label: "Case study & cấu hình", href: pageUrl("admin-config.html") }
 ];
 
-const ROLE_HOME = {
+export const ROLE_LABELS = {
+  student: "Sinh viên",
+  teacher: "Giảng viên",
+  admin: "Quản trị viên"
+};
+
+export function roleLabel(role) {
+  return ROLE_LABELS[role] || role || "Không rõ";
+}
+
+/**
+ * Đích sau đăng nhập theo vai trò. Nhánh chưa merge khu Giảng viên/Quản trị
+ * sẽ trả về trang Hồ sơ thay vì dẫn người dùng vào trang 404.
+ */
+export async function resolveRoleHome(user) {
+  const home = pageUrl(ROLE_HOME[user.role] || ROLE_HOME.student);
+  if (home === pageUrl(ROLE_HOME.student)) return home;
+  const available = await fetch(home, { method: "HEAD" })
+    .then((res) => res.ok)
+    .catch(() => false);
+  if (available) return home;
+  showToast(`Đăng nhập thành công nhưng khu vực ${roleLabel(user.role)} chưa có trên nhánh này. Mời bạn xem Hồ sơ trong khi chờ nhánh đó được merge.`, "warning", "Trang chưa sẵn sàng");
+  return pageUrl("profile.html");
+}
+
+export const ROLE_HOME = {
   admin: "admin-dashboard.html",
   teacher: "teacher-dashboard.html",
   student: "student-dashboard.html"
@@ -233,12 +258,19 @@ export function showToast(message, theme = "success", title = "") {
   setTimeout(close, 4200);
 }
 
-export function initLayout({ active = "", requireAuth = false } = {}) {
+export function initLayout({ active = "", requireAuth = false, role = "" } = {}) {
   applyPrefs();
   const user = getSessionUser();
   if (requireAuth && !user) {
     const next = location.pathname.split("/").pop() + location.search;
     location.replace(`${pageUrl("login.html")}?redirect=${encodeURIComponent(next)}`);
+    return null;
+  }
+  const pageName = location.pathname.split("/").pop() || "";
+  const requiredRole = role || (pageName.startsWith("student-") ? "student" : pageName.startsWith("teacher-") ? "teacher" : pageName.startsWith("admin-") ? "admin" : "");
+  if (requiredRole && user && user.role !== requiredRole) {
+    showToast(`Trang này chỉ dành cho ${roleLabel(requiredRole).toLowerCase()}. Tài khoản của bạn là ${roleLabel(user.role).toLowerCase()}.`, "warning", "Không đủ quyền");
+    location.replace(pageUrl("profile.html"));
     return null;
   }
 

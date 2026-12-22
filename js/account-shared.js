@@ -82,18 +82,6 @@ function themeCss() {
   animation-iteration-count: 1 !important;
   scroll-behavior: auto !important;
 }
-:root[data-mc-theme="dark"] {
-  --mc-ink: #e5e9f2;
-  --mc-ink-soft: #cbd5e1;
-  --mc-muted: #94a3b8;
-  --mc-line: #2b3547;
-  --mc-surface: #131a28;
-  --mc-surface-soft: #0e1420;
-  --mc-bg: #0a0f1a;
-  --mc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
-  --mc-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.75);
-  color-scheme: dark;
-}
 :root[data-mc-theme="dark"] body { background: var(--mc-bg); color: var(--mc-ink); }
 :root[data-mc-theme="dark"] .mc-card,
 :root[data-mc-theme="dark"] .mc-panel,

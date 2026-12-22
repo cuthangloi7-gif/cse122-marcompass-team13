@@ -86,6 +86,37 @@
   --bs-secondary-contrast: #ffffff;
 }
 
+/* ---------- Nền tối ---------- */
+/* Token khai báo thẳng trong CSS để nền tối chạy cả khi chưa nạp JavaScript. */
+:root[data-mc-theme="dark"],
+:root[data-bs-theme="dark"] {
+  --mc-ink: #e5e9f2;
+  --mc-ink-soft: #cbd5e1;
+  --mc-muted: #94a3b8;
+  --mc-line: #2b3547;
+  --mc-surface: #131a28;
+  --mc-surface-soft: #0e1420;
+  --mc-bg: #0a0f1a;
+  --mc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --mc-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.75);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mc-theme]) {
+    --mc-ink: #e5e9f2;
+    --mc-ink-soft: #cbd5e1;
+    --mc-muted: #94a3b8;
+    --mc-line: #2b3547;
+    --mc-surface: #131a28;
+    --mc-surface-soft: #0e1420;
+    --mc-bg: #0a0f1a;
+    --mc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+    --mc-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.75);
+    color-scheme: dark;
+  }
+}
+
 /* ---------- Base ---------- */
 body {
   margin: 0;
@@ -187,7 +218,7 @@ a:hover {
 }
 
 .mc-btn-light {
-  background: #fff;
+  background: var(--mc-surface);
   color: #3730a3;
   box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
 }
@@ -209,7 +240,7 @@ a:hover {
 }
 
 .mc-btn-outline {
-  background: #fff;
+  background: var(--mc-surface);
   color: var(--mc-primary);
   border-color: #c7d2fe;
 }
@@ -439,7 +470,7 @@ a:hover {
   height: 42px;
   border-radius: 11px;
   border: 1px solid var(--mc-line);
-  background: #fff;
+  background: var(--mc-surface);
   color: var(--mc-ink);
   cursor: pointer;
   margin-left: auto;
@@ -759,7 +790,7 @@ a:hover {
 }
 
 .mc-section-alt {
-  background: #fff;
+  background: var(--mc-surface);
   border-block: 1px solid var(--mc-line);
 }
 
@@ -810,7 +841,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 0.95rem;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid rgba(226, 232, 240, 0.9);
   border-radius: 18px;
   padding: 1.25rem 1.35rem;
@@ -860,7 +891,7 @@ a:hover {
   flex-direction: column;
   gap: 0.55rem;
   height: 100%;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-radius: 20px;
   padding: 1.6rem;
@@ -915,7 +946,7 @@ a:hover {
 
 .mc-timeline-item {
   position: relative;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-radius: 18px;
   padding: 1.4rem 1.2rem 1.25rem;
@@ -1010,7 +1041,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-radius: 20px;
   overflow: hidden;
@@ -1174,7 +1205,7 @@ a:hover {
 }
 
 .mc-card {
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-radius: var(--mc-radius);
   box-shadow: var(--mc-shadow-sm);
@@ -1185,7 +1216,7 @@ a:hover {
 }
 
 .mc-panel {
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-radius: 22px;
   padding: 1.5rem;
@@ -1236,7 +1267,7 @@ a:hover {
   padding: 0.45rem 0.95rem;
   border-radius: 999px;
   border: 1px solid var(--mc-line);
-  background: #fff;
+  background: var(--mc-surface);
   color: var(--mc-ink-soft);
   font-family: inherit;
   font-size: 0.85rem;
@@ -1334,7 +1365,7 @@ a:hover {
   flex-direction: column;
   overflow: hidden;
   border-radius: 22px;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   box-shadow: var(--mc-shadow-sm);
   backface-visibility: hidden;
@@ -1444,7 +1475,7 @@ a:hover {
   width: 28px;
   height: 28px;
   border-radius: 9px;
-  background: #fff;
+  background: var(--mc-surface);
   display: grid;
   place-items: center;
   font-size: 0.92rem;
@@ -1487,7 +1518,7 @@ a:hover {
 .mc-state {
   text-align: center;
   padding: 3rem 1.5rem;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px dashed #cbd5e1;
   border-radius: 20px;
 }
@@ -1741,7 +1772,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-top: 4px solid var(--mc-p-fg, var(--mc-primary));
   border-radius: 20px;
@@ -1813,7 +1844,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-top: 4px solid var(--stage-color, var(--mc-primary));
   border-radius: 16px;
@@ -1886,7 +1917,7 @@ a:hover {
   max-width: 940px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-radius: 28px;
   overflow: hidden;
@@ -2057,7 +2088,7 @@ a:hover {
   padding: 0.6rem 0.75rem;
   border-radius: 13px;
   border: 1px solid var(--mc-line);
-  background: #fff;
+  background: var(--mc-surface);
   cursor: pointer;
   text-align: left;
   font-family: inherit;
@@ -2148,7 +2179,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-radius: 20px;
   padding: 1.3rem;
@@ -2444,7 +2475,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1.5px solid var(--mc-line);
   border-radius: 20px;
   padding: 1.25rem;
@@ -2599,7 +2630,7 @@ a:hover {
   overflow-x: auto;
   padding: 0.35rem;
   margin-bottom: 1.25rem;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-radius: 18px;
   box-shadow: var(--mc-shadow-sm);
@@ -2670,7 +2701,7 @@ a:hover {
 }
 
 .mc-editor-card {
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-radius: 22px;
   padding: 1.75rem;
@@ -2918,7 +2949,7 @@ a:hover {
   flex-wrap: wrap;
   margin-bottom: 1.5rem;
   padding: 1rem 1.15rem;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-radius: 18px;
   box-shadow: var(--mc-shadow-sm);
@@ -2956,7 +2987,7 @@ a:hover {
   gap: 0.75rem;
   min-height: 210px;
   padding: 0.95rem;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-top: 4px solid var(--stage-color, var(--mc-primary));
   border-radius: 18px;
@@ -3289,7 +3320,7 @@ a:hover {
 .mc-persona {
   position: sticky;
   top: 94px;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-radius: 24px;
   padding: 1.5rem;
@@ -3431,7 +3462,7 @@ a:hover {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--mc-ink-soft);
-  background: #fff;
+  background: var(--mc-surface);
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -3481,7 +3512,7 @@ a:hover {
   width: 100%;
   text-align: left;
   padding: 0.95rem 1rem;
-  background: #fff;
+  background: var(--mc-surface);
   border: 1.5px solid var(--mc-line);
   border-radius: 16px;
   box-shadow: var(--mc-shadow-sm);
@@ -3518,7 +3549,7 @@ a:hover {
 }
 
 .mc-ex-detail {
-  background: #fff;
+  background: var(--mc-surface);
   border: 1px solid var(--mc-line);
   border-radius: 24px;
   padding: 1.75rem;
@@ -3581,7 +3612,7 @@ a:hover {
   border-radius: 18px;
   padding: 1.15rem;
   margin-top: 1rem;
-  background: #fff;
+  background: var(--mc-surface);
 }
 
 .mc-answer-block:first-of-type {
@@ -3701,7 +3732,7 @@ a:hover {
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--mc-line);
   border-radius: 16px;
-  background: #fff;
+  background: var(--mc-surface);
 }
 
 .mc-p-scores h3 {
@@ -3776,7 +3807,7 @@ a:hover {
   border: 1px solid var(--mc-line);
   border-radius: 16px;
   padding: 1rem 1.1rem;
-  background: #fff;
+  background: var(--mc-surface);
 }
 
 .mc-answer-view:first-of-type {
@@ -3816,7 +3847,7 @@ a:hover {
   border: 1px solid var(--mc-line);
   border-radius: 16px;
   padding: 0.9rem 1.1rem;
-  background: #fff;
+  background: var(--mc-surface);
 }
 
 .mc-details summary {

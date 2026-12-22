@@ -193,7 +193,19 @@ Nguyên nhân: (1) `applyPrefs()` nằm trong `js/account-shared.js` và đượ
 
 ---
 
-## D. Tóm tắt gửi từng người
+## D. Lỗi của chính SV3, phát hiện khi rà soát lần cuối trên bản demo
+
+### D1. 🟠 Sai vai trò bị đưa về `profile.html` thay vì `403.html`
+
+Đo trên bản demo đã phát hành ngày 22/12: sinh viên mở `admin-dashboard.html` và giảng viên mở `admin-user.html` đều rơi xuống `profile.html`, trong khi README mục 3 và `docs/screen-list.md` mục 4 cam kết chuyển sang `pages/403.html`.
+
+Nguyên nhân: hai guard trùng nhau và guard chạy trước thắng — `initLayout()` trong `js/main.js` suy ra vai trò bắt buộc từ tên trang rồi `location.replace(pageUrl("profile.html"))`, còn `requireAdmin()` trong `js/admin-shared.js:47` lại trỏ `403.html`. Vì module gọi `initLayout()` trước, `403.html` không bao giờ tới được với người đã đăng nhập.
+
+> ✅ **Đã sửa** — đổi đích trong `js/main.js` sang `pageUrl("403.html")`, giữ nguyên toast giải thích. Không gây vòng lặp vì `403.html` không bắt đầu bằng `student-`/`teacher-`/`admin-` nên `requiredRole` rỗng. Khu giảng viên không bị ảnh hưởng vì dùng cổng riêng `js/teacher-auth.js`, vốn đã trỏ `403.html`.
+
+
+
+## E. Tóm tắt gửi từng người
 
 **Gửi SV1:** "Anh/chị ơi, chỗ `js/modules/login.js:124` logout khi `role !== 'student'` đã được SV3 sửa trên nhánh `feature/sv3-quan-tri-vien` (commit `7c4c11e`) bằng `resolveRoleHome()` + guard vai trò trong `initLayout`. nhờ anh/chị review helper đó trong PR #3 và **không viết router thứ hai** ở login.js; ROLE_HOME/ROLE_LABELS giờ lấy từ `js/main.js`. Còn hai việc thuộc nhánh SV1: đổi 38 chỗ `background:#fff` thành `var(--mc-surface)` trong `css/style.css` (SV3 đang phải override tạm để có nền tối), và thêm `<noscript>` vào 8 trang."
 

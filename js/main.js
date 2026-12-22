@@ -270,7 +270,7 @@ export function initLayout({ active = "", requireAuth = false, role = "" } = {})
   const requiredRole = role || (pageName.startsWith("student-") ? "student" : pageName.startsWith("teacher-") ? "teacher" : pageName.startsWith("admin-") ? "admin" : "");
   if (requiredRole && user && user.role !== requiredRole) {
     showToast(`Trang này chỉ dành cho ${roleLabel(requiredRole).toLowerCase()}. Tài khoản của bạn là ${roleLabel(user.role).toLowerCase()}.`, "warning", "Không đủ quyền");
-    location.replace(pageUrl("profile.html"));
+    location.replace(pageUrl("403.html"));
     return null;
   }
 

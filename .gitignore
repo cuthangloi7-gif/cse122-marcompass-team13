@@ -1,0 +1,16 @@
+# He dieu hanh
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Bien tap va thu muc tam
+*.swp
+*~
+.vscode/
+.idea/
+tmp/
+temp/
+
+# Node (neu sau nay them build tool)
+node_modules/
+npm-debug.log*

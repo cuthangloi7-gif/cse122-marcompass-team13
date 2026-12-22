@@ -1,0 +1,34 @@
+Card Title,List,Description,Labels,Due Date
+README + cấu trúc thư mục gốc,Done,"Repo tạo 21/12, có README mô tả dự án và cây thư mục",đã xong,2026-12-21
+Tầng dùng chung: mc-* design system + mock API localStorage,Done,"SV1: css/style.css (3983 dòng), css/responsive.css, js/api.js, js/main.js, js/constants.js, assets/data/seed.js",SV1 · đã xong,2026-12-22
+Khách: trang chủ + thư viện case study + xem trước mô phỏng 4P,Doing,"SV1 - 3 màn hình visitor, đã push nhánh feature/sv1-khach-sinh-vien (c90c93b)",SV1,2026-12-22
+Sinh viên: dashboard + Studio 4P + Journey + phân khúc + bài tập,Doing,"SV1 - 6 màn hình, đã push cùng nhánh SV1",SV1,2026-12-22
+5 màn hình giảng viên,Doing,"SV2 - nhánh feature/sv2-giang-vien (4fbde6a), tầng riêng css/teacher.css + js/teacher-api.js",SV2,2026-12-22
+Giám sát hệ thống (admin-dashboard),Done,"SV3 - KPI, hàng đợi, rà soát toàn vẹn, 4 biểu đồ cột CSS",SV3 · đã xong,2026-12-22
+Quản lý người dùng (admin-user),Done,"SV3 - CRUD, tìm kiếm, lọc, sort, phân trang, khoá/mở khoá, xác nhận xoá, xuất JSON",SV3 · đã xong,2026-12-22
+Kho case study & cấu hình (admin-config),Done,"SV3 - 3 tab: CRUD case study, chuẩn hoá dữ liệu 7 phép rà soát, cấu hình hệ thống + resetDb",SV3 · đã xong,2026-12-22
+Trang 403 + 404,Done,"SV3 - status-page.js dùng chung, điều hướng theo vai trò",SV3 · đã xong,2026-12-22
+Điều hướng header theo vai trò trong js/main.js,Done,"SV3 - NAV_TEACHER, NAV_ADMIN, navForRole, ROLE_HOME",SV3 · tích hợp · đã xong,2026-12-22
+Push nhánh SV3 + báo cáo tích hợp,Done,"9 commit conventional, đã push b761b00, docs/sv3-integration-report.md",SV3 · đã xong,2026-12-22
+Kiểm thử 14 màn hình ở trạng thái gộp cả 3 nhánh,Done,"Test merge sạch, chạy trình duyệt không lỗi console",đã xong,2026-12-23
+Mở PR SV1 -> dev,Chờ review,"Base là dev chứ không phải main. Bắt buộc merge trước SV3.",SV1 · PR,2026-12-23
+Mở PR SV2 -> dev,Chờ review,"SV3 đã kiểm tra: SV2 không trùng tệp nào với SV1, merge không xung đột",SV2 · PR,2026-12-23
+Mở PR SV3 -> dev,Chờ review,"Chỉ merge SAU SV1, vì nhánh SV3 chứa commit của SV1",SV3 · PR,2026-12-23
+Thêm kiểm tra đăng nhập cho trang giảng viên,Doing,"SV2 hiện KHÔNG chặn truy cập: mở teacher-dashboard.html khi chưa đăng nhập vẫn vào được. Dùng getSessionUser() + pages/403.html có sẵn",cần quyết định · SV2,2026-12-24
+Thống nhất một nguồn dữ liệu user,Doing,"users đã có trong marcompass_db_v1, teacher-db.json đang tạo giảng viên bản thứ hai",cần quyết định · SV1 SV2,2026-12-24
+Mockup Figma/Canva - 3 màn hình quản trị,Not started,"SV3 - dán link vào design/figma-link.txt",SV3 · design,2026-12-24
+Mockup Figma/Canva - màn hình SV1,Not started,"SV1 - đã có design/mockup-outline.md làm đề cương",SV1 · design,2026-12-24
+Mockup Figma/Canva - màn hình SV2,Not started,SV2 · design,SV2 · design,2026-12-24
+Quay SV3-01-admin-dashboard.mp4,Not started,"SV3 - đủ 7 yếu tố: mặt+giọng nói, mở Figma giảng design, mở đúng HTML/CSS/JS, giải thích bố cục + nghiệp vụ, sửa nhỏ chạy lại, commit đúng quy ước, làm lại theo yêu cầu",SV3 · video,2026-12-25
+Quay SV3-02-admin-user.mp4,Not started,"SV3 - focus luồng CRUD và validate email trùng",SV3 · video,2026-12-25
+Quay SV3-03-admin-config.mp4,Not started,"SV3 - focus tab chuẩn hoá dữ liệu và resetDb",SV3 · video,2026-12-25
+Quay video OBS phần SV1,Not started,SV1 · video,SV1 · video,2026-12-25
+Quay video OBS phần SV2,Not started,SV2 · video,SV2 · video,2026-12-25
+Review PR chéo thành viên,Not started,"Đề tài yêu cầu thành viên khác review trước khi merge. Không tự merge PR của mình.",nhóm,2026-12-26
+Rà soát responsive 375px toàn bộ 18 trang,Not started,"SV3 phụ trách mục nhất quán. Đã kiểm tra admin ở 489px không tràn ngang",SV3 · QA,2026-12-26
+Rà soát accessibility cơ bản,Not started,"aria-live, aria-sort, role=tablist, nhãn nút icon - SV3 đã làm, cần soi phần SV1 SV2",SV3 · QA,2026-12-26
+Tập làm lại thao tác không dùng AI,Not started,"30% điểm nằm ở khả năng làm lại theo yêu cầu của giảng viên. Mỗi người tự làm lại màn hình của mình ít nhất 2 lần",nhóm · quan trọng,2026-12-26
+Merge dev -> main + phát hành,Not started,"SV3 phụ trách phát hành",SV3 · release,2026-12-26
+Hoàn thiện tài liệu + đối chiếu chuỗi phê duyệt,Not started,"ngữ cảnh -> vấn đề -> mục tiêu -> vai trò -> màn hình -> bản mô phỏng -> công việc -> nhánh -> commit -> PR -> video -> làm lại được -> sản phẩm",nhóm,2026-12-27
+Khai báo sử dụng AI - SV3,Done,"docs/sv3-ai-usage-report.md - người nộp cần rà lại mục 2-4 cho đúng thực tế",SV3 · docs · đã xong,2026-12-22
+Khai báo sử dụng AI - SV1 và SV2,Doing,"SV1 có docs/ai-usage-report.md, SV2 có docs/sv2-ai-usage-report.md - cần đối chiếu đủ mục 21 của đề tài",SV1 SV2 · docs,2026-12-27

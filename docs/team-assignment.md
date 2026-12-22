@@ -25,18 +25,19 @@ Tên và MSSV từng thành viên do nhóm tự điền trên bảng Trello và 
 ## 3. Quy ước làm việc chung
 
 - **Nhánh**: `main` ← `dev` ← `feature/sv1-khach-sinh-vien`, `feature/sv2-giang-vien`, `feature/sv3-quan-tri-vien`.
+  Topology thực tế, kiểm tra bằng `git merge-base`: SV1 rẽ từ commit khởi tạo `1c463eb` và có 8 commit riêng; SV2 cũng rẽ thẳng từ `1c463eb`, có 4 commit riêng và **không chứa commit nào của SV1** — vì vậy khu giảng viên không kế thừa design system và `js/api.js` của SV1; SV3 rẽ từ SV1 tại `c90c93b` nên chứa 7/8 commit của SV1 (chỉ thiếu `e012837`) và có 29 commit riêng.
 - **Quy trình**: task → branch → code → commit → push → PR → review → merge `dev` → test → merge `main`.
 - **Commit**: Conventional Commit (`feat:`, `fix:`, `style:`, `refactor:`, `docs:`); mỗi commit một thay đổi nhỏ, có ngữ cảnh ở body. Không dùng `update` / `done` / `final` / `fix code`.
 - **Đặt tên tệp**: chữ thường, nối bằng dấu gạch, phản ánh đúng tên màn hình trong bảng kiểm kê.
 - **Không sửa tệp của thành viên khác**: SV3 thêm `css/admin.css`, `css/account.css`, `js/admin-shared.js`, `js/account-shared.js` thay vì sửa `css/style.css` (3983 dòng) và `js/api.js` của SV1 — cùng tiền lệ SV2 dùng `css/teacher.css`. Ngoại lệ duy nhất đã thống nhất: SV3 được bổ sung khối điều hướng theo vai trò trong `js/main.js`, vì đó là phần "tích hợp bố cục, điều hướng" thuộc phạm vi SV3.
-- **Thứ tự merge bắt buộc SV1 → SV2 → SV3**: nhánh SV3 chứa các commit của SV1, merge ngược lại sẽ khiến công của SV1 bị tính cho SV3.
+- **Thứ tự merge bắt buộc SV1 → SV2 → SV3**: nhánh SV3 chứa 7 commit của SV1, merge ngược lại sẽ khiến công của SV1 bị tính cho SV3. Đã thực hiện đúng trên `dev`: `e0c503c` (SV1) → `1c19977` (SV2) → `f2cc672` (SV3), rồi `dev` → `main` bằng một merge `--no-ff`.
 
 ## 4. Khối lượng đã thực hiện theo thành viên
 
 | Thành viên | Tệp HTML | Tệp JS | Tệp CSS | Tài liệu |
 |---|---|---|---|---|
 | SV1 | 9 | 9 module + `api.js`, `main.js`, `constants.js` | `style.css`, `responsive.css` | `docs/screen-list.md` mục 1, `design/mockup-outline.md` |
-| SV2 | 5 | `teacher-api.js`, `teacher-main.js`, `teacher-seed-data.js` + module | `teacher.css` | đang bổ sung |
+| SV2 | 5 | `teacher-api.js`, `teacher-main.js`, `teacher-seed-data.js` + 5 module | `teacher.css`, `teacher-responsive.css` | `docs/sv2-README.md`, `docs/sv2-checklist.md`, `docs/sv2-ai-usage-report.md` |
 | SV3 | 8 (3 admin + 5 dùng chung) + 2 trang lỗi | `admin-shared.js`, `account-shared.js` + 8 module | `admin.css`, `account.css` | `docs/project-proposal.md`, `docs/team-assignment.md`, `docs/screen-list.md` mục 4–5, `docs/sv3-*.md`, `docs/trello-board.csv`, `design/mockup-outline-sv3.md`, `design/screenshots/` |
 
 ## 5. Việc còn lại và mốc thời gian

@@ -74,7 +74,8 @@ Trang đăng nhập có nút đăng nhập nhanh cho 2 tài khoản sinh viên d
 │   ├── screen-list.md             # Danh sách màn hình & trạng thái
 │   └── ai-usage-report.md         # Khai báo sử dụng AI
 └── design/
-    ├── figma-link.txt             # Link Figma/Canva + video demo — SV1 cập nhật
+    ├── figma-link.txt             # Link Figma/Canva + video demo + tên file OBS — SV1 cập nhật
+    ├── mockup-board.html          # Bảng thiết kế Canva/Figma tương tác (màu, chữ, wireframe, 8 màn hình desktop/mobile, trạng thái) — xuất PDF để đưa vào Canva
     ├── mockup-outline.md          # Đề cương bố cục để vẽ mockup 9 màn hình
     └── mockups/                   # 23 ảnh mockup PNG (sơ đồ, desktop 1440, mobile 375, thành phần)
 ```
@@ -118,11 +119,12 @@ Chi tiết từng màn hình xem tại [docs/screen-list.md](docs/screen-list.md
 - [docs/screen-list.md](docs/screen-list.md) — danh sách màn hình, luồng và trạng thái.
 - [docs/ai-usage-report.md](docs/ai-usage-report.md) — khai báo minh bạch việc sử dụng AI khi xây dựng.
 - [design/mockup-outline.md](design/mockup-outline.md) — đề cương bố cục, màu sắc, chữ và trạng thái cho từng frame mockup.
+- [design/mockup-board.html](design/mockup-board.html) — bảng thiết kế Canva/Figma tương tác, đồng bộ màu/nội dung theo app thật: tab Tổng quan (8 màn hình), Hệ thống (16 màu, chữ, nút, trạng thái), Wireframe, Mockup (xem desktop + mobile, bật Loading/Empty/Error) và Canva (mẫu link Figma); mở bằng Chrome bấm "In / Xuất PDF" để đưa slide vào Canva.
 - [design/mockups/](design/mockups/) — bộ 23 ảnh mockup PNG xuất sẵn từ giao diện (sơ đồ luồng, 9 màn desktop 1440px + 6 dialog, 5 màn mobile 375px, bảng thành phần) — kéo thả vào Figma/Canva.
-- [design/figma-link.txt](design/figma-link.txt) — nơi cập nhật link Figma/Canva và video demo.
+- [design/figma-link.txt](design/figma-link.txt) — nơi cập nhật link Figma/Canva, video demo và tên 8 file video OBS (`SV1-01-index.mp4` … `SV1-08-student-exercise.mp4`).
 
 ## 9. Việc còn lại của SV1
 
-- Kéo 23 ảnh trong `design/mockups/` vào file Figma/Canva (theo bảng trong `design/figma-link.txt`), lấy link và điền vào `design/figma-link.txt`.
-- Quay video demo (OBS) các luồng khách + sinh viên.
+- Tạo file Figma/Canva từ `design/mockup-board.html` (xuất PDF hoặc bám theo các trang trong tab Canva) / kéo 23 ảnh trong `design/mockups/` (theo bảng trong `design/figma-link.txt`), lấy link và điền vào `design/figma-link.txt`.
+- Quay 8 video demo (OBS) theo tên file trong `design/figma-link.txt`, upload và dán link vào `design/figma-link.txt`.
 - Nhờ thành viên khác review Pull Request trước khi merge vào `dev`.

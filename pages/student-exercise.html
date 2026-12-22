@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập phân tích 4P | MarCompass</title>
+  <meta name="description" content="Bài tập thực hành: phân tích 4 nhánh Sản phẩm, Giá, Phân phối, Truyền thông của các case study, nộp bài và xem điểm, nhận xét từ giảng viên.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div id="mc-header"></div>
+
+  <main>
+    <section class="mc-page-head">
+      <div class="container">
+        <div class="mc-page-head-row">
+          <div>
+            <span class="mc-eyebrow">Bài tập thực hành</span>
+            <h1 class="mc-page-title">Bài tập phân tích 4P</h1>
+            <p class="mc-page-desc">
+              Chọn một bài tập, viết phân tích cho từng nhánh Sản phẩm → Giá → Phân phối → Truyền thông rồi nộp bài.
+              Khi giảng viên chấm xong, bạn sẽ thấy điểm từng nhánh, nhận xét và đáp án tham khảo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mc-page">
+      <div class="container">
+        <div id="exerciseContent" aria-live="polite">
+          <div class="mc-exercise-layout">
+            <div class="mc-skeleton" style="height: 380px; border-radius: 20px;"></div>
+            <div class="mc-skeleton" style="height: 520px; border-radius: 24px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dialog mc-dialog" id="submitDialog" aria-labelledby="submitDialogTitle">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="submitDialogTitle">Nộp bài tập?</h2>
+      <button type="button" class="btn-close" data-dialog-close aria-label="Đóng hộp thoại"></button>
+    </div>
+    <div class="dialog-body">
+      <p id="submitDialogText" class="mc-mb-0">Bạn có chắc muốn nộp bài làm này?</p>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="mc-btn mc-btn-outline" data-dialog-close>Xem lại bài</button>
+      <button type="button" class="mc-btn mc-btn-primary" id="submitConfirmBtn">Nộp bài</button>
+    </div>
+  </dialog>
+
+  <div id="mc-footer"></div>
+
+  <script type="module" src="../js/modules/exercise.js"></script>
+</body>
+</html>

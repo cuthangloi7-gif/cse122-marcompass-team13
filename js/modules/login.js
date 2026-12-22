@@ -1,5 +1,5 @@
-import { list, login, loginAs, logout } from "../api.js";
-import { initLayout, showToast, escapeHtml, pageUrl, initials, icon } from "../main.js";
+import { list, login, loginAs } from "../api.js";
+import { initLayout, showToast, escapeHtml, pageUrl, initials, icon, ROLE_LABELS, ROLE_HOME, resolveRoleHome } from "../main.js";
 
 const currentUser = initLayout({ active: "" });
 
@@ -8,7 +8,18 @@ const REDIRECT_PAGES = [
   "student-campaign-sim.html",
   "student-journey.html",
   "student-segment.html",
-  "student-exercise.html"
+  "student-exercise.html",
+  "teacher-dashboard.html",
+  "teacher-campaign-manage.html",
+  "teacher-topic-manage.html",
+  "teacher-exercise-build.html",
+  "teacher-analysis.html",
+  "admin-dashboard.html",
+  "admin-user.html",
+  "admin-config.html",
+  "profile.html",
+  "notifications.html",
+  "settings.html"
 ];
 
 const form = document.getElementById("loginForm");
@@ -24,14 +35,14 @@ const demoAccounts = document.getElementById("demoAccounts");
 const togglePassword = document.getElementById("togglePassword");
 
 function safeRedirect(raw) {
-  const fallback = pageUrl("student-dashboard.html");
-  if (!raw) return fallback;
+  if (!raw) return null;
   const match = /^([a-z0-9-]+\.html)(\?[A-Za-z0-9=&%_.-]*)?$/.exec(raw.trim());
-  if (!match || !REDIRECT_PAGES.includes(match[1])) return fallback;
+  if (!match || !REDIRECT_PAGES.includes(match[1])) return null;
   return pageUrl(match[1]) + (match[2] || "");
 }
 
-const redirectTarget = safeRedirect(new URLSearchParams(location.search).get("redirect"));
+const requestedRedirect = new URLSearchParams(location.search).get("redirect");
+const redirectTarget = safeRedirect(requestedRedirect);
 
 function showAlert(message, tone = "danger") {
   loginAlert.classList.remove("mc-notice-danger", "mc-notice-info", "mc-notice-warning");
@@ -97,11 +108,17 @@ function setBusy(busy) {
   demoAccounts.querySelectorAll("button").forEach((b) => (b.disabled = busy));
 }
 
+function resolveHome(user) {
+  return redirectTarget ? Promise.resolve(redirectTarget) : resolveRoleHome(user);
+}
+
 function goAfterLogin(user) {
   showToast(`Xin chào ${user.name}!`, "success", "Đăng nhập thành công");
-  setTimeout(() => {
-    location.href = redirectTarget;
-  }, 350);
+  resolveHome(user).then((target) => {
+    setTimeout(() => {
+      location.href = target;
+    }, 350);
+  });
 }
 
 emailInput.addEventListener("input", () => clearFieldError(emailInput, emailError));
@@ -121,16 +138,6 @@ form.addEventListener("submit", async (event) => {
   setBusy(true);
   try {
     const user = await login(emailInput.value.trim(), passwordInput.value);
-    if (user.role !== "student") {
-      logout();
-      const roleLabel = user.role === "teacher" ? "Giảng viên" : "Quản trị viên";
-      showAlert(
-        `Tài khoản ${roleLabel} hợp lệ nhưng khu vực ${roleLabel.toLowerCase()} chưa nằm trong phạm vi SV1 (Khách + Sinh viên). Vui lòng đăng nhập bằng tài khoản sinh viên demo để trải nghiệm.`,
-        "info"
-      );
-      setBusy(false);
-      return;
-    }
     goAfterLogin(user);
   } catch (err) {
     showAlert(err.message || "Đăng nhập thất bại. Vui lòng thử lại.");
@@ -140,18 +147,18 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-function renderDemoAccounts(students) {
-  if (!students.length) {
-    demoAccounts.innerHTML = `<p class="mc-demo-note">Chưa có tài khoản sinh viên demo.</p>`;
+function renderDemoAccounts(users) {
+  if (!users.length) {
+    demoAccounts.innerHTML = `<p class="mc-demo-note">Chưa có tài khoản demo.</p>`;
     return;
   }
-  demoAccounts.innerHTML = students
+  demoAccounts.innerHTML = users
     .map(
       (u) => `<button type="button" class="mc-demo-btn" data-demo-id="${u.id}">
         <span class="mc-avatar" aria-hidden="true">${escapeHtml(initials(u.name))}</span>
         <span class="mc-demo-info">
           <span class="mc-demo-name">${escapeHtml(u.name)}</span>
-          <span class="mc-demo-email">${escapeHtml(u.email)}${u.studentCode ? ` · MSSV ${escapeHtml(u.studentCode)}` : ""}</span>
+          <span class="mc-demo-email">${escapeHtml(ROLE_LABELS[u.role] || u.role)} · ${escapeHtml(u.email)}${u.studentCode ? ` · MSSV ${escapeHtml(u.studentCode)}` : ""}</span>
         </span>
         <span class="mc-demo-go">Đăng nhập ${icon("arrow-right", 14)}</span>
       </button>`
@@ -178,19 +185,22 @@ if (currentUser) {
     <div class="mc-notice-body">
       <p>Bạn đang đăng nhập với tư cách <strong>${escapeHtml(currentUser.name)}</strong>. Bạn có thể tiếp tục vào Dashboard hoặc đăng nhập tài khoản khác bên dưới.</p>
     </div>
-    <a class="mc-btn mc-btn-sm mc-btn-primary mc-notice-action" href="${redirectTarget}">Tiếp tục →</a>`;
+    <a class="mc-btn mc-btn-sm mc-btn-primary mc-notice-action" href="${
+      redirectTarget || pageUrl(ROLE_HOME[currentUser.role] || "student")
+    }">Tiếp tục →</a>`;
   alreadyLogged.hidden = false;
 }
 
-async function loadStudents() {
+async function loadDemoAccounts() {
   try {
-    const students = await list("users", { role: "student" });
-    students.sort((a, b) => a.id - b.id);
-    renderDemoAccounts(students.slice(0, 2));
+    const users = await list("users");
+    const byRole = (role) => users.filter((u) => u.role === role).sort((a, b) => a.id - b.id);
+    const picks = [...byRole("student").slice(0, 2), ...byRole("teacher").slice(0, 1), ...byRole("admin").slice(0, 1)];
+    renderDemoAccounts(picks);
   } catch (err) {
     demoAccounts.innerHTML = `<div class="mc-notice mc-notice-danger"><span class="mc-notice-icon" aria-hidden="true">⚠️</span><div class="mc-notice-body"><p>Không tải được tài khoản demo. Bạn vẫn có thể đăng nhập bằng email và mật khẩu 123456.</p></div></div>`;
     console.error(err);
   }
 }
 
-loadStudents();
+loadDemoAccounts();

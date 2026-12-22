@@ -1,4 +1,5 @@
 import { getSessionUser, logout } from "./api.js";
+import { applyPrefs, paintNotifBadge } from "./account-shared.js";
 
 export const ROOT = new URL("../", import.meta.url).href;
 
@@ -86,6 +87,58 @@ const NAV_STUDENT = [
   { id: "exercise", label: "Bài tập", href: pageUrl("student-exercise.html") }
 ];
 
+const NAV_TEACHER = [
+  { id: "teacher-dashboard", label: "Dashboard", href: pageUrl("teacher-dashboard.html") },
+  { id: "teacher-campaign", label: "Chiến dịch 4P", href: pageUrl("teacher-campaign-manage.html") },
+  { id: "teacher-topic", label: "Chủ đề", href: pageUrl("teacher-topic-manage.html") },
+  { id: "teacher-exercise", label: "Bài tập & chấm", href: pageUrl("teacher-exercise-build.html") },
+  { id: "teacher-analysis", label: "Phân tích lớp", href: pageUrl("teacher-analysis.html") }
+];
+
+const NAV_ADMIN = [
+  { id: "admin-dashboard", label: "Dashboard", href: pageUrl("admin-dashboard.html") },
+  { id: "admin-user", label: "Người dùng", href: pageUrl("admin-user.html") },
+  { id: "admin-config", label: "Case study & cấu hình", href: pageUrl("admin-config.html") }
+];
+
+export const ROLE_LABELS = {
+  student: "Sinh viên",
+  teacher: "Giảng viên",
+  admin: "Quản trị viên"
+};
+
+export function roleLabel(role) {
+  return ROLE_LABELS[role] || role || "Không rõ";
+}
+
+/**
+ * Đích sau đăng nhập theo vai trò. Nhánh chưa merge khu Giảng viên/Quản trị
+ * sẽ trả về trang Hồ sơ thay vì dẫn người dùng vào trang 404.
+ */
+export async function resolveRoleHome(user) {
+  const home = pageUrl(ROLE_HOME[user.role] || ROLE_HOME.student);
+  if (home === pageUrl(ROLE_HOME.student)) return home;
+  const available = await fetch(home, { method: "HEAD" })
+    .then((res) => res.ok)
+    .catch(() => false);
+  if (available) return home;
+  showToast(`Đăng nhập thành công nhưng khu vực ${roleLabel(user.role)} chưa có trên nhánh này. Mời bạn xem Hồ sơ trong khi chờ nhánh đó được merge.`, "warning", "Trang chưa sẵn sàng");
+  return pageUrl("profile.html");
+}
+
+export const ROLE_HOME = {
+  admin: "admin-dashboard.html",
+  teacher: "teacher-dashboard.html",
+  student: "student-dashboard.html"
+};
+
+function navForRole(user, isStudentPage) {
+  if (!user) return NAV_VISITOR;
+  if (user.role === "admin") return NAV_ADMIN;
+  if (user.role === "teacher") return NAV_TEACHER;
+  return isStudentPage ? NAV_STUDENT : NAV_VISITOR;
+}
+
 function brandMarkup(homeHref) {
   return `<a class="mc-brand" href="${homeHref}" aria-label="MarCompass – Trang chủ">
     <span class="mc-brand-mark" aria-hidden="true">M</span>
@@ -94,7 +147,7 @@ function brandMarkup(homeHref) {
 }
 
 function renderHeader(user, active, isStudentPage) {
-  const nav = isStudentPage ? NAV_STUDENT : NAV_VISITOR;
+  const nav = navForRole(user, isStudentPage);
   const links = nav
     .map(
       (item) =>
@@ -106,12 +159,17 @@ function renderHeader(user, active, isStudentPage) {
 
   let actions = "";
   if (user) {
-    actions += `<span class="mc-user-chip">
+    actions += `<a class="mc-user-chip" href="${pageUrl("profile.html")}" aria-label="Hồ sơ của ${escapeHtml(user.name)}">
       <span class="mc-avatar" aria-hidden="true">${escapeHtml(initials(user.name))}</span>
       <span class="mc-user-name">${escapeHtml(user.name)}</span>
-    </span>`;
+    </a>`;
+    actions += `<a class="mc-bell" href="${pageUrl("notifications.html")}" data-mc-bell aria-label="Thông báo">
+      <span aria-hidden="true">🔔</span>
+      <span class="mc-bell-count" data-mc-bell-count hidden>0</span>
+    </a>`;
     if (!isStudentPage) {
-      actions += `<a class="mc-btn mc-btn-primary mc-btn-sm" href="${pageUrl("student-dashboard.html")}">Vào Dashboard</a>`;
+      const home = pageUrl(ROLE_HOME[user.role] || ROLE_HOME.student);
+      actions += `<a class="mc-btn mc-btn-primary mc-btn-sm" href="${home}">Vào Dashboard</a>`;
     }
     actions += `<button type="button" class="mc-btn mc-btn-outline mc-btn-sm" data-mc-logout>${icon("logout", 15)}<span>Đăng xuất</span></button>`;
   } else {
@@ -146,6 +204,16 @@ function renderFooter() {
           <li><a href="${pageUrl("index.html")}">Trang chủ</a></li>
           <li><a href="${pageUrl("visitor-campaign-gallery.html")}">Case study</a></li>
           <li><a href="${pageUrl("visitor-sim-preview.html")}">Mô phỏng 4P</a></li>
+        </ul>
+      </div>
+      <div class="mc-footer-col">
+        <h3>T&agrave;i khoản</h3>
+        <ul>
+          <li><a href="${pageUrl("profile.html")}">Hồ sơ của tôi</a></li>
+          <li><a href="${pageUrl("notifications.html")}">Thông báo</a></li>
+          <li><a href="${pageUrl("settings.html")}">C&agrave;i đặt</a></li>
+          <li><a href="${pageUrl("register.html")}">Đăng k&yacute;</a></li>
+          <li><a href="${pageUrl("forgot-password.html")}">Qu&ecirc;n mật khẩu</a></li>
         </ul>
       </div>
       <div class="mc-footer-col">
@@ -190,11 +258,19 @@ export function showToast(message, theme = "success", title = "") {
   setTimeout(close, 4200);
 }
 
-export function initLayout({ active = "", requireAuth = false } = {}) {
+export function initLayout({ active = "", requireAuth = false, role = "" } = {}) {
+  applyPrefs();
   const user = getSessionUser();
   if (requireAuth && !user) {
     const next = location.pathname.split("/").pop() + location.search;
     location.replace(`${pageUrl("login.html")}?redirect=${encodeURIComponent(next)}`);
+    return null;
+  }
+  const pageName = location.pathname.split("/").pop() || "";
+  const requiredRole = role || (pageName.startsWith("student-") ? "student" : pageName.startsWith("teacher-") ? "teacher" : pageName.startsWith("admin-") ? "admin" : "");
+  if (requiredRole && user && user.role !== requiredRole) {
+    showToast(`Trang này chỉ dành cho ${roleLabel(requiredRole).toLowerCase()}. Tài khoản của bạn là ${roleLabel(user.role).toLowerCase()}.`, "warning", "Không đủ quyền");
+    location.replace(pageUrl("profile.html"));
     return null;
   }
 
@@ -219,6 +295,8 @@ export function initLayout({ active = "", requireAuth = false } = {}) {
       }
     });
   }
+
+  if (user) paintNotifBadge(user);
 
   qsa("[data-mc-logout]").forEach((btn) => {
     btn.addEventListener("click", () => {

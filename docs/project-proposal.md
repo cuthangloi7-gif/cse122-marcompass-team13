@@ -75,7 +75,7 @@ Chi tiết ở [docs/team-assignment.md](team-assignment.md). Tiến độ theo 
 
 | Trọng số | Tiêu chí | Hiện trạng |
 |---|---|---|
-| 30% | Đầy đủ nghiệp vụ + chất lượng frontend | Đủ 17 màn hình theo bảng kiểm kê + 8 màn dùng chung; CRUD đầy đủ ở cả 3 khu |
+| 30% | Đầy đủ nghiệp vụ + chất lượng frontend | Đủ 24 màn hình theo bảng kiểm kê (9 khách + sinh viên, 5 giảng viên, 5 quản trị và trang lỗi, 5 dùng chung); CRUD đầy đủ ở cả 3 khu |
 | 25% | Truyền đạt kiến thức trực quan | 4 cách, vượt mức tối thiểu 3 |
 | 30% | Video OBS + làm lại được | Kịch bản theo phút đã có ở `docs/sv3-obs-video-outline.md`; quay video là phần đang làm |
 | 15% | Git/GitHub + Trello + khai báo AI | Nhánh + commit Conventional, `docs/trello-board.csv`, `docs/sv3-ai-usage-report.md` |

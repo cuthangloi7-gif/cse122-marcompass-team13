@@ -8,9 +8,9 @@ MarCompass là nền tảng web mô phỏng quá trình học Marketing thực h
 
 | Thành phần | Công nghệ |
 |---|---|
-| Giao diện | HTML5, CSS thuần (design system `mc-*` trong `css/style.css`, `css/responsive.css`), Bootstrap 6.0.0-alpha.2 (CDN), Google Fonts *Be Vietnam Pro* |
-| Logic | JavaScript ES Modules (không dùng framework, không cần build) |
-| Dữ liệu | Mock API trong `js/api.js` — lưu bằng `localStorage` (`marcompass_db_v1`, `marcompass_session_v1`), dữ liệu mẫu trong `assets/data/seed.js` |
+| Giao diện | HTML5, CSS thuần (design system `mc-*` trong `css/style.css`, `css/responsive.css`), Bootstrap 6.0.0-alpha.2 (CDN) cho khu khách – sinh viên – quản trị – tài khoản, Google Fonts *Be Vietnam Pro* dùng chung cho cả dự án. Khu giảng viên dùng `css/teacher.css` + `css/teacher-responsive.css` và **không** nạp Bootstrap: `.modal { display:none }` và `.toast { opacity:0 }` của Bootstrap làm hỏng modal/toast tự viết mà `teacher.css` không định nghĩa lại |
+| Logic | JavaScript ES Modules (không dùng framework, không cần build) cho khu khách – sinh viên – quản trị; khu giảng viên dùng script cổ điển IIFE (`js/teacher-api.js`, `js/teacher-main.js`) và cổng đăng nhập `js/teacher-auth.js` |
+| Dữ liệu | Mock API trong `js/api.js` — lưu bằng `localStorage` (`marcompass_db_v1`, `marcompass_session_v1`), dữ liệu mẫu trong `assets/data/seed.js`. Khu giảng viên có tầng riêng `js/teacher-api.js` + `js/teacher-seed-data.js` với khoá `marcompass_sv2_db_v1`, nhưng **dùng chung phiên đăng nhập** `marcompass_session_v1` (xem việc còn lại ở mục 9) |
 | Biểu mẫu / hộp thoại | Native `<dialog>` + form validation tự viết, toast thông báo |
 
 ## 2. Chạy thử dự án
@@ -41,61 +41,111 @@ Mật khẩu của **tất cả** tài khoản mẫu là `123456`.
 | Sinh viên | Nguyễn Nam Khánh | `khanh.nam@e.tlu.edu.vn` | MSSV 2551271167 — tài khoản chính khi demo SV1 |
 | Sinh viên | Trần Thị Bình | `binh.tran@e.tlu.edu.vn` | MSSV 2551272002 |
 | Sinh viên | Lê Hoàng Cường | `cuong.le@e.tlu.edu.vn` | MSSV 2551272003 |
-| Giảng viên | TS. Phạm Minh Dũng | `dung.pham@e.tlu.edu.vn` | Dùng cho giao diện giảng viên (thành viên khác phụ trách) |
-| Quản trị viên | Quản trị viên | `admin@e.tlu.edu.vn` | Dùng cho giao diện quản trị (thành viên khác phụ trách) |
+| Giảng viên | TS. Phạm Minh Dũng | `dung.pham@e.tlu.edu.vn` | Đăng nhập xong vào thẳng `pages/teacher-dashboard.html` — khu giảng viên do SV2 phụ trách |
+| Quản trị viên | Quản trị viên | `admin@e.tlu.edu.vn` | Đăng nhập xong vào thẳng `pages/admin-dashboard.html` — khu quản trị do SV3 phụ trách |
 
 Trang đăng nhập có nút đăng nhập nhanh cho 2 tài khoản sinh viên demo.
+
+Sau khi đăng nhập, `js/main.js` tự đưa người dùng về trang chủ của vai trò theo `ROLE_HOME`. Vào khu vực không thuộc vai trò của mình sẽ bị chuyển sang `pages/403.html`; mở trang bắt buộc đăng nhập khi chưa đăng nhập sẽ bị đưa về `pages/login.html?redirect=<trang>` và quay lại đúng trang đó sau khi đăng nhập thành công.
 
 ## 4. Cấu trúc thư mục
 
 ```
 .
-├── index.html                     # Trang chủ (khách)
-├── pages/
-│   ├── login.html                 # Đăng nhập (dùng chung)
-│   ├── visitor-campaign-gallery.html
-│   ├── visitor-sim-preview.html
-│   ├── student-dashboard.html
-│   ├── student-campaign-sim.html
-│   ├── student-journey.html
-│   ├── student-segment.html
-│   └── student-exercise.html
+├── index.html                     # 1. Trang chủ (khách) — SV1
+├── pages/                         # 23 màn hình còn lại, đặt tên theo đúng bảng kiểm kê
+│   ├── visitor-campaign-gallery.html   # 2. Case study (khách) — SV1
+│   ├── visitor-sim-preview.html        # 3. Mô phỏng 4P xem trước (khách) — SV1
+│   ├── login.html                      # 4. Đăng nhập (dùng chung) — SV1
+│   ├── student-dashboard.html          # 5. Dashboard sinh viên — SV1
+│   ├── student-campaign-sim.html       # 6. Studio 4P — SV1
+│   ├── student-journey.html            # 7. Customer Journey — SV1
+│   ├── student-segment.html            # 8. Bản đồ phân khúc — SV1
+│   ├── student-exercise.html           # 9. Bài tập thực hành — SV1
+│   ├── teacher-dashboard.html          # 10. Dashboard giảng viên — SV2
+│   ├── teacher-campaign-manage.html    # 11. Quản lý chiến dịch & case study — SV2
+│   ├── teacher-topic-manage.html       # 12. Quản lý lý thuyết — SV2
+│   ├── teacher-exercise-build.html     # 13. Bài tập & chấm điểm — SV2
+│   ├── teacher-analysis.html           # 14. Phân tích lớp học — SV2
+│   ├── admin-dashboard.html            # 15. Giám sát hệ thống — SV3
+│   ├── admin-user.html                 # 16. Quản lý người dùng — SV3
+│   ├── admin-config.html               # 17. Kho case study & cấu hình — SV3
+│   ├── 403.html                        # 18. Không có quyền truy cập — SV3
+│   ├── 404.html                        # 19. Không tìm thấy trang — SV3
+│   ├── register.html                   # 20. Đăng ký — SV3
+│   ├── forgot-password.html            # 21. Quên mật khẩu 3 bước — SV3
+│   ├── profile.html                    # 22. Hồ sơ của tôi — SV3
+│   ├── settings.html                   # 23. Cài đặt (nền tối, màu nhấn, chuyển động) — SV3
+│   └── notifications.html              # 24. Thông báo suy ra từ dữ liệu thật — SV3
 ├── css/
-│   ├── style.css                  # Biến màu, layout, component mc-*
-│   └── responsive.css             # Breakpoint 1199 / 991 / 899 / 767 / 575px
+│   ├── style.css                  # Biến màu, layout, component mc-* — SV1
+│   ├── responsive.css             # Breakpoint 1199 / 991 / 899 / 767 / 575px — SV1
+│   ├── teacher.css                # Design system riêng khu giảng viên — SV2
+│   ├── teacher-responsive.css     # Breakpoint khu giảng viên — SV2
+│   ├── admin.css                  # Class riêng khu quản trị (mc-admin-*) — SV3
+│   └── account.css                # Class riêng khu tài khoản dùng chung — SV3
 ├── js/
-│   ├── api.js                     # Mock API (localStorage) + session
-│   ├── constants.js               # Hằng số 4P, giai đoạn journey, trạng thái...
-│   ├── main.js                    # Header/footer dùng chung, toast, tiện ích
-│   └── modules/                   # 1 file cho mỗi màn hình
-├── assets/data/seed.js            # Dữ liệu mẫu (users, topics, segments, campaigns, mktMixes, journeys, exercises, submissions)
+│   ├── api.js                     # Mock API (localStorage) + session — SV1
+│   ├── constants.js               # Hằng số 4P, giai đoạn journey, trạng thái... — SV1
+│   ├── main.js                    # Header/footer dùng chung, menu theo vai trò, toast — SV1 + SV3
+│   ├── teacher-auth.js            # Cổng đăng nhập + guard vai trò cho 5 màn giảng viên — SV3 (tích hợp)
+│   ├── teacher-api.js             # Mock API riêng khu giảng viên — SV2
+│   ├── teacher-main.js            # Sidebar/topbar/modal/toast khu giảng viên — SV2
+│   ├── teacher-seed-data.js       # Dữ liệu mẫu khu giảng viên — SV2
+│   ├── admin-shared.js            # Helper khu quản trị (requireAdmin, barChart, paginate...) — SV3
+│   ├── account-shared.js          # Tuỳ chọn giao diện, thông báo, subnav tài khoản — SV3
+│   └── modules/                   # 1 file cho mỗi màn hình (23 file)
+├── assets/data/
+│   ├── seed.js                    # Dữ liệu mẫu dùng chung (users, topics, segments, campaigns, mktMixes, journeys, exercises, submissions) — SV1
+│   └── teacher-db.json            # Dữ liệu mẫu khu giảng viên — SV2
 ├── db.json                        # Bản JSON của seed (tham khảo cho backend thật)
-├── docs/
-│   ├── screen-list.md             # Danh sách màn hình & trạng thái
-│   └── ai-usage-report.md         # Khai báo sử dụng AI
+├── docs/                          # 15 tài liệu: screen-list, team-assignment, project-proposal,
+│                                  # team-defect-report, trello-board.csv, ai-usage-report,
+│                                  # sv2-*, sv3-*, mockup-outline*
 └── design/
     ├── figma-link.txt             # Link Figma/Canva + video demo — SV1 cập nhật
-    ├── mockup-outline.md          # Đề cương bố cục để vẽ mockup 9 màn hình
-    └── mockups/                   # 23 ảnh mockup PNG (sơ đồ, desktop 1440, mobile 375, thành phần)
+    ├── mockup-outline.md          # Đề cương bố cục 9 màn hình của SV1
+    ├── mockup-outline-sv3.md      # Đề cương bố cục khu quản trị của SV3
+    ├── mockups/                   # 23 ảnh mockup PNG (sơ đồ, desktop 1440, mobile 375, thành phần)
+    └── screenshots/               # 14 ảnh chụp giao diện thật của khu quản trị + tài khoản
 ```
 
-## 5. Màn hình (phạm vi SV1 — Khách & Sinh viên)
+## 5. Màn hình (24 màn, đánh số theo trật tự luồng người dùng)
 
-| # | Màn hình | Đường dẫn | Quyền truy cập |
-|---|---|---|---|
-| 1 | Trang chủ | `index.html` | Khách |
-| 2 | Case study (thư viện chiến dịch) | `pages/visitor-campaign-gallery.html` | Khách |
-| 3 | Mô phỏng 4P (xem trước) | `pages/visitor-sim-preview.html` | Khách |
-| 4 | Đăng nhập | `pages/login.html` | Dùng chung |
-| 5 | Dashboard sinh viên | `pages/student-dashboard.html` | Sinh viên (bắt buộc đăng nhập) |
-| 6 | Studio 4P (mô phỏng chiến dịch) | `pages/student-campaign-sim.html` | Sinh viên |
-| 7 | Customer Journey | `pages/student-journey.html` | Sinh viên |
-| 8 | Bản đồ phân khúc | `pages/student-segment.html` | Sinh viên |
-| 9 | Bài tập thực hành | `pages/student-exercise.html` | Sinh viên |
+Thứ tự dưới đây khớp với `docs/screen-list.md` và với thứ tự thẻ trong `docs/trello-board.csv`: Khách → Sinh viên → Giảng viên → Quản trị viên → màn hình dùng chung.
 
-Chi tiết từng màn hình xem tại [docs/screen-list.md](docs/screen-list.md).
+| # | Màn hình | Đường dẫn | Quyền truy cập | Người làm |
+|---|---|---|---|---|
+| 1 | Trang chủ | `index.html` | Khách | SV1 |
+| 2 | Case study (thư viện chiến dịch) | `pages/visitor-campaign-gallery.html` | Khách | SV1 |
+| 3 | Mô phỏng 4P (xem trước) | `pages/visitor-sim-preview.html` | Khách | SV1 |
+| 4 | Đăng nhập | `pages/login.html` | Dùng chung | SV1 |
+| 5 | Dashboard sinh viên | `pages/student-dashboard.html` | Sinh viên (bắt buộc đăng nhập) | SV1 |
+| 6 | Studio 4P (mô phỏng chiến dịch) | `pages/student-campaign-sim.html` | Sinh viên | SV1 |
+| 7 | Customer Journey | `pages/student-journey.html` | Sinh viên | SV1 |
+| 8 | Bản đồ phân khúc | `pages/student-segment.html` | Sinh viên | SV1 |
+| 9 | Bài tập thực hành | `pages/student-exercise.html` | Sinh viên | SV1 |
+| 10 | Dashboard giảng viên | `pages/teacher-dashboard.html` | Giảng viên (bắt buộc đăng nhập) | SV2 |
+| 11 | Quản lý chiến dịch & Case study | `pages/teacher-campaign-manage.html` | Giảng viên | SV2 |
+| 12 | Quản lý lý thuyết | `pages/teacher-topic-manage.html` | Giảng viên | SV2 |
+| 13 | Bài tập & Chấm điểm | `pages/teacher-exercise-build.html` | Giảng viên | SV2 |
+| 14 | Phân tích lớp học | `pages/teacher-analysis.html` | Giảng viên | SV2 |
+| 15 | Giám sát hệ thống | `pages/admin-dashboard.html` | Quản trị viên (bắt buộc đăng nhập) | SV3 |
+| 16 | Quản lý người dùng | `pages/admin-user.html` | Quản trị viên | SV3 |
+| 17 | Kho case study & cấu hình | `pages/admin-config.html` | Quản trị viên | SV3 |
+| 18 | Không có quyền truy cập | `pages/403.html` | Dùng chung | SV3 |
+| 19 | Không tìm thấy trang | `pages/404.html` | Dùng chung | SV3 |
+| 20 | Đăng ký | `pages/register.html` | Khách | SV3 |
+| 21 | Quên mật khẩu | `pages/forgot-password.html` | Khách | SV3 |
+| 22 | Hồ sơ của tôi | `pages/profile.html` | Mọi vai trò đã đăng nhập | SV3 |
+| 23 | Cài đặt | `pages/settings.html` | Mọi vai trò đã đăng nhập | SV3 |
+| 24 | Thông báo | `pages/notifications.html` | Mọi vai trò đã đăng nhập | SV3 |
 
-## 6. Chức năng chính đã hoàn thành (SV1)
+Chi tiết chức năng và dữ liệu của từng màn hình xem tại [docs/screen-list.md](docs/screen-list.md).
+
+## 6. Chức năng chính đã hoàn thành
+
+**Khu khách & sinh viên (SV1)**
 
 - **Khách:** trang chủ giới thiệu + thống kê + chiến dịch nổi bật; thư viện 6 case study dạng thẻ lật (mặt trước 4P – mặt sau insight), lọc theo ngành, tìm kiếm, trạng thái rỗng; xem trước mô phỏng 4P + hành trình 5 giai đoạn theo từng chiến dịch (đồng bộ `?campaign=`).
 - **Đăng nhập:** validate email/mật khẩu, hiện/ẩn mật khẩu, thông báo lỗi, đăng nhập nhanh tài khoản demo, chuyển hướng theo `?redirect=`, chặn truy cập trang sinh viên khi chưa đăng nhập.
@@ -106,6 +156,25 @@ Chi tiết từng màn hình xem tại [docs/screen-list.md](docs/screen-list.md
 - **Bài tập:** lọc theo trạng thái (Tất cả / Chưa làm / Đang chờ chấm / Đã chấm / Bị từ chối), xem điểm từng nhánh 4P + nhận xét + đáp án tham khảo, làm bài dạng 4 nhánh (tối thiểu 30 ký tự/nhánh), nộp bài có hộp thoại xác nhận, làm lại khi bị từ chối.
 - **Dùng chung:** header/footer đồng bộ, menu mobile, toast, nút đăng xuất; responsive tới 375px.
 
+**Khu giảng viên (SV2)**
+
+- **Dashboard giảng viên:** 4 chỉ số nhanh, danh sách bài nộp đang chờ chấm, chiến dịch & case study gần đây, nhóm lối tắt nghiệp vụ.
+- **Quản lý chiến dịch & Case study:** thêm/sửa/xoá chiến dịch, tìm kiếm và lọc theo trạng thái, đánh dấu case study công khai, xem cấu trúc 4P đi kèm.
+- **Quản lý lý thuyết:** thêm/sửa chủ đề theo chương, thời lượng, tóm tắt kiến thức trọng tâm, ví dụ thực tế; lọc bản nháp và đã xuất bản.
+- **Bài tập & Chấm điểm:** tab soạn đề (khâu 4P trọng tâm, hạn nộp, thang điểm, trạng thái) và tab chấm bài nộp (điểm, nhận xét, đánh dấu đã chấm).
+- **Phân tích lớp học:** điểm trung bình theo từng khâu 4P, nhận định khâu yếu kèm gợi ý giảng dạy, bảng mức nắm bài theo từng sinh viên.
+- Chi tiết ở [docs/sv2-README.md](docs/sv2-README.md) và [docs/sv2-checklist.md](docs/sv2-checklist.md).
+
+**Khu quản trị và các màn dùng chung (SV3)**
+
+- **Giám sát hệ thống:** 4 chỉ số vận hành, hàng đợi cần xử lý, rà soát toàn vẹn dữ liệu (khoá ngoại mồ côi), 4 biểu đồ cột thuần CSS, hoạt động gần đây.
+- **Quản lý người dùng:** tìm kiếm, lọc theo vai trò/trạng thái kèm số đếm, bảng sắp xếp và phân trang, thêm/sửa có validate, khoá–mở khoá, xoá có xác nhận, tự bảo vệ tài khoản đang đăng nhập, xuất JSON đã che mật khẩu.
+- **Kho case study & cấu hình:** 3 tab điều hướng bằng chuột và bàn phím — kho case study có cột "độ đầy đủ" cảnh báo thiếu 4P/Journey, chuẩn hoá dữ liệu với 7 phép rà soát, cấu hình hệ thống và khôi phục dữ liệu gốc.
+- **Đăng ký / Quên mật khẩu:** validate theo vai trò, luồng quên mật khẩu 3 bước có mã giả lập hết hạn 5 phút và thước đo độ mạnh mật khẩu.
+- **Hồ sơ / Cài đặt / Thông báo:** sửa thông tin và đổi mật khẩu; tuỳ chọn Sáng–Tối–Theo hệ thống, 4 màu nhấn, giảm hiệu ứng chuyển động; thông báo suy ra từ dữ liệu thật theo vai trò kèm bộ lọc và đánh dấu đã đọc.
+- **Tích hợp chéo:** menu theo vai trò trong `js/main.js` (`NAV_STUDENT`/`NAV_TEACHER`/`NAV_ADMIN`/`NAV_VISITOR`), điều hướng sau đăng nhập theo `ROLE_HOME`, cổng đăng nhập `js/teacher-auth.js` cho 5 màn giảng viên.
+- Chi tiết ở [docs/sv3-README.md](docs/sv3-README.md), [docs/sv3-checklist.md](docs/sv3-checklist.md) và [docs/sv3-integration-report.md](docs/sv3-integration-report.md).
+
 ## 7. Quy trình làm việc nhóm
 
 - Nhánh: `main` (bản ổn định) ← `dev` (tích hợp) ← `feature/<ten-tinh-nang>` (mỗi thành viên làm trên nhánh riêng).
@@ -115,14 +184,38 @@ Chi tiết từng màn hình xem tại [docs/screen-list.md](docs/screen-list.md
 
 ## 8. Tài liệu khác
 
-- [docs/screen-list.md](docs/screen-list.md) — danh sách màn hình, luồng và trạng thái.
-- [docs/ai-usage-report.md](docs/ai-usage-report.md) — khai báo minh bạch việc sử dụng AI khi xây dựng.
-- [design/mockup-outline.md](design/mockup-outline.md) — đề cương bố cục, màu sắc, chữ và trạng thái cho từng frame mockup.
+- [docs/screen-list.md](docs/screen-list.md) — bảng kiểm kê 24 màn hình, đánh số theo trật tự luồng người dùng.
+- [docs/team-assignment.md](docs/team-assignment.md) — phân công theo đề bài, trách nhiệm chéo, quy ước nhánh và thứ tự merge.
+- [docs/project-proposal.md](docs/project-proposal.md) — đề xuất dự án và tiêu chí tự đánh giá theo trọng số đề bài.
+- [docs/team-defect-report.md](docs/team-defect-report.md) — rà soát chéo giữa 3 nhánh: lỗi của từng thành viên, mức độ và trạng thái đã sửa.
+- [docs/trello-board.csv](docs/trello-board.csv) — 38 thẻ Trello, nhập được trực tiếp vào Trello.
+- [docs/ai-usage-report.md](docs/ai-usage-report.md) — khai báo minh bạch việc sử dụng AI (bản của SV1); bản của SV2 và SV3 ở `docs/sv2-ai-usage-report.md` và `docs/sv3-ai-usage-report.md`.
+- [docs/sv2-README.md](docs/sv2-README.md) · [docs/sv3-README.md](docs/sv3-README.md) — thuyết minh riêng của từng khu vực.
+- [docs/sv3-obs-video-outline.md](docs/sv3-obs-video-outline.md) — kịch bản video OBS theo 7 yếu tố bắt buộc của đề bài.
+- [design/mockup-outline.md](design/mockup-outline.md) · [design/mockup-outline-sv3.md](design/mockup-outline-sv3.md) — đề cương bố cục, màu sắc, chữ và trạng thái cho từng frame mockup.
 - [design/mockups/](design/mockups/) — bộ 23 ảnh mockup PNG xuất sẵn từ giao diện (sơ đồ luồng, 9 màn desktop 1440px + 6 dialog, 5 màn mobile 375px, bảng thành phần) — kéo thả vào Figma/Canva.
+- [design/screenshots/](design/screenshots/) — ảnh chụp giao diện thật của khu quản trị, khu tài khoản và chế độ tối trên màn hình của SV1.
 - [design/figma-link.txt](design/figma-link.txt) — nơi cập nhật link Figma/Canva và video demo.
 
-## 9. Việc còn lại của SV1
+## 9. Việc còn lại của nhóm
+
+**Cả nhóm**
+
+- Quay video demo bằng OBS cho từng thành viên theo kịch bản ở `docs/sv3-obs-video-outline.md` (đủ 7 yếu tố bắt buộc).
+- Nhập `docs/trello-board.csv` vào Trello của nhóm và gắn link vào `design/figma-link.txt`.
+- Mỗi thành viên mở Pull Request từ nhánh `feature/*` vào `dev` và nhờ **thành viên khác** review trước khi merge — đề bài yêu cầu người review khác người viết.
+
+**SV1**
 
 - Kéo 23 ảnh trong `design/mockups/` vào file Figma/Canva (theo bảng trong `design/figma-link.txt`), lấy link và điền vào `design/figma-link.txt`.
-- Quay video demo (OBS) các luồng khách + sinh viên.
-- Nhờ thành viên khác review Pull Request trước khi merge vào `dev`.
+- Rà responsive toàn dự án sau khi khu giảng viên đã nạp `css/style.css`.
+
+**SV2**
+
+- Gộp tầng dữ liệu: chuyển `marcompass_sv2_db_v1` về dùng chung `marcompass_db_v1` của `js/api.js`. Chưa làm được vì hai mô hình dữ liệu khác nhau về trường (`submissions` của SV1 dùng `answers`/`pScores`, của SV2 dùng `content`/`studentName`; `exercises` của SV1 dùng `questions[]`, của SV2 dùng `focusP`) và `users` trùng id nhưng khác tên, khác đuôi email (`@tlus.edu.vn` so với `@e.tlu.edu.vn`). Cần chủ nhánh SV2 viết lại 5 module. Chi tiết ở lỗi B3 của `docs/team-defect-report.md`.
+- Kiểm thử đa trình duyệt (Chrome, Edge, Cốc Cốc) ở 375px và 1440px.
+
+**SV3**
+
+- Đo lại tỉ lệ tương phản từng cặp màu ở chế độ tối và cập nhật nhãn tự đánh giá trong trang Cài đặt.
+- Đối chiếu bảng kiểm kê lần cuối sau khi SV2 gộp xong tầng dữ liệu.

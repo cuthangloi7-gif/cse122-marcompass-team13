@@ -27,7 +27,28 @@ Cập nhật: 21/12/2026 · Phụ trách đợt này: SV1 (Khách + Sinh viên +
 
 | Màn hình dự kiến | Vai trò | Trạng thái |
 |---|---|---|
-| Dashboard giảng viên, quản lý lớp/bài tập, chấm bài | Giảng viên | Chưa thực hiện trong nhánh `feature/sv1-khach-sinh-vien` |
-| Quản trị người dùng, nội dung, thống kê hệ thống | Quản trị viên | Chưa thực hiện trong nhánh `feature/sv1-khach-sinh-vien` |
+| Dashboard giảng viên, quản lý lớp/bài tập, chấm bài | Giảng viên | SV2 phụ trách — xem nhánh `feature/sv2-giang-vien` |
+| Quản trị người dùng, nội dung, thống kê hệ thống | Quản trị viên | SV3 đã thực hiện — xem mục 4 bên dưới |
 
 > Dữ liệu mẫu đã có sẵn tài khoản giảng viên (`dung.pham@e.tlu.edu.vn`) và quản trị viên (`admin@e.tlu.edu.vn`), mật khẩu `123456`, để nhóm phát triển tiếp.
+
+## 4. Màn hình trong phạm vi SV3 (Quản trị viên + tích hợp)
+
+| # | Màn hình | File | Vai trò | Trạng thái | Chức năng chính | Dữ liệu dùng |
+|---|---|---|---|---|---|---|
+| 10 | Giám sát hệ thống | `pages/admin-dashboard.html` | Quản trị viên | Hoàn thành | 4 chỉ số vận hành (người dùng, case study, bài chờ chấm, điểm trung bình), hàng đợi cần xử lý, rà soát toàn vẹn dữ liệu (khoá ngoại mồ côi), 4 biểu đồ cột thuần CSS (vai trò / trạng thái case study / trạng thái bài nộp / ngành), hoạt động gần đây, nút làm mới | `users`, `campaigns`, `exercises`, `submissions`, `segments`, `topics`, `courses`, `mktMixes`, `journeys` |
+| 11 | Quản lý người dùng | `pages/admin-user.html` | Quản trị viên | Hoàn thành | Tìm kiếm (tên/email/MSSV/lớp), lọc theo vai trò và trạng thái kèm số đếm, bảng sắp xếp 4 cột, phân trang 5–8–12–20 dòng, thêm/sửa qua hộp thoại có validate (email duy nhất, mật khẩu ≥ 6 ký tự, trường theo vai trò), khoá/mở khoá có xác nhận, xoá có xác nhận, tự bảo vệ tài khoản đang đăng nhập, xuất JSON đã che mật khẩu | `users` |
+| 12 | Kho case study & cấu hình | `pages/admin-config.html` | Quản trị viên | Hoàn thành | 3 tab điều hướng bằng chuột và phím: (1) kho case study — tìm kiếm, lọc theo ngành và trạng thái duyệt, thêm/sửa/xoá, bật–tắt công khai, cột “độ đầy đủ” cảnh báo thiếu 4P hoặc Journey; (2) chuẩn hoá dữ liệu — 7 phép rà soát và nút chuẩn hoá tự động trường `status`; (3) cấu hình hệ thống — tham số nền tảng, dung lượng kho, xuất toàn bộ JSON, khôi phục dữ liệu gốc qua `resetDb()` | `campaigns`, `segments`, `mktMixes`, `journeys`, `exercises`, `submissions`, `users`, `topics`, `courses` |
+| 13 | Không có quyền truy cập | `pages/403.html` | Dùng chung | Hoàn thành | Trang trạng thái 403, nút điều hướng theo vai trò người đang đăng nhập | session |
+| 14 | Không tìm thấy trang | `pages/404.html` | Dùng chung | Hoàn thành | Trang trạng thái 404, hiển thị đường dẫn đã yêu cầu | — |
+
+### Tích hợp dùng chung do SV3 thực hiện
+
+| File | Thay đổi | Lý do |
+|---|---|---|
+| `js/main.js` | Thêm `NAV_TEACHER`, `NAV_ADMIN`, `ROLE_HOME` và hàm `navForRole(user, isStudentPage)`; nút “Vào Dashboard” trên header trỏ đúng trang theo vai trò | Trước đó header chỉ phân biệt khách/sinh viên nên giảng viên và quản trị viên đăng nhập vẫn thấy menu khách. Đây là trách nhiệm chéo “tích hợp bố cục, điều hướng” của SV3 |
+| `css/admin.css` | Tệp mới, 60 quy tắc, chỉ chứa class dùng riêng khu vực quản trị (`.mc-dialog` nền, `.mc-admin-*`, `.mc-bar-*`, `.mc-queue-*`, `.mc-pagination`, `.mc-status-*`) | Theo tiền lệ `css/teacher.css` của SV2: không sửa `css/style.css` 3983 dòng của SV1 để tránh xung đột khi merge |
+| `js/admin-shared.js` | Tệp mới: `requireAdmin()`, nhãn vai trò/trạng thái, `barChart()`, `paginate()`, `confirmDialog()` trả về Promise, `validateForm()`, `stateBlock()` | Không sửa `js/api.js` của SV1; toàn bộ thao tác dữ liệu vẫn qua `list/get/create/update/remove` |
+
+> Khu vực quản trị chỉ truy cập được bằng tài khoản `admin@e.tlu.edu.vn` (mật khẩu `123456`). Vai trò khác bị chuyển hướng sang `pages/403.html`.
+

@@ -15,7 +15,7 @@ MarCompass là nền tảng web mô phỏng quá trình học Marketing thực h
 
 ## 2. Chạy thử dự án
 
-**Link demo trực tuyến (gửi giảng viên):** https://marcompass-team13-ueck89x6ow9.qoder.website — bản phát hành công khai từ nhánh `main`, truy cập không cần đăng nhập Qoder; đăng nhập vào web bằng các tài khoản demo ở mục 3. Đã kiểm tra trên bản phát hành: luồng đăng nhập sinh viên vào đúng `student-dashboard.html`, giảng viên và quản trị viên vào đúng khu của mình, và 24 trang không tràn ngang ở 375px.
+**Link demo trực tuyến (gửi giảng viên):** https://marcompass-team13-ueck89x6ow9.qoder.website — bản phát hành công khai từ nhánh `main`, truy cập không cần đăng nhập Qoder; đăng nhập vào web bằng các tài khoản demo ở mục 3. Đã kiểm tra trên bản phát hành: 24 trang đều trả về HTTP 200 và không có tài nguyên nào lỗi; đăng nhập đúng vai trò vào đúng `student-dashboard.html` / `teacher-dashboard.html` / `admin-dashboard.html`; sai vai trò bị chuyển sang `403.html`, chưa đăng nhập bị chuyển sang `login.html?redirect=...`; bảng ở khu giảng viên và 24 trang không tràn ngang ở 375px; console không còn lỗi (đã bỏ bước dò `http://localhost:3000` trên bản deploy) và các thao tác xóa/lưu trữ dùng hộp thoại xác nhận trong trang thay cho `confirm()` gốc. Chi tiết lỗi đã phát hiện và cách sửa ở `docs/team-defect-report.md`.
 
 Chạy cục bộ: dự án dùng ES Modules nên cần chạy qua HTTP server (không mở trực tiếp `file://`):
 

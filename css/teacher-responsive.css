@@ -56,4 +56,12 @@
     max-width: 100%;
     width: 100%;
   }
+
+  /* Flex item mac dinh min-width:auto, nen table { min-width: 680px } day ca
+     layout rong hon viewport va .table-wrap khong con cho de cuon ngang. */
+  .main-area,
+  .page-content,
+  .card {
+    min-width: 0;
+  }
 }

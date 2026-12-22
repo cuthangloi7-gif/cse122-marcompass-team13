@@ -215,6 +215,7 @@ Chi tiết chức năng và dữ liệu của từng màn hình xem tại [docs/
 
 - Gộp tầng dữ liệu: chuyển `marcompass_sv2_db_v1` về dùng chung `marcompass_db_v1` của `js/api.js`. Chưa làm được vì hai mô hình dữ liệu khác nhau về trường (`submissions` của SV1 dùng `answers`/`pScores`, của SV2 dùng `content`/`studentName`; `exercises` của SV1 dùng `questions[]`, của SV2 dùng `focusP`) và `users` trùng id nhưng khác tên, khác đuôi email (`@tlus.edu.vn` so với `@e.tlu.edu.vn`). Cần chủ nhánh SV2 viết lại 5 module. Chi tiết ở lỗi B3 của `docs/team-defect-report.md`.
 - Kiểm thử đa trình duyệt (Chrome, Edge, Cốc Cốc) ở 375px và 1440px. SV3 đã đo trước cả 24 trang ở 375px trên Chrome: 23 trang không tràn ngang, riêng `pages/teacher-dashboard.html` tràn 378px và đã vá trong `css/teacher-responsive.css` (lỗi B10 của `docs/team-defect-report.md`); phần còn lại cần SV2 chạy trên Edge và Cốc Cốc.
+- Cho khu giảng viên theo chế độ tối: 5 trang giảng viên hiện vẫn sáng khi người dùng chọn "Tối" ở trang Cài đặt, vì không nạp `js/main.js` và `css/teacher.css` có hệ token `--surface: #ffffff` riêng (lỗi B11 của `docs/team-defect-report.md`). SV3 không tự đổi hệ token màu của khu giảng viên.
 
 **SV3**
 

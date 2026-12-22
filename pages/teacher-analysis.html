@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân tích lớp học — MarCompass</title>
+  <link rel="stylesheet" href="../css/teacher.css">
+  <link rel="stylesheet" href="../css/teacher-responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page-content">
+        <section class="stats-grid" id="analysisStats" aria-label="Tổng hợp điểm"></section>
+
+        <section class="grid-2">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Điểm trung bình theo từng khâu 4P</h2>
+            </div>
+            <div id="fourPChart"></div>
+            <p class="text-muted" style="margin-top:14px;">
+              Màu xanh lá: >= 7.5 (Tốt) · Màu cam: 6.0 - 7.4 (Trung bình) · Màu đỏ: &lt; 6.0 (Yếu, cần ôn lại).
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Nhận định & Gợi ý giảng dạy</h2>
+            </div>
+            <div id="weakestAdvice"></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Bảng tổng hợp mức nắm bài theo sinh viên</h2>
+          </div>
+          <div id="studentScoreTable"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/teacher-seed-data.js"></script>
+  <script src="../js/teacher-api.js"></script>
+  <script src="../js/teacher-main.js"></script>
+  <script src="../js/modules/teacher-analysis.js"></script>
+</body>
+</html>
+

@@ -1503,10 +1503,20 @@ a:hover {
   margin: 0 auto 1rem;
 }
 
-.mc-state h3 {
+.mc-state h1 {
   font-size: 1.12rem;
   font-weight: 800;
   margin: 0 0 0.35rem;
+}
+
+.mc-noscript {
+  margin: 0;
+  padding: 0.85rem 1.25rem;
+  background: #fef3c7;
+  border-bottom: 1px solid #f59e0b;
+  color: #78350f;
+  font-size: 0.9rem;
+  text-align: center;
 }
 
 .mc-state p {
@@ -1920,7 +1930,7 @@ a:hover {
   color: #fbcfe8;
 }
 
-.mc-auth-side h2 {
+.mc-auth-side h1 {
   color: #fff;
   font-size: 1.75rem;
   font-weight: 800;
@@ -1978,7 +1988,7 @@ a:hover {
   padding: 2.5rem;
 }
 
-.mc-auth-main h1 {
+.mc-auth-main h2 {
   font-size: 1.55rem;
   font-weight: 800;
   margin: 0 0 0.35rem;

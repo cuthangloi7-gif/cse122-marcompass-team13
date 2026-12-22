@@ -162,6 +162,12 @@ Dòng 1 của `pages/teacher-dashboard.html` là `U+FEFF` trước `<!DOCTYPE>`.
 
 `grep "teacher-dashboard.html"` trên `origin/dev` = 0 file, trên nhánh SV1 = 0 file. SV3 đã thêm `NAV_TEACHER` vào `js/main.js`, nhưng chỉ có tác dụng khi trang giảng viên nạp `js/main.js` (xem B2). Hiện tại người dùng bình thường không có cách nào đi tới khu giảng viên.
 
+### B10. 🟠 `teacher-dashboard.html` tràn ngang ở viewport 375px
+
+Đo ngày 22/12 bằng iframe 375px trên server cục bộ, sau khi bảng đã nạp đủ 7 dòng: `documentElement.scrollWidth = 753`, trong khi 23 trang còn lại đều ≤ 375. Nguyên nhân: `.app-layout { display: flex }` (css/teacher.css:52) nên `.main-area` là flex item có `min-width` mặc định `auto`; `table { min-width: 680px }` (css/teacher.css:389) vì thế đẩy cả layout rộng ra và `.table-wrap { overflow-x: auto }` không còn chỗ để cuộn. Bốn trang giảng viên còn lại không bị vì bảng của chúng nằm trong `.grid-2` có `minmax(0, 1fr)`.
+
+> ✅ **SV3 đã sửa** — `css/teacher-responsive.css`, trong khối `@media (max-width: 768px)` thêm `.main-area, .page-content, .card { min-width: 0 }`. Đo lại A/B trên cùng một trang: có quy tắc thì `scrollWidth = 360` và `.table-wrap` = 287/680 (bảng cuộn trong wrapper); ghi đè lại `min-width: auto` thì số trở về 753 và 680/680. Desktop 1440px không đổi vì quy tắc nằm trong media query. Việc còn lại của SV2: chạy lại trên Edge và Cốc Cốc (TASK-38).
+
 ---
 
 ## C. Việc chung của nhóm (không thuộc riêng ai)

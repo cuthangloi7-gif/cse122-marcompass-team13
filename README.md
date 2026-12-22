@@ -52,6 +52,7 @@ Sau khi đăng nhập, `js/main.js` tự đưa người dùng về trang chủ c
 
 ```
 .
+├── .gitignore                     # Bỏ qua tệp hệ thống, biên tập và node_modules
 ├── index.html                     # 1. Trang chủ (khách) — SV1
 ├── pages/                         # 23 màn hình còn lại, đặt tên theo đúng bảng kiểm kê
 │   ├── visitor-campaign-gallery.html   # 2. Case study (khách) — SV1
@@ -94,7 +95,7 @@ Sau khi đăng nhập, `js/main.js` tự đưa người dùng về trang chủ c
 │   ├── teacher-seed-data.js       # Dữ liệu mẫu khu giảng viên — SV2
 │   ├── admin-shared.js            # Helper khu quản trị (requireAdmin, barChart, paginate...) — SV3
 │   ├── account-shared.js          # Tuỳ chọn giao diện, thông báo, subnav tài khoản — SV3
-│   └── modules/                   # 1 file cho mỗi màn hình (23 file)
+│   └── modules/                   # 23 file cho 24 màn hình (403 và 404 dùng chung status-page.js)
 ├── assets/data/
 │   ├── seed.js                    # Dữ liệu mẫu dùng chung (users, topics, segments, campaigns, mktMixes, journeys, exercises, submissions) — SV1
 │   └── teacher-db.json            # Dữ liệu mẫu khu giảng viên — SV2
@@ -213,7 +214,7 @@ Chi tiết chức năng và dữ liệu của từng màn hình xem tại [docs/
 **SV2**
 
 - Gộp tầng dữ liệu: chuyển `marcompass_sv2_db_v1` về dùng chung `marcompass_db_v1` của `js/api.js`. Chưa làm được vì hai mô hình dữ liệu khác nhau về trường (`submissions` của SV1 dùng `answers`/`pScores`, của SV2 dùng `content`/`studentName`; `exercises` của SV1 dùng `questions[]`, của SV2 dùng `focusP`) và `users` trùng id nhưng khác tên, khác đuôi email (`@tlus.edu.vn` so với `@e.tlu.edu.vn`). Cần chủ nhánh SV2 viết lại 5 module. Chi tiết ở lỗi B3 của `docs/team-defect-report.md`.
-- Kiểm thử đa trình duyệt (Chrome, Edge, Cốc Cốc) ở 375px và 1440px.
+- Kiểm thử đa trình duyệt (Chrome, Edge, Cốc Cốc) ở 375px và 1440px. SV3 đã đo trước cả 24 trang ở 375px trên Chrome: 23 trang không tràn ngang, riêng `pages/teacher-dashboard.html` tràn 378px và đã vá trong `css/teacher-responsive.css` (lỗi B10 của `docs/team-defect-report.md`); phần còn lại cần SV2 chạy trên Edge và Cốc Cốc.
 
 **SV3**
 

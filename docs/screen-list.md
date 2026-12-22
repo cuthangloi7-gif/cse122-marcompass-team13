@@ -37,6 +37,8 @@ Cập nhật: 22/12/2026 · Đủ 24 màn hình của cả 3 thành viên, đán
 >
 > **Đợt tích hợp 22/12/2026 đã bổ sung cho cả 5 màn:** cổng đăng nhập `js/teacher-auth.js` đọc chung phiên `marcompass_session_v1` và danh sách `users` của `marcompass_db_v1` (khách bị đưa về `login.html?redirect=`, sai vai trò bị đưa về `403.html`); nạp `css/style.css`, font Be Vietnam Pro, favicon, meta description và `<noscript>`; `<h1>` tĩnh trong HTML; modal đóng bằng Escape có focus-trap và trả focus; toast có `role="status"` + `aria-live`; sidebar hiện đúng tên giảng viên đang đăng nhập và có nút Đăng xuất. Chủ ý **không** nạp Bootstrap vào khu này vì `.modal { display:none }` và `.toast { opacity:0 }` của Bootstrap làm hỏng modal/toast mà `teacher.css` không định nghĩa lại.
 >
+> **Đợt rà responsive 22/12:** đo cả 24 trang bằng iframe 375px trên server cục bộ (`py -m http.server`) sau khi dữ liệu đã nạp xong — 23 trang không tràn ngang, riêng `teacher-dashboard.html` tràn 378px vì `.main-area` là flex item có `min-width: auto` trong khi bảng đặt `min-width: 680px`. Đã vá trong `css/teacher-responsive.css` bằng `.main-area, .page-content, .card { min-width: 0 }`; đo lại còn `scrollWidth = 360` và bảng cuộn bên trong `.table-wrap`. Chi tiết ở lỗi B10 của `docs/team-defect-report.md`.
+>
 > Dữ liệu mẫu đã có sẵn tài khoản giảng viên (`dung.pham@e.tlu.edu.vn`) và quản trị viên (`admin@e.tlu.edu.vn`), mật khẩu `123456`.
 
 ## 4. Màn hình trong phạm vi SV3 (Quản trị viên + tích hợp)

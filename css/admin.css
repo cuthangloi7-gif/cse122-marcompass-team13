@@ -1,0 +1,313 @@
+/* ==========================================================================
+   MarCompass – Admin layer (SV3)
+   Bổ sung cho css/style.css. Chỉ chứa class dùng riêng cho khu vực Quản trị
+   viên nên không ảnh hưởng màn hình của SV1/SV2.
+   ========================================================================== */
+
+/* ---------- Dialog nền (style.css mới chỉ có .dialog-title và ::backdrop) ---------- */
+.mc-dialog {
+  width: min(680px, calc(100vw - 2rem));
+  max-height: min(86vh, 780px);
+  overflow: auto;
+  padding: 0;
+  border: 1px solid var(--mc-line);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--mc-ink);
+  box-shadow: var(--mc-shadow);
+}
+
+.mc-dialog[open] {
+  animation: mc-dialog-in 0.18s ease-out;
+}
+
+@keyframes mc-dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.mc-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem 0.75rem;
+}
+
+.mc-dialog-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.35rem 1.25rem;
+  border-top: 1px solid var(--mc-line);
+}
+
+.mc-dialog--sm { width: min(440px, calc(100vw - 2rem)); }
+.mc-dialog--lg { width: min(880px, calc(100vw - 2rem)); }
+
+/* ---------- Điều hướng phụ khu vực admin ---------- */
+.mc-admin-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.mc-admin-subnav .mc-chip[aria-current="page"] {
+  border-color: var(--mc-primary);
+  background: var(--mc-primary-soft);
+  color: var(--mc-primary-strong);
+}
+
+/* ---------- Lưới bố cục admin ---------- */
+.mc-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.mc-admin-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mc-admin-grid--wide { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+
+/* ---------- Biểu đồ cột thuần CSS ---------- */
+.mc-bar-chart { display: grid; gap: 0.85rem; }
+
+.mc-bar-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 0.9fr) minmax(0, 3fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mc-bar-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--mc-ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mc-bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.mc-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--mc-gradient);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-bar-fill.mc-tone-primary { background: var(--mc-primary); }
+.mc-bar-fill.mc-tone-success { background: #10b981; }
+.mc-bar-fill.mc-tone-warning { background: #f59e0b; }
+.mc-bar-fill.mc-tone-danger { background: #f43f5e; }
+.mc-bar-fill.mc-tone-info { background: #0ea5e9; }
+
+.mc-bar-value {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--mc-ink);
+  min-width: 2ch;
+  text-align: right;
+}
+
+/* ---------- Ô người dùng trong bảng ---------- */
+.mc-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.mc-user-cell .mc-avatar { flex-shrink: 0; }
+
+.mc-user-cell-name {
+  font-weight: 700;
+  color: var(--mc-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mc-user-cell-sub {
+  font-size: 0.78rem;
+  color: var(--mc-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mc-table td.mc-cell-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.mc-table .mc-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.mc-table .mc-sortable:hover { color: var(--mc-primary-strong); }
+.mc-table .mc-sortable[aria-sort]::after { content: " ↓"; font-size: 0.7rem; }
+.mc-table .mc-sortable[aria-sort="ascending"]::after { content: " ↑"; }
+
+/* ---------- Phân trang ---------- */
+.mc-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.1rem;
+  font-size: 0.86rem;
+  color: var(--mc-muted);
+}
+
+.mc-pagination-btns { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+
+.mc-page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 0.6rem;
+  border-radius: 10px;
+  border: 1px solid var(--mc-line);
+  background: #fff;
+  color: var(--mc-ink-soft);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.mc-page-btn:hover:not(:disabled) { border-color: var(--mc-primary); color: var(--mc-primary-strong); }
+.mc-page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.mc-page-btn.is-active { background: var(--mc-primary); border-color: var(--mc-primary); color: #fff; }
+
+/* ---------- Danh sách hàng đợi duyệt ---------- */
+.mc-queue { display: grid; gap: 0.7rem; }
+
+.mc-queue-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--mc-line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.mc-queue-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.mc-queue-body { flex: 1 1 auto; min-width: 0; }
+.mc-queue-title { font-weight: 700; font-size: 0.9rem; margin: 0; }
+.mc-queue-sub { font-size: 0.79rem; color: var(--mc-muted); margin: 0.1rem 0 0; }
+
+/* ---------- Dòng hoạt động gần đây ---------- */
+.mc-activity {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.mc-activity li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  grid-template-areas: "icon text date" "icon meta meta";
+  align-items: center;
+  gap: 0.1rem 0.6rem;
+  padding: 0.6rem 0.35rem;
+  border-bottom: 1px dashed var(--mc-line);
+}
+
+.mc-activity li:last-child { border-bottom: 0; }
+.mc-activity-icon { grid-area: icon; font-size: 1rem; }
+.mc-activity-text { grid-area: text; font-size: 0.87rem; font-weight: 600; color: var(--mc-ink); }
+.mc-activity-meta { grid-area: meta; font-size: 0.78rem; color: var(--mc-muted); }
+.mc-activity-date { grid-area: date; font-size: 0.78rem; color: var(--mc-muted); white-space: nowrap; }
+
+.mc-check-list li.is-bad .mc-check-mark { background: #ffe4e6; color: #be123c; }
+.mc-check-list--stack { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+
+/* ---------- Cấu hình: hàng chuyển đổi ---------- */
+.mc-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px dashed var(--mc-line);
+}
+
+.mc-switch-row:last-child { border-bottom: 0; }
+.mc-switch-row p { margin: 0; font-size: 0.84rem; color: var(--mc-muted); }
+.mc-switch-row strong { display: block; font-size: 0.92rem; color: var(--mc-ink); }
+
+.mc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.mc-form-grid .mc-span-2 { grid-column: 1 / -1; }
+
+/* ---------- Trang trạng thái 403/404 ---------- */
+.mc-status-page {
+  min-height: 62vh;
+  display: grid;
+  place-items: center;
+  padding: 3rem 1rem;
+}
+
+.mc-status-code {
+  font-size: clamp(3.6rem, 13vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: var(--mc-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0 0 0.5rem;
+}
+
+/* ---------- Responsive riêng khu vực admin ---------- */
+@media (max-width: 992px) {
+  .mc-admin-grid,
+  .mc-admin-grid--3,
+  .mc-admin-grid--wide { grid-template-columns: minmax(0, 1fr); }
+  .mc-form-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 576px) {
+  .mc-bar-row { grid-template-columns: minmax(70px, 1fr) auto; grid-template-areas: "label value" "track track"; }
+  .mc-bar-label { grid-area: label; }
+  .mc-bar-value { grid-area: value; }
+  .mc-bar-track { grid-area: track; }
+  .mc-dialog-head, .mc-dialog-foot { padding-left: 1rem; padding-right: 1rem; }
+  .mc-dialog-foot .mc-btn { flex: 1 1 auto; }
+}
+
+@media print {
+  .mc-admin-subnav, .mc-pagination, .mc-cell-actions, .mc-toolbar { display: none !important; }
+}

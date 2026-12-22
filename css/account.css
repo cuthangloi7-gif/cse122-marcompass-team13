@@ -1,0 +1,580 @@
+/* ============================================================================
+   css/account.css — Khu vực tài khoản dùng chung (SV3)
+   Nạp sau style.css / responsive.css / admin.css. Không ghi đè lớp nghiệp vụ
+   của SV1: mọi quy tắc ở đây đều dùng class mới hoặc modifier riêng.
+   ========================================================================== */
+
+.mc-account-page {
+  padding: 2rem 0 3.5rem;
+}
+
+.mc-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* ---------- Đăng ký / Quên mật khẩu ---------- */
+
+.mc-auth-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  gap: 2rem;
+  align-items: start;
+}
+
+.mc-auth-aside {
+  background: var(--mc-gradient);
+  color: #fff;
+  border-radius: var(--mc-radius-lg);
+  padding: 2rem;
+  box-shadow: var(--mc-shadow-lg);
+}
+
+.mc-auth-aside .mc-eyebrow {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.mc-auth-aside h1 {
+  margin: 0.2rem 0 0.8rem;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1.2;
+  color: #fff;
+}
+
+.mc-auth-aside p {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.95rem;
+}
+
+.mc-auth-aside .mc-check-list {
+  margin-top: 1.4rem;
+}
+
+.mc-auth-aside .mc-check-list li {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.mc-auth-aside .mc-check-mark {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.mc-auth-card--narrow {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.mc-flow-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 auto 1.4rem;
+  max-width: 720px;
+}
+
+.mc-flow-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--mc-line);
+  background: var(--mc-surface);
+  color: var(--mc-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.mc-flow-step b {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--mc-surface-soft);
+  color: var(--mc-muted);
+  font-size: 0.78rem;
+}
+
+.mc-flow-step.is-active {
+  border-color: var(--mc-primary);
+  color: var(--mc-primary-strong);
+  background: var(--mc-primary-soft);
+}
+
+.mc-flow-step.is-active b {
+  background: var(--mc-primary);
+  color: #fff;
+}
+
+.mc-flow-step.is-done b {
+  background: #10b981;
+  color: #fff;
+}
+
+.mc-flow-step.is-done {
+  color: var(--mc-ink-soft);
+}
+
+.mc-code {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 8px;
+  background: var(--mc-primary-soft);
+  color: var(--mc-primary-strong);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.mc-strength {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--mc-line);
+  overflow: hidden;
+  margin-top: 0.45rem;
+}
+
+.mc-strength span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: #e11d48;
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.mc-strength span[data-level="3"] { background: #d97706; }
+.mc-strength span[data-level="4"] { background: #0284c7; }
+.mc-strength span[data-level="5"] { background: #10b981; }
+
+/* ---------- Biểu mẫu dùng chung khu tài khoản ---------- */
+
+.mc-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.mc-form-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--mc-ink-soft);
+}
+
+.mc-form-field input[readonly] {
+  background: var(--mc-surface-soft);
+  color: var(--mc-muted);
+  cursor: not-allowed;
+}
+
+.mc-req {
+  color: var(--mc-accent);
+}
+
+.mc-mini-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: var(--mc-muted);
+}
+
+.mc-link-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--mc-primary);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.mc-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------- Hồ sơ ---------- */
+
+.mc-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.mc-profile-main {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.mc-profile-id {
+  padding: 1.6rem;
+  position: sticky;
+  top: 92px;
+}
+
+.mc-profile-id-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--mc-line);
+}
+
+.mc-profile-id-top h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.mc-avatar--lg {
+  width: 62px;
+  height: 62px;
+  font-size: 1.35rem;
+  flex: 0 0 auto;
+}
+
+.mc-dl {
+  margin: 1.1rem 0 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.mc-dl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--mc-line);
+  font-size: 0.9rem;
+}
+
+.mc-dl-row:last-child {
+  border-bottom: 0;
+}
+
+.mc-dl-row dt {
+  color: var(--mc-muted);
+  font-weight: 600;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.mc-dl-row dt small {
+  font-size: 0.76rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.mc-dl-row dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  color: var(--mc-ink);
+  overflow-wrap: anywhere;
+}
+
+.mc-dl-row--total {
+  border-top: 2px solid var(--mc-line);
+  border-bottom: 0;
+  margin-top: 0.4rem;
+  padding-top: 0.7rem;
+  font-weight: 800;
+}
+
+/* ---------- Cài đặt ---------- */
+
+.mc-choice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: var(--mc-surface-soft);
+  border: 1px solid var(--mc-line);
+}
+
+.mc-choice-btn {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.5rem 1.05rem;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--mc-muted);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.mc-choice-btn:hover {
+  color: var(--mc-ink);
+}
+
+.mc-choice-btn.is-active {
+  background: var(--mc-gradient);
+  color: #fff;
+  box-shadow: 0 8px 18px -10px rgba(79, 70, 229, 0.7);
+}
+
+.mc-accent-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.1rem;
+  padding: 1rem;
+  border-radius: var(--mc-radius);
+  border: 1px dashed var(--mc-line);
+  background: var(--mc-surface-soft);
+}
+
+.mc-accent-preview .mc-bar {
+  flex: 1 1 140px;
+}
+
+.mc-motion-demo {
+  margin-top: 1rem;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--mc-surface-soft);
+  border: 1px solid var(--mc-line);
+  overflow: hidden;
+  position: relative;
+}
+
+.mc-motion-dot {
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: var(--mc-gradient);
+  animation: mc-slide 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes mc-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100% + 18vw)); }
+}
+
+.mc-settings-table .mc-dl-row dd {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Thông báo ---------- */
+
+.mc-notif-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 1.1rem;
+}
+
+.mc-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mc-chip-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--mc-surface-soft);
+  color: var(--mc-muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.mc-chip.is-active .mc-chip-count {
+  background: rgba(255, 255, 255, 0.28);
+  color: inherit;
+}
+
+.mc-notif-list {
+  min-height: 220px;
+}
+
+.mc-notif-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.mc-notif {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-line);
+  border-radius: var(--mc-radius);
+  box-shadow: var(--mc-shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mc-notif:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--mc-shadow);
+}
+
+.mc-notif.is-unread {
+  border-left: 4px solid var(--mc-primary);
+}
+
+.mc-notif-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  flex: 1 1 auto;
+  padding: 1rem 0.4rem 1rem 1rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.mc-notif-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  font-size: 1.15rem;
+  background: var(--mc-primary-soft);
+}
+
+.mc-notif-body {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.mc-notif-body b {
+  font-size: 0.98rem;
+  color: var(--mc-ink);
+}
+
+.mc-notif-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--mc-muted);
+}
+
+.mc-notif-body small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  color: var(--mc-muted);
+}
+
+.mc-notif-dot {
+  align-self: center;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mc-accent);
+  flex: 0 0 auto;
+}
+
+.mc-notif .mc-icon-btn {
+  align-self: center;
+  margin-right: 0.6rem;
+}
+
+/* ---------- Skeleton bổ sung ---------- */
+
+.mc-skeleton--avatar {
+  height: 260px;
+}
+
+.mc-skeleton--rows {
+  height: 150px;
+}
+
+/* ---------- Nút chuông ở thanh điều hướng ---------- */
+
+.mc-bell {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--mc-line);
+  background: var(--mc-surface);
+  color: var(--mc-ink-soft);
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+
+.mc-bell-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--mc-accent);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 992px) {
+  .mc-auth-wrap,
+  .mc-profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mc-profile-id {
+    position: static;
+  }
+}
+
+@media (max-width: 576px) {
+  .mc-account-page {
+    padding: 1.2rem 0 2.5rem;
+  }
+
+  .mc-auth-aside {
+    padding: 1.4rem;
+  }
+
+  .mc-notif-main {
+    padding: 0.85rem 0.3rem 0.85rem 0.8rem;
+  }
+
+  .mc-form-foot .mc-btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media print {
+  .mc-navbar,
+  .mc-footer,
+  .mc-head-actions,
+  .mc-notif-toolbar {
+    display: none !important;
+  }
+}

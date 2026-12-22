@@ -74,8 +74,9 @@ Trang đăng nhập có nút đăng nhập nhanh cho 2 tài khoản sinh viên d
 │   ├── screen-list.md             # Danh sách màn hình & trạng thái
 │   └── ai-usage-report.md         # Khai báo sử dụng AI
 └── design/
-    ├── figma-link.txt             # Link thiết kế (Figma/Canva) — SV1 cập nhật
-    └── mockup-outline.md          # Đề cương bố cục để vẽ mockup 8 màn hình
+    ├── figma-link.txt             # Link Figma/Canva + video demo — SV1 cập nhật
+    ├── mockup-outline.md          # Đề cương bố cục để vẽ mockup 9 màn hình
+    └── mockups/                   # 23 ảnh mockup PNG (sơ đồ, desktop 1440, mobile 375, thành phần)
 ```
 
 ## 5. Màn hình (phạm vi SV1 — Khách & Sinh viên)
@@ -116,11 +117,12 @@ Chi tiết từng màn hình xem tại [docs/screen-list.md](docs/screen-list.md
 
 - [docs/screen-list.md](docs/screen-list.md) — danh sách màn hình, luồng và trạng thái.
 - [docs/ai-usage-report.md](docs/ai-usage-report.md) — khai báo minh bạch việc sử dụng AI khi xây dựng.
-- [design/mockup-outline.md](design/mockup-outline.md) — đề cương bố cục, màu sắc, chữ và trạng thái để vẽ mockup Figma/Canva.
+- [design/mockup-outline.md](design/mockup-outline.md) — đề cương bố cục, màu sắc, chữ và trạng thái cho từng frame mockup.
+- [design/mockups/](design/mockups/) — bộ 23 ảnh mockup PNG xuất sẵn từ giao diện (sơ đồ luồng, 9 màn desktop 1440px + 6 dialog, 5 màn mobile 375px, bảng thành phần) — kéo thả vào Figma/Canva.
 - [design/figma-link.txt](design/figma-link.txt) — nơi cập nhật link Figma/Canva và video demo.
 
 ## 9. Việc còn lại của SV1
 
-- Thiết kế mockup Figma/Canva cho 8 màn hình và cập nhật link vào `design/figma-link.txt`.
+- Kéo 23 ảnh trong `design/mockups/` vào file Figma/Canva (theo bảng trong `design/figma-link.txt`), lấy link và điền vào `design/figma-link.txt`.
 - Quay video demo (OBS) các luồng khách + sinh viên.
 - Nhờ thành viên khác review Pull Request trước khi merge vào `dev`.

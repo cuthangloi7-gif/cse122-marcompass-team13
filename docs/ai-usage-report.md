@@ -1,11 +1,11 @@
 # Khai báo sử dụng AI — MarCompass (Nhóm 13)
 
-Ngày cập nhật: 21/12/2026 · Người thực hiện: Nguyễn Nam Khánh (SV1 — MSSV 2551271167)
+Ngày cập nhật: 22/12/2026 · Người thực hiện: Nguyễn Nam Khánh (SV1 — MSSV 2551271167)
 
 ## 1. Công cụ AI đã sử dụng
 
 - **Qoder Desktop** (trợ lý lập trình AI tích hợp trong IDE): hỗ trợ phân tích đề bài và sinh mã nguồn cho phần giao diện Khách + Sinh viên + Đăng nhập dùng chung.
-- Không sử dụng AI để tạo hình ảnh, video hay nội dung đa phương tiện.
+- Không sử dụng AI tạo sinh hình ảnh, video hay nội dung đa phương tiện; ảnh mockup trong `design/mockups/` là ảnh chụp trực tiếp giao diện của nhóm.
 
 ## 2. Prompt chính đã dùng
 
@@ -14,6 +14,7 @@ Ngày cập nhật: 21/12/2026 · Người thực hiện: Nguyễn Nam Khánh (S
 3. "Tôi cần bạn định hướng và chỉ dẫn tôi làm từng bước theo yêu cầu và nhiệm vụ SV1."
 4. "Bootstrap 6 CDN và CSS thuần để làm gì?"
 5. "Làm và push nhiệm vụ của tôi lên repo trên GitHub tôi mới tham gia."
+6. "Hãy soạn cho tôi" (đề cương mockup) và "làm hộ tôi" (nhờ AI xuất sẵn bộ ảnh mockup từ giao diện đã làm để đưa vào Figma).
 
 ## 3. Phần AI sinh và phần sinh viên tự chỉnh
 
@@ -23,7 +24,8 @@ Ngày cập nhật: 21/12/2026 · Người thực hiện: Nguyễn Nam Khánh (S
 | Dữ liệu mẫu (`assets/data/seed.js`, `db.json`) | AI soạn thảo | Nội dung case study, phân khúc, bài tập mang tính minh hoạ; sinh viên biên tập lại theo kiến thức môn học |
 | HTML/CSS/JS 8 màn hình khách + sinh viên, đăng nhập, mock API | AI sinh mã, sinh viên rà soát và duyệt kết quả | Kiến trúc và yêu cầu chức năng do sinh viên quyết định từ đề bài |
 | Tài liệu (`README.md`, `docs/screen-list.md`) | AI soạn thảo | Sinh viên kiểm tra lại trước khi nộp |
-| Mockup Figma/Canva, video demo OBS | Không dùng AI | Sinh viên tự thực hiện |
+| Ảnh mockup (`design/mockups/`, 23 PNG) | AI viết script chụp màn hình giao diện bằng Chrome headless và vẽ 2 bảng sơ đồ luồng + thành phần | Không dùng AI tạo ảnh; sinh viên đưa ảnh vào file Figma/Canva, lấy link và tự quay video OBS |
+| File Figma/Canva, link thiết kế, video demo OBS | Không dùng AI | Sinh viên tự thực hiện |
 
 Phần sinh viên tự điều chỉnh sau khi chạy thử: chọn lại màu/nút trong header do xung đột lớp CSS của Bootstrap 6 với CSS tự viết, chỉnh font hiển thị emoji, sắp xếp lại nhãn bong bóng bị chồng ở bản đồ phân khúc, sửa bố cục nút tài khoản demo trên màn hình 375px.
 

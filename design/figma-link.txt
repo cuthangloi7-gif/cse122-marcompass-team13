@@ -1,18 +1,40 @@
 MarCompass - BTL-13 - Nhom 13 - LINK THIET KE (SV1 cap nhat)
 
-Link Figma/Canva (mockup 8 man hinh Khach + Sinh vien):
-  - Chua co -> SV1 tu thiet ke va dan link vao day.
+Link Figma/Canva (mockup 9 man hinh Khach + Dang nhap + Sinh vien):
+  - Chua co -> SV1 tao file Figma/Canva, keo anh tu design/mockups/ vao, roi dan link vao day.
     Vi du: https://www.figma.com/design/...  hoac  https://www.canva.com/design/...
 
 Link video demo OBS (luong Khach + Sinh vien):
   - Chua co -> SV1 quay video va dan link (Google Drive / YouTube unlisted) vao day.
 
-Ghi chu: 8 man hinh can mockup:
-  1. Trang chu (index.html)
-  2. Case study / Thu vien chien dich (pages/visitor-campaign-gallery.html)
-  3. Mo phong 4P xem truoc (pages/visitor-sim-preview.html)
-  4. Dang nhap (pages/login.html)
-  5. Dashboard sinh vien (pages/student-dashboard.html)
-  6. Studio 4P (pages/student-campaign-sim.html)
-  7. Customer Journey (pages/student-journey.html)
-  8. Ban do phan khuc (pages/student-segment.html) + Bai tap (pages/student-exercise.html)
+Bo anh mockup xuat san (design/mockups/ - 23 file PNG) - keo tha vao 4 trang Figma:
+  Trang "00 · Luồng người dùng":
+    00-luong-nguoi-dung.png (1600x1000)     - So do luong man hinh SV1
+  Trang "01 · Desktop" (khung 1440px):
+    01-trang-chu.png (1440x3452)            - SV1-01 Trang chu
+    02-case-study.png (1440x1820)           - SV1-02 Case study (the 1 da lat mat sau)
+    03-mo-phong-4p.png (1440x2597)          - SV1-03 Mo phong 4P
+    04-dang-nhap.png (1440x1224)            - SV1-04 Dang nhap
+    04b-dang-nhap-loi.png (1440x900)        - SV1-04b Dang nhap - bao loi
+    05-dashboard.png (1440x1805)            - SV1-05 Dashboard sinh vien
+    06-studio-4p.png (1440x1686)            - SV1-06 Studio 4P
+    06b-dialog-tao-chien-dich.png (1440x900)- SV1-06b Dialog tao chien dich
+    06c-tong-ket-4p.png (1440x1772)         - SV1-06c Tong ket 4P
+    07-journey.png (1440x1133)              - SV1-07 Customer Journey
+    07b-dialog-diem-cham.png (1440x900)     - SV1-07b Dialog them diem cham
+    07c-dialog-xoa.png (1440x900)           - SV1-07c Dialog xoa diem cham
+    08-phan-khuc.png (1440x1382)            - SV1-08 Ban do phan khuc
+    09-bai-tap-da-cham.png (1440x2088)      - SV1-09 Bai tap (da cham)
+    09b-bai-tap-chua-lam.png (1440x2243)    - SV1-09b Bai tap (chua lam)
+    09c-dialog-nop-bai.png (1440x900)       - SV1-09c Dialog nop bai
+  Trang "02 · Mobile" (khung 375x812):
+    M1-trang-chu.png (375x6522)             - M1 Trang chu
+    M1b-menu-mobile.png (375x812)           - M1b Menu mobile dang mo
+    M2-dang-nhap.png (375x1792)             - M2 Dang nhap
+    M3-studio.png (375x2721)                - M3 Studio 4P
+    M4-bai-tap.png (375x3324)               - M4 Bai tap
+  Trang "03 · Thành phần":
+    10-thanh-phan.png (1440x2038)           - Bang thanh phan giao dien (mau, chu, nut, chip, input, toast...)
+
+Ghi chu: anh duoc xuat truc tiep tu giao dien HTML/CSS cua nhom (Chrome headless) de lam mockup.
+Xem them: design/mockup-outline.md (de cuong bo cuc tung frame).

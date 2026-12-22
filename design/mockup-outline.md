@@ -4,6 +4,7 @@ Tài liệu này là bản hướng dẫn bố cục để SV1 tự vẽ mockup 
 
 ## 0. Chuẩn bị file thiết kế
 
+- Ảnh mockup xuất sẵn: thư mục `design/mockups/` có 23 file PNG đúng kích thước frame (sơ đồ luồng, desktop 1440px, mobile 375px, bảng thành phần) — có thể kéo thả trực tiếp vào 4 trang dưới đây thay vì vẽ lại; danh sách kèm tên frame xem trong `design/figma-link.txt`.
 - Tạo 1 file Figma tên `MarCompass-SV1-Mockup`, gồm 4 trang (pages):
   1. `00 · Luồng người dùng` — 1 frame sơ đồ điều hướng.
   2. `01 · Desktop` — 9 frame màn hình (1440px rộng).

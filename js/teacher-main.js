@@ -65,8 +65,12 @@
 
       const resetBtn = document.getElementById("resetDemoBtn");
       if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
-          if (!confirm("Khôi phục dữ liệu LocalStorage về trạng thái mẫu ban đầu?")) return;
+        resetBtn.addEventListener("click", async () => {
+          const ok = await confirmDialog("Khôi phục dữ liệu LocalStorage về trạng thái mẫu ban đầu?", {
+            title: "Khôi phục dữ liệu mẫu",
+            confirmText: "Khôi phục"
+          });
+          if (!ok) return;
           API.resetDemoData();
           showToast("Đã khôi phục dữ liệu mẫu!", "success");
           setTimeout(() => location.reload(), 450);
@@ -219,6 +223,57 @@
     return `<span class="badge ${info.cls}">${escapeHtml(info.text)}</span>`;
   }
 
+  let confirmSeq = 0;
+
+  // Thay cho confirm() goc cua trinh duyet: dung lai .modal-backdrop/.modal
+  // cua khu giang vien, ho tro ESC, focus trap va tra ve Promise<boolean>.
+  function confirmDialog(message, options = {}) {
+    const { title = "Xác nhận", confirmText = "Đồng ý", cancelText = "Hủy", danger = false } = options;
+    const id = `mcConfirm${++confirmSeq}`;
+    const backdrop = document.createElement("div");
+    backdrop.className = "modal-backdrop";
+    backdrop.id = id;
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-labelledby", `${id}Title`);
+    backdrop.innerHTML = `<div class="modal" style="max-width:440px">
+        <div class="modal-header">
+          <h2 class="card-title" id="${id}Title">${escapeHtml(title)}</h2>
+          <button type="button" class="modal-close" data-confirm="cancel" aria-label="Đóng">&times;</button>
+        </div>
+        <p>${escapeHtml(message)}</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-confirm="cancel">${escapeHtml(cancelText)}</button>
+          <button type="button" class="btn ${danger ? "btn-danger" : "btn-primary"}" data-confirm="ok">${escapeHtml(confirmText)}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(backdrop);
+    openModal(id);
+
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = (value) => {
+        if (settled) return;
+        settled = true;
+        observer.disconnect();
+        closeModal(id);
+        backdrop.remove();
+        resolve(value);
+      };
+      // ESC va nut dong cua he modal chi bo class "open", nen phai theo doi
+      // class de biet nguoi dung da huy.
+      const observer = new MutationObserver(() => {
+        if (!backdrop.classList.contains("open")) finish(false);
+      });
+      observer.observe(backdrop, { attributes: true, attributeFilter: ["class"] });
+      backdrop.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-confirm]");
+        if (btn) finish(btn.dataset.confirm === "ok");
+        else if (event.target === backdrop) finish(false);
+      });
+    });
+  }
+
   window.UI = {
     initLayout,
     escapeHtml,
@@ -230,6 +285,7 @@
     renderError,
     openModal,
     closeModal,
+    confirm: confirmDialog,
     clearFormErrors,
     setFieldError,
     badgeStatus

@@ -278,7 +278,7 @@ async function handleSaveCampaign(e) {
 }
 
 window.archiveCampaign = async function (id) {
-  if (!confirm("Chuyển chiến dịch này sang trạng thái Lưu trữ?")) return;
+  if (!(await UI.confirm("Chuyển chiến dịch này sang trạng thái Lưu trữ?", { title: "Lưu trữ chiến dịch", confirmText: "Lưu trữ" }))) return;
   try {
     await API.update("campaigns", id, { status: "archived" });
     UI.showToast("Đã lưu trữ chiến dịch.", "success");
@@ -299,7 +299,7 @@ window.restoreCampaign = async function (id) {
 };
 
 window.deleteCampaign = async function (id) {
-  if (!confirm("Xóa hẳn chiến dịch và bộ 4P đi kèm?")) return;
+  if (!(await UI.confirm("Xóa hẳn chiến dịch và bộ 4P đi kèm?", { title: "Xóa chiến dịch", confirmText: "Xóa", danger: true }))) return;
   try {
     const oldMix = mixesData.find((m) => Number(m.campaignId) === Number(id));
     if (oldMix) await API.remove("mktMixes", oldMix.id);

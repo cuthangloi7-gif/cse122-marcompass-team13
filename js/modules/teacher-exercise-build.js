@@ -243,7 +243,7 @@ async function handleSaveExercise(e) {
 }
 
 window.deleteExercise = async function (id) {
-  if (!confirm("Xóa bài tập này?")) return;
+  if (!(await UI.confirm("Xóa bài tập này?", { title: "Xóa bài tập", confirmText: "Xóa", danger: true }))) return;
   try {
     await API.remove("exercises", id);
     UI.showToast("Đã xóa bài tập.", "success");

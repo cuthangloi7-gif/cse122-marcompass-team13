@@ -203,6 +203,18 @@ Nguyên nhân: hai guard trùng nhau và guard chạy trước thắng — `init
 
 > ✅ **Đã sửa** — đổi đích trong `js/main.js` sang `pageUrl("403.html")`, giữ nguyên toast giải thích. Không gây vòng lặp vì `403.html` không bắt đầu bằng `student-`/`teacher-`/`admin-` nên `requiredRole` rỗng. Khu giảng viên không bị ảnh hưởng vì dùng cổng riêng `js/teacher-auth.js`, vốn đã trỏ `403.html`.
 
+### D2. 🟠 Bản demo công khai gọi `http://localhost:3000` và in lỗi console
+
+Đo trên bản phát hành: mở 5 trang giảng viên thì console có `Failed to load resource: net::ERR_CONNECTION_REFUSED (http://localhost:3000/campaigns)`. Nguyên nhân ở `js/teacher-api.js:38-50`: `checkServer()` luôn thử fetch JSON Server trước khi quyết định dùng LocalStorage, nên trên máy không chạy `json-server` lệnh gọi nào cũng thất bại — dữ liệu vẫn đúng nhờ nhánh fallback, nhưng mỗi lần tải trang mất thêm thời gian chờ timeout 700ms và để lại lỗi console trên link gửi giảng viên.
+
+> ✅ **Đã sửa** — thêm `canProbeServer()`: chỉ dò JSON Server khi `location.hostname` là `localhost`, `127.0.0.1` hoặc rỗng (mở bằng `file://`); origin đã deploy chuyển thẳng sang chế độ LocalStorage. Lỗi console không thể chặn bằng `try/catch` vì trình duyệt tự in, nên cách duy nhất là không gửi request. Vẫn giữ nguyên luồng dev có JSON Server của SV2.
+
+### D3. 🟡 Năm hộp thoại `confirm()` gốc của trình duyệt ở khu giảng viên
+
+`js/teacher-main.js:69` (khôi phục dữ liệu mẫu), `js/modules/teacher-campaign-manage.js:281,302`, `js/modules/teacher-exercise-build.js:246`, `js/modules/teacher-topic-manage.js:173`. `confirm()` là dialog hệ thống: không theo thiết kế trang, không dịch được, bị một số trình duyệt/embedded webview chặn hoặc tự đánh dấu "chặn hộp thoại lặp lại", và tiêu chí chất lượng của bài tập lớn yêu cầu không dùng dialog gốc.
+
+> ✅ **Đã sửa** — thêm `UI.confirm(message, {title, confirmText, cancelText, danger})` trong `js/teacher-main.js`, trả về `Promise<boolean>`, tái sử dụng `.modal-backdrop`/`.modal`/`.modal-footer` và `openModal()`/`closeModal()` sẵn có nên giữ được ESC, focus trap, focus trở lại nút vừa bấm; đổi 5 chỗ gọi sang `await UI.confirm(...)`. Hai hàm chứa sẵn là `async` nên chỉ thêm `await`; riêng listener ở `teacher-main.js:68` được đổi thành `async`. Đây là mã của SV2 nhưng SV3 sửa trực tiếp vì nó hiện ra trên link demo gửi giảng viên; SV2 review lại giúp trong PR.
+
 
 
 ## E. Tóm tắt gửi từng người

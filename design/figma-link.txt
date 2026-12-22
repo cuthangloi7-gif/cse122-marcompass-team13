@@ -1,7 +1,8 @@
 MarCompass - BTL-13 - Nhom 13 - LINK THIET KE (SV1 cap nhat)
 
 Link Figma/Canva (bo thiet ke SV1 - 8 man hinh Khach + Sinh vien + Dang nhap dung chung):
-  - Chua co -> SV1 tao file Figma/Canva roi dan link vao day.
+  - Canva: https://canva.link/4khu6ryk50s4lya   (SV1 Nguyen Nam Khanh tao ngay 22/12/2026; chia se "Anyone with the link" - Viewer)
+  - Figma: (khong bat buoc, chi can 1 trong 2) Chua co -> neu tao thi dan link vao day.
     Vi du: https://www.figma.com/design/...  hoac  https://www.canva.com/design/...
 
 Link video demo OBS (luong Khach + Sinh vien):

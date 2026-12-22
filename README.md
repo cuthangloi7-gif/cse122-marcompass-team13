@@ -212,7 +212,7 @@ Chi tiết chức năng và dữ liệu của từng màn hình xem tại [docs/
 
 **SV1**
 
-- Tạo file Figma/Canva từ `design/mockup-board.html` (Chrome → "In / Xuất PDF" → landscape → upload PDF vào Canva 1920×1080, theo hướng dẫn trong tab Canva và `design/figma-link.txt`) hoặc kéo 23 ảnh trong `design/mockups/` (theo bảng trong `design/figma-link.txt`), lấy link và điền vào `design/figma-link.txt`.
+- File Canva của SV1 đã có link trong `design/figma-link.txt`; cập nhật thêm ảnh/PDF nếu bảng thiết kế thay đổi.
 - Quay 8 video demo (OBS) theo tên file trong `design/figma-link.txt`, upload và dán link vào `design/figma-link.txt`.
 - Rà responsive toàn dự án sau khi khu giảng viên đã nạp `css/style.css`.
 

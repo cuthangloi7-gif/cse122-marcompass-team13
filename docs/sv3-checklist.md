@@ -67,7 +67,7 @@
 | Cùng design system `mc-*`, cùng Bootstrap 6, cùng font | ✅ | |
 | Cập nhật `docs/screen-list.md` | ✅ | Thêm mục 4 với 5 màn hình và bảng tích hợp |
 | Khai báo sử dụng AI | ✅ | `docs/sv3-ai-usage-report.md` |
-| Rà soát responsive 375–1440px trên cả 3 màn hình | 🟡 | Đã kiểm tra 489px; cần soi thêm 375px và 1440px |
+| Rà soát responsive 375–1440px trên cả 5 màn hình | ✅ | Chụp ảnh thật ở 1440px và 390px (`design/screenshots/`). Đã sửa 2 lỗi phát hiện qua ảnh: cột biểu đồ không hiển thị (`display: block`) và `visually-hidden` làm tràn trang — sau khi sửa đo `scrollWidth = 375` tại viewport 390px, bảng cuộn ngang trong wrapper của nó |
 | Đảm nhiệm phát hành `dev` → `main` | ⬜ | Sau khi cả 3 nhánh SV được merge |
 
 ## 3. Theo trọng số chấm điểm
@@ -75,7 +75,7 @@
 | Trọng số | Tiêu chí | Phần SV3 cần làm |
 |---|---|---|
 | 30% | Nghiệp vụ đầy đủ + chất lượng frontend | ✅ Đã đủ C/R/U/D cho 2 màn hình và R cho dashboard. Cần rà soát lại chính tả và khoảng cách giao diện |
-| 25% | Truyền đạt kiến thức trực quan | 🟡 Biểu đồ cột, bảng rà soát, hàng đợi đã có. Cần mockup Figma/Canva để đối chiếu thiết kế |
+| 25% | Truyền đạt kiến thức trực quan | 🟡 Biểu đồ cột, bảng rà soát, hàng đợi đã có. Đã có đề cương vẽ mockup (`design/mockup-outline-sv3.md`) và ảnh chụp thật làm reference (`design/screenshots/`) — còn thiếu file Figma/Canva thật |
 | 30% | Video OBS giảng giải + **làm lại được theo yêu cầu** | ⬜ **Quan trọng nhất và chưa làm.** Phải tự tay làm lại được từng thao tác, không dùng AI |
 | 15% | Git/GitHub + Trello + khai báo AI | 🟡 Git và khai báo AI đã có. Cần dựng bảng Trello |
 

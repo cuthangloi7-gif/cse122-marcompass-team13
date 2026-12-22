@@ -127,11 +127,22 @@ Chạy trên Chrome qua `http://127.0.0.1:8137`, đăng nhập bằng `admin@e.t
 - Duyệt công khai case study → nhãn đổi từ *Chờ duyệt* sang *Công khai*.
 - Nút *Chuẩn hoá* sửa 5 tài khoản thiếu `status`, phép rà soát về 0.
 - Đăng nhập bằng tài khoản sinh viên rồi mở `admin-user.html` → bị chuyển sang `403.html`.
-- Kiểm tra tràn ngang ở khung nhìn 489px: `scrollWidth` bằng `clientWidth`, không phần tử nào vượt khung.
+- Kiểm tra tràn ngang: chụp ảnh thật ở 1440px và 390px (`design/screenshots/`). Sau khi sửa lỗi, cả 4 trang đều có `scrollWidth = 375` tại khung nhìn 390px; bảng dài cuộn ngang trong wrapper của chính nó chứ không làm tràn trang.
 
-## 8. Việc còn lại của SV3
+## 8. Ảnh chụp giao diện và đề cương mockup
 
-- Vẽ mockup Figma/Canva cho 3 màn hình quản trị và cập nhật link vào `design/figma-link.txt`.
+| Màn hình | Desktop 1440px | Mobile 390px |
+|---|---|---|
+| `admin-dashboard.html` | `design/screenshots/sv3-admin-dashboard-desktop.png` | `design/screenshots/sv3-admin-dashboard-mobile.png` |
+| `admin-user.html` | `design/screenshots/sv3-admin-user-desktop.png` | `design/screenshots/sv3-admin-user-mobile.png` |
+| `admin-config.html` | `design/screenshots/sv3-admin-config-desktop.png` | `design/screenshots/sv3-admin-config-mobile.png` |
+| `403.html` | `design/screenshots/sv3-403-desktop.png` | `design/screenshots/sv3-403-mobile.png` |
+
+Ảnh chụp bằng trình duyệt thật (Microsoft Edge ở chế độ headless), không phải ảnh dựng bằng AI. Đề cương bố cục để vẽ mockup Figma/Canva nằm ở `design/mockup-outline-sv3.md`, cùng chuẩn với `design/mockup-outline.md` của SV1.
+
+## 9. Việc còn lại của SV3
+
+- Vẽ mockup Figma/Canva cho 5 màn hình quản trị theo `design/mockup-outline-sv3.md` và cập nhật link vào `design/figma-link.txt`.
 - Quay video OBS `SV3-01-admin-dashboard.mp4`, `SV3-02-admin-user.mp4`, `SV3-03-admin-config.mp4` đủ 7 yếu tố bắt buộc.
 - Dựng bảng Trello tiến độ nhóm.
 - Mở Pull Request `feature/sv3-quan-tri-vien` → `dev`, nhờ thành viên khác review.

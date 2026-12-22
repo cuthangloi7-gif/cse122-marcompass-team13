@@ -1,0 +1,180 @@
+# Báo cáo lỗi kỹ thuật — MarCompass (BTL-13, Nhóm 13)
+
+Ngày lập: 22/12/2026 · Người lập: Cù Thắng Lợi (SV3)
+Nguồn bằng chứng: đọc trực tiếp code trên `origin`, không suy đoán.
+
+| Nhánh | HEAD | Commit | File | Tác giả |
+|---|---|---|---|---|
+| `feature/sv1-khach-sinh-vien` | `e012837` | 8 | 53 | `kn071125` |
+| `feature/sv2-giang-vien` | `4fbde6a` | 4 | 20 | `SV2 <361048174+fanronaldo321@…>` |
+| `feature/sv3-quan-tri-vien` | `3952adf` | 31 | 77 | `cuthangloi7-gif` |
+
+`dev` và `main` mới chỉ có `1c463eb` (Initial commit) — **chưa nhánh nào được merge**.
+Test merge cả 3 nhánh vào `dev` cục bộ: **không conflict**. Nên lỗi dưới đây là lỗi nghiệp vụ/chất lượng, không phải lỗi xung đột git.
+
+Ký hiệu mức độ:
+🔴 = chặn buổi quay OBS / mất điểm phần "luồng xuyên suốt" (30%)
+🟠 = trừ điểm rõ ràng theo đề cương
+🟡 = nên sửa cho gọn
+
+---
+
+## A. SV1 — `kn071125` (Khách + Sinh viên)
+
+Khung làm tốt: 8 trang đúng tiến độ, có `db.json` gốc + `assets/data/seed.js`, cả 8 trang đều có favicon và `<meta description>` và `<h1>`, 8 commit tách theo màn hình. Dưới đây là phần còn thiếu.
+
+### A1. 🔴 Đăng nhập chặn cứng mọi vai trò không phải sinh viên
+
+`js/modules/login.js:124-131`:
+
+```js
+const user = await login(emailInput.value.trim(), passwordInput);
+if (user.role !== "student") {
+  logout();
+  const roleLabel = user.role === "teacher" ? "Giảng viên" : "Quản trị viên";
+  showAlert(`Tài khoản ${roleLabel} hợp lệ nhưng khu vực … chưa nằm trong phạm vi SV1 …`, "info");
+  setBusy(false);
+  return;
+}
+```
+
+Nhưng chính `assets/data/seed.js:29-30` đã seed sẵn 2 tài khoản:
+
+```
+{ id: 4, name: "TS. Phạm Minh Dũng", role: "teacher", email: "dung.pham@e.tlu.edu.vn", password: "123456" }
+{ id: 5, name: "Quản trị viên",      role: "admin",   email: "admin@e.tlu.edu.vn",      password: "123456" }
+```
+
+**Hệ quả đo được:** sau khi gộp cả 3 nhánh, giảng viên và quản trị **không thể vào hệ thống**. Không quay được luồng Khách → Sinh viên → Giảng viên → Quản trị, tức mất đúng cái 30% điểm "làm lại được trên video".
+
+**Cách sửa (~15 phút):** thay khối chặn bằng role router, và cho teacher/admin vào whitelist `safeRedirect` (`js/modules/login.js:7`, hiện chỉ có `student-dashboard.html`):
+
+```js
+const HOME = {
+  student: "student-dashboard.html",
+  teacher: "teacher-dashboard.html",
+  admin:   "admin-dashboard.html"
+};
+location.href = redirectTarget !== fallback ? redirectTarget : pageUrl(HOME[user.role] || HOME.student);
+```
+
+Giữ nguyên thông báo soft-fail **chỉ khi** file đích không tồn tại (kiểm tra bằng `fetch(href, { method: "HEAD" })`), để nhánh chưa merge vẫn chạy được.
+
+### A2. 🟠 `css/style.css` khoá màu trắng, không có nền tối
+
+3983 dòng, **38 chỗ** `background: #fff` viết cứng trong `.mc-card`, `.mc-chip`, `.mc-panel`…, và **0 khối `@media (prefers-color-scheme: dark)`**.
+
+SV3 đã vá tạm bằng cách override tập trung trong `js/account-shared.js` (`themeCss()`, bloc `:root[data-mc-theme="dark"]`), nên chế độ tối **đã chạy** trên toàn dự án. Nhưng về gốc, SV1 nên đổi `#fff` → `var(--mc-surface)` rồi khai báo `--mc-surface` trong `:root` và `data-bs-theme="dark"`, để lớp vá của SV3 có thể bỏ.
+
+### A3. 🟠 8/8 trang thiếu `<noscript>`
+
+`grep -c noscript` = 0 trên mọi trang của SV1 và SV2. Đây là điểm phụ nhưng nằm trong danh sách accessibility mà hội đồng hay soi.
+
+### A4. 🟡 Commit `e012837` chưa có trong nhánh SV3
+
+`merge-base(sv1, sv3) = c90c93b`, tức SV3 cắt từ SV1 trước commit ảnh mockup. Không conflict. Chỉ cần **merge SV1 vào dev trước**, SV3 merge `dev` vào nhánh mình là tự đủ.
+
+---
+
+## B. SV2 — `fanronaldo321` (Giảng viên)
+
+5 màn hình nghiệp vụ đã dựng đủ, có CRUD 4P, có chấm điểm, có biểu đồ phân tích, có loading state (`UI.renderLoading`). Nhưng toàn bộ cụm này đang là **một website khác chạy song song**, không phải một phần của MarCompass.
+
+### B1. 🔴 Không có cổng đăng nhập ở cả 5 trang
+
+`js/modules/teacher-dashboard.js:8`, `teacher-campaign-manage.js:11`, `teacher-exercise-build.js:14`, `teacher-analysis.js:15`, `teacher-topic-manage.js:10` — **cả 5 chỉ gọi `UI.initLayout(...)` của `js/teacher-main.js`**, không import `getSessionUser`, `requireAuth` hay `initLayout` từ tầng chia sẻ `js/main.js`.
+
+`grep "login|session|guard"` trong `pages/teacher-dashboard.html`, `js/teacher-api.js`, `js/teacher-main.js`: **0 kết quả**.
+
+**Hệ quả đo được:** mở thẳng `http://127.0.0.1:8137/pages/teacher-dashboard.html` khi chưa đăng nhập vẫn vào được đầy đủ — sidebar hiện "Giảng viên", bảng điểm, danh sách bài nộp. Đề tài yêu cầu phân quyền 4 vai trò; đây là lỗ hổng chức năng, hội đồng chỉ cần mở URL là thấy.
+
+**Cách sửa:** nạp `js/main.js` và dùng `initLayout({ requireAuth: true, role: "teacher" })` — hoặc tối thiểu: đầu mỗi module
+
+```js
+const user = getSessionUser();
+if (!user || user.role !== "teacher") location.replace("login.html?redirect=teacher-dashboard.html");
+```
+
+### B2. 🔴 Không dùng tầng chia sẻ (design system riêng)
+
+`pages/teacher-dashboard.html:7-8` và `:54-57`:
+
+```html
+<link rel="stylesheet" href="../css/teacher.css">
+<link rel="stylesheet" href="../css/teacher-responsive.css">
+<script src="../js/teacher-seed-data.js"></script>
+<script src="../js/teacher-api.js"></script>
+<script src="../js/teacher-main.js"></script>
+```
+
+Không `css/style.css`, không Bootstrap 6.0.0-alpha.2 CDN, không font Be Vietnam Pro, không `js/api.js`, không `js/constants.js`. Bố cục dùng `aside.sidebar` + `.app-layout`, trong khi chuẩn nhóm là `#mc-header` → `<main>` → `#mc-footer`.
+
+**Hệ quả:** sau merge, trang chủ/đăng nhập/sinh viên/quản trị là một giao diện, 5 trang giảng viên là giao diện khác (font khác, nút khác, bảng khác). Điểm "giao diện thống nhất" và "design system" mất. Ngoài ra vì không nạp `js/main.js`, mọi hiệu bản địa hoá của SV3 (nav theo vai trò `NAV_TEACHER`, chuông thông báo, hồ sơ, nền tối, accent) **không áp dụng được** cho trang giảng viên.
+
+### B3. 🔴 Dữ liệu song song, không nối được nghiệp vụ
+
+SV2 dùng **duy nhất** khoá `marcompass_sv2_db_v1`; `grep "marcompass_db_v1"` trong nhánh = 0. Kèm theo đó là bảng users riêng ở `assets/data/teacher-db.json:3-8`:
+
+```
+{ "id": 1, "name": "Nguyễn Minh Anh", role: "student", email: "minhanh@tlus.edu.vn", className: "65MKT1" }
+{ "id": 6, "name": "ThS. Hoàng Lan Phương", role: "teacher", … }
+```
+
+trong khi SV1 đã có `assets/data/seed.js:26-30` (`Nguyễn Nam Khánh` id 1, `TS. Phạm Minh Dũng` id 4…). **Cùng id, khác người, khác domain mail** (`@tlus.edu.vn` vs `@e.tlu.edu.vn`).
+
+**Hệ quả:** Dashboard quản trị không đếm được bài nộp thật của giảng viên → KPI "chờ duyệt"/"bài nộp hôm nay" sai; chấm dứt chuỗi SV nộp → GV chấm → QC duyệt mà video OBS cần chứng minh. `submissions.studentId` của SV2 (1-5) không trỏ tới user nào của SV1.
+
+**Cách sửa:** xoá `js/teacher-api.js`, dùng `list/get/create/update` từ `js/api.js` (khoá `marcompass_db_v1`); chuyển dữ liệu mẫu của mình vào `assets/data/seed.js` chung, trùng `studentId` với user SV1 đã seed; bỏ `assets/data/teacher-db.json`.
+
+### B4. 🟠 Không trang nào có `<h1>`
+
+Đếm `<h1` trên 5 trang = **0**; thẻ heading mở đầu luôn là `<h2 class="card-title">` (vd `pages/teacher-dashboard.html:24`). Trật tự accessibility sai, công cụ đọc màn hình không có tiêu đề trang.
+
+### B5. 🟠 Metadata thiếu trên cả 5 trang
+
+| | SV1 (8 trang) | SV2 (5 trang) |
+|---|---|---|
+| `rel="icon"` | 8/8 | **0/5** |
+| `meta description` | 8/8 | **0/5** |
+| `<h1>` | 8/8 | **0/5** |
+| `<noscript>` | 0/8 | 0/5 |
+
+### B6. 🟠 Modal tự viết, thiếu Escape và focus-trap
+
+`css/teacher.css:484-530` + `UI.openModal/closeModal`; `pages/teacher-campaign-manage.html:44,119` dùng `<div class="modal-backdrop" role="dialog" aria-modal="true">`. Đã có `role`/`aria-modal` (tốt), nhưng `grep "Escape"` và `focus()` trong `js/` = 0 → **bàn phím kẹt trong modal**, không đóng bằng ESC, focus không nhả về nút mở. Ngoài ra `aria-live` = 0 nên toast không đọc được. Đề cương gọi đích danh Bootstrap modal — nên đổi sang `Bootstrap.Modal` hoặc `<dialog>` để có mặc định đúng.
+
+### B7. 🟠 File HTML có BOM
+
+Dòng 1 của `pages/teacher-dashboard.html` là `U+FEFF` trước `<!DOCTYPE>`. Lưu lại không BOM (VS Code: Save with Encoding → UTF-8).
+
+### B8. 🟠 Tiến trình Git yếu so với yêu cầu 15%
+
+- 4 commit cho 19 file / 5 màn hình, **cả 4 cùng ngày 22/12**, commit đầu và commit cuối cách nhau vài giờ. Hội đồng chấm "quá trình làm" sẽ thấy đây là một lần nộp dồn.
+- Tác giả ghi `SV2 <361048174+fanronaldo321@users.noreply.github.com>` — tên hiện là chữ "SV2", không phải họ tên sinh viên.
+- Tài liệu nhét vào `docs/sv2-README.md`, `docs/sv2-checklist.md`, `docs/sv2-ai-usage-report.md` thay vì mục tương ứng ở README gốc và `docs/screen-list.md`; `design/figma-link.txt` chưa có.
+
+**Cách sửa:** `git config user.name "Họ tên SV2"`, `git config user.email <email thật>`, rồi `git commit --amend --reset-author` cho từng commit hoặc làm các commit bổ sung theo màn hình. **Không** đặt lại ngày giờ (`GIT_AUTHOR_DATE`) — đề tài chấm tiến trình thật.
+
+### B9. 🟠 Không có lối vào từ các trang khác
+
+`grep "teacher-dashboard.html"` trên `origin/dev` = 0 file, trên nhánh SV1 = 0 file. SV3 đã thêm `NAV_TEACHER` vào `js/main.js`, nhưng chỉ có tác dụng khi trang giảng viên nạp `js/main.js` (xem B2). Hiện tại người dùng bình thường không có cách nào đi tới khu giảng viên.
+
+---
+
+## C. Việc chung của nhóm (không thuộc riêng ai)
+
+1. **Thứ tự merge bắt buộc** vì SV3 cắt từ SV1 và có sửa `js/main.js` + `pages/login.html`:
+   `feature/sv1-khach-sinh-vien` → `dev` (PR #1) → `feature/sv2-giang-vien` → `dev` (PR #2) → `feature/sv3-quan-tri-vien` → `dev` (PR #3) → `dev` → `main`.
+   Mỗi PR cần **một người khác duyệt** — đề tài yêu cầu cross-review, self-merge là mất điểm.
+2. **Tài khoản demo sau khi gộp** nên là 4 tài khoản, mỗi vai trò một cái, cùng mật khẩu `123456`, ghi rõ ở README.
+3. **Trello**: import `docs/trello-board.csv` (38 card, 5 list theo đúng đề cương).
+4. **OBS**: mỗi SV ít nhất 1 video; kịch bản phần SV3 ở `docs/sv3-obs-video-outline.md`.
+5. SV3 còn 4 nhánh local cũ (`dev fff3a8e`, `main 7c6b02e`, `docs/team-13-identity 315f108`, `feature/sv3-admin-screens c63213a`) — chưa xoá vì có commit chưa đẩy lên `origin`.
+
+---
+
+## D. Tóm tắt gửi từng người
+
+**Gửi SV1:** "Sửa `js/modules/login.js:124` — bỏ đoạn logout khi `role !== 'student'`, thay bằng role router trỏ `teacher-dashboard.html` / `admin-dashboard.html`, và thêm 2 trang đó vào whitelist `safeRedirect` ở dòng 7. Không có cái này thì tụi em không quay được luồng giảng viên/quản trị. Ngoài ra đổi `#fff` thành `var(--mc-surface)` trong `css/style.css` (38 chỗ) và thêm `<noscript>`."
+
+**Gửi SV2:** "Nhánh giảng viên đang là web riêng. 3 thứ phải làm: (1) nạp `css/style.css` + `js/main.js` + `js/api.js` và dùng `initLayout({requireAuth:true, role:'teacher'})` — hiện mở thẳng URL là vào được vì không có cổng đăng nhập; (2) bỏ `marcompass_sv2_db_v1`, chuyển sang `js/api.js` để dữ liệu chung với SV1, vì dashboard quản trị đang không thấy bài nộp; (3) thêm `<h1>`, favicon, `meta description`, ESC/focus-trap cho modal, sửa tên tác giả commit từ `SV2` thành họ tên. Chi tiết từng dòng ở `docs/team-defect-report.md` mục B."

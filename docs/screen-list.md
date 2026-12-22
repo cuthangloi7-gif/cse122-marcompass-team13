@@ -1,0 +1,79 @@
+# Danh sách màn hình — MarCompass (Nhóm 13)
+
+Cập nhật: 21/12/2026 · Phụ trách đợt này: SV1 (Khách + Sinh viên + Đăng nhập dùng chung)
+
+## 1. Màn hình trong phạm vi SV1
+
+| # | Màn hình | File | Vai trò | Trạng thái | Chức năng chính | Dữ liệu dùng |
+|---|---|---|---|---|---|---|
+| 1 | Trang chủ | `index.html` | Khách | Hoàn thành | Hero giới thiệu, 4 số liệu thống kê, quy trình 4 bước, chiến dịch nổi bật, CTA đăng nhập/khám phá | `campaigns`, `segments`, `mktMixes` |
+| 2 | Case study (Thư viện chiến dịch) | `pages/visitor-campaign-gallery.html` | Khách | Hoàn thành | 6 thẻ lật (mặt trước tóm tắt 4P, mặt sau insight & kết quả), lọc theo ngành, tìm theo tên/thương hiệu/từ khoá, đếm kết quả, trạng thái rỗng + nút xoá bộ lọc | `campaigns`, `mktMixes` |
+| 3 | Mô phỏng 4P (xem trước) | `pages/visitor-sim-preview.html` | Khách | Hoàn thành | Chọn chiến dịch công khai, xem 4 thẻ P + 5 giai đoạn hành trình mẫu, đồng bộ `?campaign=` | `campaigns`, `mktMixes`, `journeys`, `segments` |
+| 4 | Đăng nhập | `pages/login.html` | Dùng chung | Hoàn thành | Validate email/mật khẩu, hiện–ẩn mật khẩu, báo lỗi sai thông tin, đăng nhập nhanh tài khoản demo, điều hướng theo `?redirect=`, chặn khi đã đăng nhập | `users`, session |
+| 5 | Dashboard sinh viên | `pages/student-dashboard.html` | Sinh viên | Hoàn thành | Lời chào theo tên, 4 chỉ số (chiến dịch, bài tập đã nộp, điểm trung bình, tiến độ), tiến độ 5 chủ đề, mức thành thạo 4P, danh sách chiến dịch đã lưu | `campaigns`, `mktMixes`, `topics`, `exercises`, `submissions`, `journeys` |
+| 6 | Studio 4P | `pages/student-campaign-sim.html` | Sinh viên | Hoàn thành | Danh sách chiến dịch của tôi (tiến độ 4 nhánh), tạo/sửa thông tin chiến dịch qua hộp thoại, trình hướng dẫn 4 bước Product–Price–Place–Promotion, lưu nháp, kiểm tra tối thiểu 20 ký tự/nhánh, tổng kết 4P, hoàn thành chiến dịch | `campaigns`, `mktMixes`, `segments` |
+| 7 | Customer Journey | `pages/student-journey.html` | Sinh viên | Hoàn thành | Bảng 5 giai đoạn (Nhận biết → Trung thành), thêm/sửa/xoá điểm chạm (tên, cảm xúc, nhiệm vụ) qua hộp thoại có validate và hộp thoại xác nhận xoá, đồng bộ `?campaign=` | `campaigns`, `journeys` |
+| 8 | Bản đồ phân khúc | `pages/student-segment.html` | Sinh viên | Hoàn thành | 5 bong bóng định vị (kích thước theo thị phần), nhãn tự tránh chồng lấn, chọn bằng chuột/phím, tooltip, bảng chân dung (nhân khẩu, nhu cầu, nỗi đau, hành vi, kênh tiếp cận, case study liên quan) | `segments`, `campaigns` |
+| 9 | Bài tập thực hành | `pages/student-exercise.html` | Sinh viên | Hoàn thành | Bộ lọc theo trạng thái kèm số lượng, chi tiết bài tập theo trạng thái: chưa làm (form 4 nhánh), đang chờ chấm (bài đã nộp), đã chấm (điểm từng nhánh, nhận xét, đáp án tham khảo), bị từ chối (làm lại); validate 30 ký tự/nhánh, hộp thoại xác nhận nộp | `exercises`, `submissions`, `campaigns`, `mktMixes`, `topics`, `segments` |
+
+## 2. Quy ước đặt tên & cấu trúc chung
+
+- Mỗi trang HTML chỉ chứa khung `#mc-header`, `#mc-footer` và vùng nội dung; logic nằm ở `js/modules/<tên>.js` tương ứng.
+- Trang sinh viên gọi `initLayout({ active, requireAuth: true })` — tự chuyển về `login.html?redirect=...` nếu chưa đăng nhập.
+- Thành phần giao diện dùng tiền tố `mc-` (tránh đụng độ Bootstrap), hộp thoại dùng `<dialog>` native + validate tự viết.
+- Breakpoint responsive: 1199px, 991px, 899px, 767px, 575px (đã kiểm tra tới 375px không tràn ngang).
+
+## 3. Màn hình ngoài phạm vi SV1 (thành viên khác phụ trách)
+
+| Màn hình dự kiến | Vai trò | Trạng thái |
+|---|---|---|
+| Dashboard giảng viên, quản lý lớp/bài tập, chấm bài | Giảng viên | SV2 phụ trách — xem nhánh `feature/sv2-giang-vien` |
+| Quản trị người dùng, nội dung, thống kê hệ thống | Quản trị viên | SV3 đã thực hiện — xem mục 4 bên dưới |
+
+> Dữ liệu mẫu đã có sẵn tài khoản giảng viên (`dung.pham@e.tlu.edu.vn`) và quản trị viên (`admin@e.tlu.edu.vn`), mật khẩu `123456`, để nhóm phát triển tiếp.
+
+## 4. Màn hình trong phạm vi SV3 (Quản trị viên + tích hợp)
+
+| # | Màn hình | File | Vai trò | Trạng thái | Chức năng chính | Dữ liệu dùng |
+|---|---|---|---|---|---|---|
+| 10 | Giám sát hệ thống | `pages/admin-dashboard.html` | Quản trị viên | Hoàn thành | 4 chỉ số vận hành (người dùng, case study, bài chờ chấm, điểm trung bình), hàng đợi cần xử lý, rà soát toàn vẹn dữ liệu (khoá ngoại mồ côi), 4 biểu đồ cột thuần CSS (vai trò / trạng thái case study / trạng thái bài nộp / ngành), hoạt động gần đây, nút làm mới | `users`, `campaigns`, `exercises`, `submissions`, `segments`, `topics`, `courses`, `mktMixes`, `journeys` |
+| 11 | Quản lý người dùng | `pages/admin-user.html` | Quản trị viên | Hoàn thành | Tìm kiếm (tên/email/MSSV/lớp), lọc theo vai trò và trạng thái kèm số đếm, bảng sắp xếp 4 cột, phân trang 5–8–12–20 dòng, thêm/sửa qua hộp thoại có validate (email duy nhất, mật khẩu ≥ 6 ký tự, trường theo vai trò), khoá/mở khoá có xác nhận, xoá có xác nhận, tự bảo vệ tài khoản đang đăng nhập, xuất JSON đã che mật khẩu | `users` |
+| 12 | Kho case study & cấu hình | `pages/admin-config.html` | Quản trị viên | Hoàn thành | 3 tab điều hướng bằng chuột và phím: (1) kho case study — tìm kiếm, lọc theo ngành và trạng thái duyệt, thêm/sửa/xoá, bật–tắt công khai, cột “độ đầy đủ” cảnh báo thiếu 4P hoặc Journey; (2) chuẩn hoá dữ liệu — 7 phép rà soát và nút chuẩn hoá tự động trường `status`; (3) cấu hình hệ thống — tham số nền tảng, dung lượng kho, xuất toàn bộ JSON, khôi phục dữ liệu gốc qua `resetDb()` | `campaigns`, `segments`, `mktMixes`, `journeys`, `exercises`, `submissions`, `users`, `topics`, `courses` |
+| 13 | Không có quyền truy cập | `pages/403.html` | Dùng chung | Hoàn thành | Trang trạng thái 403, nút điều hướng theo vai trò người đang đăng nhập | session |
+| 14 | Không tìm thấy trang | `pages/404.html` | Dùng chung | Hoàn thành | Trang trạng thái 404, hiển thị đường dẫn đã yêu cầu | — |
+
+### Tích hợp dùng chung do SV3 thực hiện
+
+| File | Thay đổi | Lý do |
+|---|---|---|
+| `js/main.js` | Thêm `NAV_TEACHER`, `NAV_ADMIN`, `ROLE_HOME` và hàm `navForRole(user, isStudentPage)`; nút “Vào Dashboard” trên header trỏ đúng trang theo vai trò | Trước đó header chỉ phân biệt khách/sinh viên nên giảng viên và quản trị viên đăng nhập vẫn thấy menu khách. Đây là trách nhiệm chéo “tích hợp bố cục, điều hướng” của SV3 |
+| `css/admin.css` | Tệp mới, 60 quy tắc, chỉ chứa class dùng riêng khu vực quản trị (`.mc-dialog` nền, `.mc-admin-*`, `.mc-bar-*`, `.mc-queue-*`, `.mc-pagination`, `.mc-status-*`) | Theo tiền lệ `css/teacher.css` của SV2: không sửa `css/style.css` 3983 dòng của SV1 để tránh xung đột khi merge |
+| `js/admin-shared.js` | Tệp mới: `requireAdmin()`, nhãn vai trò/trạng thái, `barChart()`, `paginate()`, `confirmDialog()` trả về Promise, `validateForm()`, `stateBlock()` | Không sửa `js/api.js` của SV1; toàn bộ thao tác dữ liệu vẫn qua `list/get/create/update/remove` |
+
+> Khu vực quản trị chỉ truy cập được bằng tài khoản `admin@e.tlu.edu.vn` (mật khẩu `123456`). Vai trò khác bị chuyển hướng sang `pages/403.html`.
+
+
+## 5. Màn hình dùng chung do SV3 bổ sung (mục "Màn hình dùng chung" của đề bài)
+
+Đề bài liệt kê `index.html, login.html, register.html, forgot-password.html, profile.html, settings.html, notifications.html, 403.html, 404.html (xem xét trong bảng kiểm kê)`. SV1 đã làm `index.html` và `login.html`, SV3 đã làm `403.html`/`404.html`; năm màn còn lại được bổ sung đợt này để nghiệp vụ chạy từ đầu đến cuối và điều hướng không đứt.
+
+| # | Màn hình | File | Vai trò | Trạng thái | Chức năng chính | Dữ liệu dùng |
+|---|---|---|---|---|---|---|
+| 15 | Đăng ký | `pages/register.html` | Khách | Hoàn thành | Validate họ tên ≥ 4 ký tự, email đúng định dạng và chưa tồn tại, mật khẩu ≥ 6 và nhập lại khớp, MSSV 8–12 chữ số và chưa trùng, lớp bắt buộc với sinh viên; chọn vai trò tự ẩn/hiện trường riêng; chặn submit khi đang gửi; trạng thái thành công kèm nút tới trang đăng nhập | `users` |
+| 16 | Quên mật khẩu | `pages/forgot-password.html` | Khách | Hoàn thành | Luồng 3 bước có thanh tiến trình: nhập email (báo lỗi nếu không có trong kho) → nhận mã giả lập 6 số hiển thị tại chỗ, hết hạn 5 phút, gửi lại được → đặt mật khẩu mới có thước đo độ mạnh 5 mức; ghi ngược `password` vào `users` | `users` |
+| 17 | Hồ sơ của tôi | `pages/profile.html` | Dùng chung | Hoàn thành | Thẻ danh tính đọc từ phiên đăng nhập, bảng thông tin theo vai trò, sửa họ tên/MSSV/lớp hoặc bộ môn/lớp phụ trách, đổi mật khẩu có kiểm tra mật khẩu hiện tại, mục hoạt động tổng hợp chiến dịch tự tạo và bài đã nộp, điều hướng "Về Dashboard" đúng vai trò | `users`, `campaigns`, `submissions`, `exercises` |
+| 18 | Cài đặt | `pages/settings.html` | Dùng chung | Hoàn thành | Ba nhóm tuỳ chọn lưu trong `marcompass_prefs_v1`: chế độ Sáng/Tối/Theo hệ thống, bốn màu nhấn đổi token `--mc-primary` + gradient, hiệu ứng chuyển động đầy đủ/giảm thiểu; bật tắt bản tin tóm tắt; bảng liệt kê dung lượng từng khoá localStorage; checklist khả năng tiếp cận | session, `localStorage` |
+| 19 | Thông báo | `pages/notifications.html` | Dùng chung | Hoàn thành | Danh sách **suy ra từ dữ liệu thật** theo vai trò (bài đã chấm/còn chờ/bị từ chối, chiến dịch nháp, bài sắp đến hạn, case chờ duyệt, tài khoản bị khoá, bản ghi thiếu `status`), 5 chip lọc kèm số đếm, đánh dấu từng cái hoặc tất cả đã đọc lưu vào `marcompass_read_notif_v1`, trạng thái rỗng và lỗi có nút thử lại | `users`, `campaigns`, `exercises`, `submissions`, `courses` |
+
+### Thay đổi tích hợp đợt này
+
+| File | Thay đổi | Lý do |
+|---|---|---|
+| `js/main.js` | Gọi `applyPrefs()` và `paintNotifBadge(user)` trong `initLayout`; biến chip tên người dùng thành liên kết tới `profile.html`; thêm chuông thông báo có huy hiệu số chưa đọc; thêm cột "Tài khoản" ở footer | Năm màn dùng chung phải tới được từ mọi trang; tuỳ chọn giao diện cần áp dụng toàn dự án chứ không riêng trang của SV3 |
+| `pages/login.html` | Thêm dòng liên kết "Đăng ký" và "Quên mật khẩu" dưới form | Khách không có tài khoản từng bị kẹt ở trang đăng nhập |
+| `js/account-shared.js` | Tệp mới: lưu/đọc tuỳ chọn, sinh CSS theme động, dựng danh sách thông báo, subnav khu tài khoản | Không sửa `css/style.css` của SV1; theme nạp qua `<style id="mc-theme-style">` nên có tác dụng trên mọi trang đã dùng `main.js` |
+| `css/account.css` | Tệp mới: bố cục đăng ký/hồ sơ/cài đặt/thông báo, bước tiến trình, chuông và huy hiệu, skeleton riêng | Theo tiền lệ `css/admin.css`, tránh xung đột khi merge |
+
+### Ảnh chụp kiểm chứng
+
+`design/screenshots/`: `sv3-register-desktop.png`, `sv3-profile-desktop.png`, `sv3-settings-desktop.png` (teal), `sv3-notifications-desktop.png`, `sv3-settings-mobile.png`, và `sv3-student-dashboard-dark.png` — ảnh cuối chứng minh chế độ tối áp dụng cả trên màn hình của SV1.

@@ -1,0 +1,39 @@
+Card Title,List,Description,Labels,Due Date
+TASK-01 Khởi tạo repo và cấu trúc thư mục gốc,HOÀN THÀNH,"Mã: TASK-01 · Tệp: README.md, cây thư mục · Người phụ trách: SV3 · Nhánh: main · Commit: 1c463eb · OBS: không",SV3 · đã xong,2026-12-21
+TASK-02 Bảng kiểm kê màn hình,HOÀN THÀNH,"Mã: TASK-02 · Tệp: docs/screen-list.md · Người phụ trách: SV3 · Nhánh: feature/sv3-quan-tri-vien · Commit: 67ca5f1 · OBS: không",SV3 · đã xong,2026-12-21
+TASK-03 Tầng dùng chung design system mc-*,HOÀN THÀNH,"Mã: TASK-03 · Tệp: css/style.css, css/responsive.css · Người phụ trách: SV1 · Nhánh: feature/sv1-khach-sinh-vien · Commit: c90c93b · OBS: SV1-00-shared-layer.mp4",SV1 · đã xong,2026-12-22
+TASK-04 Mock API localStorage + seed,HOÀN THÀNH,"Mã: TASK-04 · Tệp: js/api.js, assets/data/seed.js, db.json · Người phụ trách: SV2 · Nhánh: feature/sv2-giang-vien · Commit: chưa tách · OBS: SV2-00-mock-api.mp4",SV2 · đã xong,2026-12-22
+TASK-05 Trang chủ giới thiệu,HOÀN THÀNH,"Mã: TASK-05 · Tệp: index.html, js/modules/home.js · Người phụ trách: SV1 · Nhánh: feature/sv1-khach-sinh-vien · OBS: SV1-01-home.mp4",SV1 · đã xong,2026-12-22
+TASK-06 Gallery case study thẻ lật,HOÀN THÀNH,"Mã: TASK-06 · Tệp: pages/visitor-campaign-gallery.html · Người phụ trách: SV1 · OBS: SV1-02-gallery.mp4",SV1 · đã xong,2026-12-22
+TASK-07 Xem trước mô phỏng 4P,HOÀN THÀNH,"Mã: TASK-07 · Tệp: pages/visitor-sim-preview.html · Người phụ trách: SV1 · OBS: SV1-03-sim-preview.mp4",SV1 · đã xong,2026-12-22
+TASK-08 Trang đăng nhập,HOÀN THÀNH,"Mã: TASK-08 · Tệp: pages/login.html, js/modules/login.js · Người phụ trách: SV1 · OBS: SV1-04-login.mp4",SV1 · đã xong,2026-12-22
+TASK-09 Dashboard sinh viên,HOÀN THÀNH,"Mã: TASK-09 · Tệp: pages/student-dashboard.html · Người phụ trách: SV1 · OBS: SV1-05-student-dashboard.mp4",SV1 · đã xong,2026-12-22
+TASK-10 Studio chiến dịch 4P,HOÀN THÀNH,"Mã: TASK-10 · Tệp: pages/student-campaign-sim.html · Người phụ trách: SV1 · OBS: SV1-06-campaign-sim.mp4",SV1 · đã xong,2026-12-22
+TASK-11 Customer journey tương tác,HOÀN THÀNH,"Mã: TASK-11 · Tệp: pages/student-journey.html · Người phụ trách: SV1 · OBS: SV1-07-journey.mp4",SV1 · đã xong,2026-12-22
+TASK-12 Bản đồ phân khúc thị trường,HOÀN THÀNH,"Mã: TASK-12 · Tệp: pages/student-segment.html · Người phụ trách: SV1 · OBS: SV1-08-segment.mp4",SV1 · đã xong,2026-12-22
+TASK-13 Trang làm bài tập,HOÀN THÀNH,"Mã: TASK-13 · Tệp: pages/student-exercise.html · Người phụ trách: SV1 · OBS: SV1-09-exercise.mp4",SV1 · đã xong,2026-12-22
+TASK-14 Dashboard giảng viên,HOÀN THÀNH,"Mã: TASK-14 · Tệp: pages/teacher-dashboard.html · Người phụ trách: SV2 · Nhánh: feature/sv2-giang-vien · OBS: SV2-01-teacher-dashboard.mp4",SV2 · đã xong,2026-12-22
+TASK-15 Quản lý chiến dịch và case study (giảng viên),HOÀN THÀNH,"Mã: TASK-15 · Tệp: pages/teacher-campaign-manage.html · Người phụ trách: SV2 · OBS: SV2-02-teacher-campaign.mp4",SV2 · đã xong,2026-12-22
+TASK-16 Quản lý lý thuyết,HOÀN THÀNH,"Mã: TASK-16 · Tệp: pages/teacher-topic-manage.html · Người phụ trách: SV2 · OBS: SV2-03-teacher-topic.mp4",SV2 · đã xong,2026-12-22
+TASK-17 Soạn và chấm bài tập,HOÀN THÀNH,"Mã: TASK-17 · Tệp: pages/teacher-exercise-build.html · Người phụ trách: SV2 · OBS: SV2-04-teacher-exercise.mp4",SV2 · đã xong,2026-12-22
+TASK-18 Phân tích lớp,HOÀN THÀNH,"Mã: TASK-18 · Tệp: pages/teacher-analysis.html · Người phụ trách: SV2 · OBS: SV2-05-teacher-analysis.mp4",SV2 · đã xong,2026-12-22
+TASK-19 Dashboard quản trị,HOÀN THÀNH,"Mã: TASK-19 · Tệp: pages/admin-dashboard.html, js/modules/admin-dashboard.js · Người phụ trách: SV3 · Nhánh: feature/sv3-quan-tri-vien · Commit: 4b0d1c2 · OBS: SV3-01-admin-dashboard.mp4",SV3 · đã xong,2026-12-22
+TASK-20 Quản lý người dùng C/R/U/D,HOÀN THÀNH,"Mã: TASK-20 · Tệp: pages/admin-user.html, js/modules/admin-user.js · Người phụ trách: SV3 · Commit: 8f2a5d6 · OBS: SV3-02-admin-user.mp4",SV3 · đã xong,2026-12-22
+TASK-21 Kho case study và cấu hình,HOÀN THÀNH,"Mã: TASK-21 · Tệp: pages/admin-config.html, js/modules/admin-config.js · Người phụ trách: SV3 · Commit: c3e7a11 · OBS: SV3-03-admin-config.mp4",SV3 · đã xong,2026-12-22
+TASK-22 Trang 403 và 404,HOÀN THÀNH,"Mã: TASK-22 · Tệp: pages/403.html, pages/404.html, js/modules/status-page.js · Người phụ trách: SV3 · Commit: d91c4f0",SV3 · đã xong,2026-12-22
+TASK-23 Điều hướng theo vai trò trong js/main.js,HOÀN THÀNH,"Mã: TASK-23 · Tệp: js/main.js · Người phụ trách: SV3 · Commit: 67ca5f1 · OBS: SV3-04-integration.mp4",SV3 · tích hợp · đã xong,2026-12-22
+TASK-24 css/admin.css và js/admin-shared.js,HOÀN THÀNH,"Mã: TASK-24 · Tệp: css/admin.css, js/admin-shared.js · Người phụ trách: SV3 · Commit: 2a6b8ce",SV3 · đã xong,2026-12-22
+TASK-25 Ảnh chụp giao diện và đề cương mockup SV3,HOÀN THÀNH,"Mã: TASK-25 · Tệp: design/screenshots/, design/mockup-outline-sv3.md · Người phụ trách: SV3 · Commit: 39e360f",SV3 · đã xong,2026-12-22
+TASK-26 Trang đăng ký tài khoản,CHỜ DUYỆT,"Mã: TASK-26 · Tệp: pages/register.html, js/modules/register.js · Người phụ trách: SV3 · Nhánh: feature/sv3-quan-tri-vien · OBS: SV3-05-register.mp4",SV3 · chờ review,2026-12-23
+TASK-27 Trang quên mật khẩu 3 bước,CHỜ DUYỆT,"Mã: TASK-27 · Tệp: pages/forgot-password.html, js/modules/forgot-password.js · Người phụ trách: SV3 · OBS: SV3-06-forgot-password.mp4",SV3 · chờ review,2026-12-23
+TASK-28 Trang hồ sơ cá nhân,CHỜ DUYỆT,"Mã: TASK-28 · Tệp: pages/profile.html, js/modules/profile.js · Người phụ trách: SV3 · OBS: SV3-07-profile.mp4",SV3 · chờ review,2026-12-23
+TASK-29 Trang cài đặt sáng tối và màu nhấn,CHỜ DUYỆT,"Mã: TASK-29 · Tệp: pages/settings.html, js/modules/settings.js, css/account.css · Người phụ trách: SV3 · OBS: SV3-08-settings.mp4",SV3 · chờ review,2026-12-23
+TASK-30 Trang thông báo suy ra từ dữ liệu,CHỜ DUYỆT,"Mã: TASK-30 · Tệp: pages/notifications.html, js/modules/notifications.js · Người phụ trách: SV3 · OBS: SV3-09-notifications.mp4",SV3 · chờ review,2026-12-23
+TASK-31 Vẽ mockup Figma 5 màn hình quản trị,CẦN LÀM,"Mã: TASK-31 · Tệp: design/figma-link.txt · Người phụ trách: SV3 · Tham chiếu: design/mockup-outline-sv3.md",SV3 · thiết kế,2026-12-23
+TASK-32 Dựng bảng Trello nhóm từ file CSV,CẦN LÀM,"Mã: TASK-32 · Tệp: docs/trello-board.csv · Người phụ trách: SV3",SV3 · quy trình,2026-12-23
+TASK-33 Quay video OBS khu quản trị,CẦN LÀM,"Mã: TASK-33 · Tệp: media/SV3-01..03 · Người phụ trách: SV3 · Yêu cầu: đủ 7 yếu tố bắt buộc mục 18",SV3 · video,2026-12-24
+TASK-34 Quay video OBS khu tài khoản dùng chung,CẦN LÀM,"Mã: TASK-34 · Tệp: media/SV3-05..09 · Người phụ trách: SV3",SV3 · video,2026-12-25
+TASK-35 Review chéo PR SV1 và SV2,ĐANG LÀM,"Mã: TASK-35 · Tệp: PR #1, #2 · Người phụ trách: SV3 · Quy trình mục 16",SV3 · review,2026-12-25
+TASK-36 Merge dev và phát hành main,TỒN ĐỌNG,"Mã: TASK-36 · Nhánh: dev → main · Người phụ trách: SV3 · Điều kiện: cả 3 PR được duyệt, thứ tự merge SV1 → SV2 → SV3",SV3 · phát hành,2026-12-26
+TASK-37 Rà soát tương phản màu ở chế độ tối,ĐANG LÀM,"Mã: TASK-37 · Tệp: js/account-shared.js · Người phụ trách: SV3 · Ghi chú: mục tiếp cận trong Cài đặt đang đánh dấu chưa đạt",SV3 · accessibility,2026-12-26
+TASK-38 Kiểm thử đa trình duyệt,TỒN ĐỌNG,"Mã: TASK-38 · Người phụ trách: SV2 · Phạm vi: Chrome, Edge, Cốc Cốc ở 375px và 1440px",toàn nhóm · QA,2026-12-26

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giám sát hệ thống | MarCompass</title>
+  <meta name="description" content="Bảng giám sát hệ thống MarCompass dành cho quản trị viên: thống kê người dùng, chiến dịch, bài tập và hàng đợi cần xử lý.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <noscript>
+    <p class="mc-noscript">MarCompass cần JavaScript để dựng menu, nội dung và các thao tác trên trang. Vui lòng bật JavaScript trong trình duyệt rồi tải lại trang này.</p>
+  </noscript>
+  <div id="mc-header"></div>
+
+  <main>
+    <section class="mc-page-head">
+      <div class="container">
+        <div class="mc-page-head-row">
+          <div class="mc-welcome">
+            <div class="mc-welcome-avatar" id="adminAvatar" aria-hidden="true">–</div>
+            <div>
+              <span class="mc-eyebrow">Khu vực quản trị viên</span>
+              <h1 class="mc-page-title" id="adminTitle">Giám sát hệ thống</h1>
+              <p class="mc-page-desc" id="adminSub">Đang tải số liệu vận hành…</p>
+            </div>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <a class="mc-btn mc-btn-outline mc-btn-sm" href="admin-user.html">Quản lý người dùng</a>
+            <a class="mc-btn mc-btn-primary mc-btn-sm" href="admin-config.html">Kho case study</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mc-page">
+      <div class="container" id="adminContent" aria-live="polite">
+        <div class="mc-kpi-grid">
+          <div class="mc-skeleton" style="height:132px;border-radius:20px;"></div>
+          <div class="mc-skeleton" style="height:132px;border-radius:20px;"></div>
+          <div class="mc-skeleton" style="height:132px;border-radius:20px;"></div>
+          <div class="mc-skeleton" style="height:132px;border-radius:20px;"></div>
+        </div>
+        <div class="mc-skeleton" style="height:320px;border-radius:22px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="mc-footer"></div>
+  <script type="module" src="../js/modules/admin-dashboard.js"></script>
+</body>
+</html>

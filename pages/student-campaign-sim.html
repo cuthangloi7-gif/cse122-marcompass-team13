@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio 4P – Mô phỏng chiến dịch | MarCompass</title>
+  <meta name="description" content="Studio 4P: tạo chiến dịch của riêng bạn và điền lần lượt 4 nhánh Sản phẩm, Giá, Phân phối, Truyền thông theo từng bước có hướng dẫn.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <noscript>
+    <p class="mc-noscript">MarCompass cần JavaScript để dựng menu, nội dung và các thao tác trên trang. Vui lòng bật JavaScript trong trình duyệt rồi tải lại trang này.</p>
+  </noscript>
+  <div id="mc-header"></div>
+
+  <main>
+    <section class="mc-page-head">
+      <div class="container">
+        <div class="mc-page-head-row">
+          <div>
+            <span class="mc-eyebrow">Studio 4P</span>
+            <h1 class="mc-page-title">Phòng mô phỏng chiến lược 4P</h1>
+            <p class="mc-page-desc">
+              Tạo chiến dịch của riêng bạn rồi điền lần lượt 4 nhánh Sản phẩm → Giá → Phân phối → Truyền thông.
+              Mỗi bước đều có vai trò, câu hỏi gợi ý và bộ đếm ký tự giúp bạn viết đủ ý.
+            </p>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="button" class="mc-btn mc-btn-primary" id="btnNewCampaign" disabled>+ Chiến dịch mới</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mc-page">
+      <div class="container">
+        <div id="simContent" aria-live="polite">
+          <div class="mc-mine-grid">
+            <div class="mc-skeleton" style="height: 190px; border-radius: 20px;"></div>
+            <div class="mc-skeleton" style="height: 190px; border-radius: 20px;"></div>
+          </div>
+          <div class="mc-skeleton mc-mb-3" style="height: 56px; border-radius: 18px;"></div>
+          <div class="mc-wizard-grid">
+            <div class="mc-skeleton" style="height: 420px; border-radius: 22px;"></div>
+            <div class="mc-skeleton" style="height: 300px; border-radius: 22px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dialog mc-dialog" id="campaignDialog" aria-labelledby="campaignDialogTitle">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="campaignDialogTitle">Tạo chiến dịch mới</h2>
+      <button type="button" class="btn-close" data-dialog-close aria-label="Đóng hộp thoại"></button>
+    </div>
+    <div class="dialog-body">
+      <form id="campaignForm" novalidate>
+        <div class="form-group mc-mb-3">
+          <label class="form-label" for="cName">Tên chiến dịch <span aria-hidden="true">*</span></label>
+          <input type="text" class="form-control" id="cName" name="name" maxlength="80" placeholder="vd: Trà sữa Nhà Lá mùa hè" autocomplete="off" required>
+          <p class="mc-error" id="cNameError" hidden></p>
+        </div>
+
+        <div class="mc-form-row mc-mb-3">
+          <div class="form-group">
+            <label class="form-label" for="cBrand">Thương hiệu <span aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="cBrand" name="brand" maxlength="50" placeholder="vd: Nhà Lá Tea" autocomplete="off" required>
+            <p class="mc-error" id="cBrandError" hidden></p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cIndustry">Ngành hàng <span aria-hidden="true">*</span></label>
+            <select class="form-control" id="cIndustry" name="industry" required>
+              <option value="">Chọn ngành hàng…</option>
+              <option value="F&amp;B">F&amp;B – Ẩm thực 🍽️</option>
+              <option value="Thể thao">Thể thao 👟</option>
+              <option value="EdTech">EdTech 💻</option>
+              <option value="Giáo dục">Giáo dục 📒</option>
+              <option value="Làm đẹp">Làm đẹp ✨</option>
+              <option value="FMCG">FMCG 🛒</option>
+              <option value="Khác">Khác 🚀</option>
+            </select>
+            <p class="mc-error" id="cIndustryError" hidden></p>
+          </div>
+        </div>
+
+        <div class="form-group mc-mb-3">
+          <label class="form-label" for="cSegment">Phân khúc mục tiêu <span aria-hidden="true">*</span></label>
+          <select class="form-control" id="cSegment" name="segmentId" required>
+            <option value="">Đang tải phân khúc…</option>
+          </select>
+          <p class="mc-error" id="cSegmentError" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cSummary">Mô tả ngắn <span style="font-weight:500;color:var(--mc-muted)">(không bắt buộc)</span></label>
+          <textarea class="form-control" id="cSummary" name="summary" rows="3" maxlength="240" placeholder="Tóm tắt ý tưởng chiến dịch trong 1–2 câu…" style="resize: vertical; line-height: 1.55;"></textarea>
+          <p class="mc-error" id="cSummaryError" hidden></p>
+        </div>
+      </form>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="mc-btn mc-btn-outline" data-dialog-close>Huỷ</button>
+      <button type="submit" form="campaignForm" class="mc-btn mc-btn-primary" id="campaignFormSubmit">Tạo chiến dịch</button>
+    </div>
+  </dialog>
+
+  <div id="mc-footer"></div>
+
+  <script type="module" src="../js/modules/campaign-sim.js"></script>
+</body>
+</html>

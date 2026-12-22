@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bản đồ hành trình khách hàng | MarCompass</title>
+  <meta name="description" content="Customer Journey Map: xây dựng bản đồ hành trình khách hàng qua 5 giai đoạn Nhận biết → Cân nhắc → Mua → Dùng → Trung thành với điểm chạm, cảm xúc và nhiệm vụ marketing.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <noscript>
+    <p class="mc-noscript">MarCompass cần JavaScript để dựng menu, nội dung và các thao tác trên trang. Vui lòng bật JavaScript trong trình duyệt rồi tải lại trang này.</p>
+  </noscript>
+  <div id="mc-header"></div>
+
+  <main>
+    <section class="mc-page-head">
+      <div class="container">
+        <div class="mc-page-head-row">
+          <div>
+            <span class="mc-eyebrow">Customer Journey Map</span>
+            <h1 class="mc-page-title">Bản đồ hành trình khách hàng</h1>
+            <p class="mc-page-desc">
+              Theo dõi hành trình của khách hàng qua 5 giai đoạn Nhận biết → Cân nhắc → Mua → Dùng → Trung thành.
+              Với mỗi điểm chạm, ghi lại cảm xúc của khách hàng và nhiệm vụ marketing bạn cần thực hiện.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mc-page">
+      <div class="container">
+        <div id="journeyContent" aria-live="polite">
+          <div class="mc-skeleton mc-mb-3" style="height: 76px; border-radius: 18px;"></div>
+          <div class="mc-journey-board">
+            <div class="mc-skeleton" style="height: 230px; border-radius: 18px;"></div>
+            <div class="mc-skeleton" style="height: 230px; border-radius: 18px;"></div>
+            <div class="mc-skeleton" style="height: 230px; border-radius: 18px;"></div>
+            <div class="mc-skeleton" style="height: 230px; border-radius: 18px;"></div>
+            <div class="mc-skeleton" style="height: 230px; border-radius: 18px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dialog mc-dialog" id="touchDialog" aria-labelledby="touchDialogTitle">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="touchDialogTitle">Thêm điểm chạm</h2>
+      <button type="button" class="btn-close" data-dialog-close aria-label="Đóng hộp thoại"></button>
+    </div>
+    <div class="dialog-body">
+      <form id="touchForm" novalidate>
+        <div class="form-group mc-mb-3">
+          <label class="form-label" for="tStage">Giai đoạn <span aria-hidden="true">*</span></label>
+          <select class="form-control" id="tStage" name="stage" required>
+            <option value="0">1. 👀 Nhận biết</option>
+            <option value="1">2. 🤔 Cân nhắc</option>
+            <option value="2">3. 🛒 Mua</option>
+            <option value="3">4. ⭐ Dùng</option>
+            <option value="4">5. 🤝 Trung thành</option>
+          </select>
+          <p class="mc-error" id="tStageError" hidden></p>
+        </div>
+
+        <div class="form-group mc-mb-3">
+          <label class="form-label" for="tTouchpoint">Điểm chạm <span aria-hidden="true">*</span></label>
+          <input type="text" class="form-control" id="tTouchpoint" name="touchpoint" maxlength="80" placeholder="vd: Fanpage Facebook, Cửa hàng, Email nhắc lại…" autocomplete="off" required>
+          <p class="mc-error" id="tTouchpointError" hidden></p>
+        </div>
+
+        <div class="form-group mc-mb-3">
+          <label class="form-label" for="tEmotion">Cảm xúc của khách hàng <span aria-hidden="true">*</span></label>
+          <select class="form-control" id="tEmotion" name="emotion" required>
+            <option value="Tò mò">🤔 Tò mò</option>
+            <option value="Hào hứng">😄 Hào hứng</option>
+            <option value="Phân vân">😕 Phân vân</option>
+            <option value="Tin tưởng">😊 Tin tưởng</option>
+            <option value="Hài lòng">😍 Hài lòng</option>
+            <option value="Chưa hài lòng">😟 Chưa hài lòng</option>
+            <option value="Trung thành">🤝 Trung thành</option>
+          </select>
+          <p class="mc-error" id="tEmotionError" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="tTask">Nhiệm vụ marketing <span aria-hidden="true">*</span></label>
+          <textarea class="form-control" id="tTask" name="marketingTask" rows="3" maxlength="200" placeholder="vd: Chạy quảng cáo video ngắn giới thiệu sản phẩm để thu hút sự chú ý…" style="resize: vertical; line-height: 1.55;"></textarea>
+          <p class="mc-error" id="tTaskError" hidden></p>
+        </div>
+      </form>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="mc-btn mc-btn-outline" data-dialog-close>Huỷ</button>
+      <button type="submit" form="touchForm" class="mc-btn mc-btn-primary" id="touchFormSubmit">Lưu điểm chạm</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog mc-dialog" id="deleteDialog" aria-labelledby="deleteDialogTitle">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="deleteDialogTitle">Xoá điểm chạm?</h2>
+      <button type="button" class="btn-close" data-dialog-close aria-label="Đóng hộp thoại"></button>
+    </div>
+    <div class="dialog-body">
+      <p id="deleteDialogText" class="mc-mb-0">Bạn có chắc muốn xoá điểm chạm này khỏi hành trình?</p>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="mc-btn mc-btn-outline" data-dialog-close>Giữ lại</button>
+      <button type="button" class="mc-btn mc-btn-primary" id="deleteConfirmBtn">Xoá điểm chạm</button>
+    </div>
+  </dialog>
+
+  <div id="mc-footer"></div>
+
+  <script type="module" src="../js/modules/journey.js"></script>
+</body>
+</html>

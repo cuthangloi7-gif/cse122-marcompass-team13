@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản | MarCompass</title>
+  <meta name="description" content="Tạo tài khoản sinh viên MarCompass để học chiến dịch 4P, vẽ customer journey và làm bài tập môn Marketing.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/account.css">
+</head>
+<body>
+  <noscript>
+    <p class="mc-noscript">MarCompass cần JavaScript để dựng menu, nội dung và các thao tác trên trang. Vui lòng bật JavaScript trong trình duyệt rồi tải lại trang này.</p>
+  </noscript>
+  <div id="mc-header"></div>
+  <main>
+    <section class="mc-account-page">
+      <div class="container">
+        <div class="mc-auth-wrap">
+          <aside class="mc-auth-aside">
+            <p class="mc-eyebrow">MarCompass · Nhóm 13</p>
+            <h1>Tạo tài khoản học Marketing</h1>
+            <p>Tài khoản mới được lưu vào kho dữ liệu giả lập và mặc định là vai trò Sinh viên, kèm quyền truy cập Studio 4P, Customer Journey, bản đồ phân khúc và bài tập thực hành.</p>
+            <ul class="mc-check-list">
+              <li class="is-done"><span class="mc-check-mark" aria-hidden="true">✓</span><span>Xây chiến dịch 4P theo từng nhánh có gợi ý</span></li>
+              <li class="is-done"><span class="mc-check-mark" aria-hidden="true">✓</span><span>Vẽ hành trình khách hàng 5 giai đoạn</span></li>
+              <li class="is-done"><span class="mc-check-mark" aria-hidden="true">✓</span><span>Làm bài, nộp bài và xem điểm từng nhánh</span></li>
+            </ul>
+          </aside>
+          <div class="mc-auth-card">
+            <h2>Đăng ký</h2>
+            <p class="mc-muted">Điền thông tin bên dưới. Email là duy nhất trong hệ thống.</p>
+            <form id="mcRegisterForm" class="mc-form" novalidate>
+              <div class="mc-form-field">
+                <label for="regName">Họ và tên <span class="mc-req" aria-hidden="true">*</span></label>
+                <input id="regName" name="name" type="text" autocomplete="name" placeholder="Nguyễn Văn An">
+              </div>
+              <div class="mc-form-grid">
+                <div class="mc-form-field">
+                  <label for="regEmail">Email trường <span class="mc-req" aria-hidden="true">*</span></label>
+                  <input id="regEmail" name="email" type="email" autocomplete="email" placeholder="an.nguyen@e.tlu.edu.vn">
+                </div>
+                <div class="mc-form-field">
+                  <label for="regRole">Vai trò <span class="mc-req" aria-hidden="true">*</span></label>
+                  <select id="regRole" name="role">
+                    <option value="student">Sinh viên</option>
+                    <option value="teacher">Giảng viên</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mc-form-grid" data-mc-student-fields>
+                <div class="mc-form-field">
+                  <label for="regCode">MSSV</label>
+                  <input id="regCode" name="code" type="text" inputmode="numeric" placeholder="2551271176">
+                </div>
+                <div class="mc-form-field">
+                  <label for="regClass">Lớp</label>
+                  <input id="regClass" name="class" type="text" placeholder="CSE122-K13">
+                </div>
+              </div>
+              <div class="mc-form-grid">
+                <div class="mc-form-field">
+                  <label for="regPassword">Mật khẩu <span class="mc-req" aria-hidden="true">*</span></label>
+                  <input id="regPassword" name="password" type="password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự">
+                </div>
+                <div class="mc-form-field">
+                  <label for="regConfirm">Nhập lại mật khẩu <span class="mc-req" aria-hidden="true">*</span></label>
+                  <input id="regConfirm" name="confirm" type="password" autocomplete="new-password" placeholder="Bắt buộc khớp nhau">
+                </div>
+              </div>
+              <label class="mc-switch-row">
+                <input type="checkbox" id="regTerms">
+                <span>Tôi hiểu đây là sản phẩm học tập, dữ liệu chỉ lưu trong trình duyệt bằng mock API.</span>
+              </label>
+              <div class="mc-form-foot">
+                <button type="submit" class="mc-btn mc-btn-primary" id="regSubmit">Tạo tài khoản</button>
+                <a class="mc-btn mc-btn-outline" href="login.html">Đã có tài khoản</a>
+              </div>
+              <p class="mc-mini-note">Tài khoản mẫu để thử nhanh: <code>2551271176@e.tlu.edu.vn</code> · mật khẩu <code>123456</code></p>
+            </form>
+            <div data-mc-register-state aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="mc-footer"></div>
+  <script type="module" src="../js/modules/register.js"></script>
+</body>
+</html>

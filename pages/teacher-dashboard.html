@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Giảng viên — MarCompass</title>
+  <link rel="stylesheet" href="../css/teacher.css">
+  <link rel="stylesheet" href="../css/teacher-responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page-content">
+        <section class="stats-grid" id="statsGrid" aria-label="Thống kê nhanh"></section>
+
+        <section class="grid-2">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Bài nộp đang chờ chấm</h2>
+              <a class="btn btn-outline btn-sm" href="teacher-exercise-build.html?tab=submissions">Xem tất cả</a>
+            </div>
+            <div id="pendingList"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Chiến dịch & Case study gần đây</h2>
+              <a class="btn btn-outline btn-sm" href="teacher-campaign-manage.html">Quản lý</a>
+            </div>
+            <div id="recentCampaigns"></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Lối tắt nghiệp vụ Giảng viên</h2>
+          </div>
+          <div class="actions-group">
+            <a class="btn btn-primary" href="teacher-campaign-manage.html">+ Thêm chiến dịch 4P</a>
+            <a class="btn btn-outline" href="teacher-topic-manage.html">Soạn bài giảng lý thuyết</a>
+            <a class="btn btn-outline" href="teacher-exercise-build.html">Tạo bài tập mới</a>
+            <a class="btn btn-outline" href="teacher-analysis.html">Xem khâu 4P lớp đang yếu</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/teacher-seed-data.js"></script>
+  <script src="../js/teacher-api.js"></script>
+  <script src="../js/teacher-main.js"></script>
+  <script src="../js/modules/teacher-dashboard.js"></script>
+</body>
+</html>
+

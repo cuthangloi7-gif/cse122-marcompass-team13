@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập & Chấm điểm — MarCompass</title>
+  <link rel="stylesheet" href="../css/teacher.css">
+  <link rel="stylesheet" href="../css/teacher-responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page-content">
+        <section class="card">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="exercises" role="tab">Danh sách đề bài tập</button>
+            <button type="button" class="tab-btn" data-tab="submissions" role="tab">Bài nộp & Chấm điểm</button>
+          </div>
+
+          <!-- Tab 1: Quan ly de bai tap -->
+          <div id="tabExercises">
+            <div class="card-header">
+              <div class="toolbar">
+                <select id="filterP" class="select" aria-label="Lọc theo khâu 4P">
+                  <option value="">Tất cả khâu 4P</option>
+                  <option value="Product">Product (Sản phẩm)</option>
+                  <option value="Price">Price (Giá)</option>
+                  <option value="Place">Place (Phân phối)</option>
+                  <option value="Promotion">Promotion (Truyền thông)</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" id="addExerciseBtn">+ Tạo bài tập</button>
+            </div>
+            <div id="exerciseTableContainer"></div>
+          </div>
+
+          <!-- Tab 2: Cham bai nop -->
+          <div id="tabSubmissions" style="display:none;">
+            <div class="card-header">
+              <div class="toolbar">
+                <select id="filterSubStatus" class="select" aria-label="Lọc theo trạng thái chấm">
+                  <option value="">Tất cả bài nộp</option>
+                  <option value="pending">Chờ chấm</option>
+                  <option value="graded">Đã chấm</option>
+                </select>
+              </div>
+            </div>
+            <div id="submissionTableContainer"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Tao / Sua de bai tap -->
+  <div class="modal-backdrop" id="exerciseModal" role="dialog" aria-modal="true" aria-labelledby="exerciseModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="card-title" id="exerciseModalTitle">Tạo bài tập mới</h2>
+        <button type="button" class="modal-close" data-close-modal="exerciseModal" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="exerciseForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="eTitle">Tiêu đề bài tập *</label>
+            <input id="eTitle" name="title" class="input" type="text" placeholder="VD: Phân tích kênh phân phối Shopee">
+            <div class="field-error" data-error="title"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eFocusP">Trọng tâm khâu 4P</label>
+            <select id="eFocusP" name="focusP" class="select">
+              <option value="Product">Product (Sản phẩm)</option>
+              <option value="Price">Price (Giá)</option>
+              <option value="Place">Place (Phân phối)</option>
+              <option value="Promotion">Promotion (Truyền thông)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eDue">Hạn nộp *</label>
+            <input id="eDue" name="dueDate" class="input" type="date">
+            <div class="field-error" data-error="dueDate"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eStatus">Trạng thái</label>
+            <select id="eStatus" name="status" class="select">
+              <option value="open">Đang mở</option>
+              <option value="closed">Đã đóng</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="ePrompt">Nội dung yêu cầu *</label>
+            <textarea id="ePrompt" name="prompt" class="textarea" placeholder="Nhập yêu cầu phân tích cụ thể cho sinh viên..."></textarea>
+            <div class="field-error" data-error="prompt"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="exerciseModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu bài tập</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Cham diem & Phan hoi -->
+  <div class="modal-backdrop" id="gradeModal" role="dialog" aria-modal="true" aria-labelledby="gradeModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="card-title" id="gradeModalTitle">Chấm điểm bài nộp</h2>
+        <button type="button" class="modal-close" data-close-modal="gradeModal" aria-label="Đóng">&times;</button>
+      </div>
+      <div id="gradeStudentInfo" style="margin-bottom:14px;"></div>
+      <form id="gradeForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="gScore">Điểm (0 - 10) *</label>
+            <input id="gScore" name="score" class="input" type="number" step="0.5" min="0" max="10" placeholder="VD: 8.5">
+            <div class="field-error" data-error="score"></div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="gFeedback">Nhận xét & phản hồi *</label>
+            <textarea id="gFeedback" name="feedback" class="textarea" placeholder="Nhận xét điểm mạnh, điểm cần cải thiện..."></textarea>
+            <div class="field-error" data-error="feedback"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="gradeModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu điểm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/teacher-seed-data.js"></script>
+  <script src="../js/teacher-api.js"></script>
+  <script src="../js/teacher-main.js"></script>
+  <script src="../js/modules/teacher-exercise-build.js"></script>
+</body>
+</html>
+

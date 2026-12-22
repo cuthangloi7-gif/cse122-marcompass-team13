@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Lý thuyết — MarCompass</title>
+  <link rel="stylesheet" href="../css/teacher.css">
+  <link rel="stylesheet" href="../css/teacher-responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page-content">
+        <section class="card">
+          <div class="card-header">
+            <div class="toolbar">
+              <input type="text" id="searchTopic" class="input" placeholder="Tìm chương, tiêu đề, ví dụ...">
+              <select id="statusTopicFilter" class="select" aria-label="Lọc theo trạng thái">
+                <option value="">Tất cả trạng thái</option>
+                <option value="published">Đã xuất bản</option>
+                <option value="draft">Bản nháp</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" id="addTopicBtn">+ Thêm chủ đề</button>
+          </div>
+
+          <div id="topicTableContainer"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Them / Sua chu de ly thuyet -->
+  <div class="modal-backdrop" id="topicModal" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="card-title" id="topicModalTitle">Thêm chủ đề lý thuyết</h2>
+        <button type="button" class="modal-close" data-close-modal="topicModal" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="topicForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="tChapter">Chương *</label>
+            <input id="tChapter" name="chapter" class="input" type="text" placeholder="VD: Chương 6">
+            <div class="field-error" data-error="chapter"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tDuration">Thời lượng (phút) *</label>
+            <input id="tDuration" name="durationMinutes" class="input" type="number" min="5" value="45">
+            <div class="field-error" data-error="durationMinutes"></div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="tTitle">Tiêu đề chủ đề *</label>
+            <input id="tTitle" name="title" class="input" type="text" placeholder="VD: Đo lường hiệu quả chiến dịch Marketing">
+            <div class="field-error" data-error="title"></div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="tSummary">Tóm tắt nội dung</label>
+            <textarea id="tSummary" name="summary" class="textarea" placeholder="Ghi ngắn gọn kiến thức trọng tâm..."></textarea>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="tExample">Ví dụ thực tế minh họa</label>
+            <textarea id="tExample" name="example" class="textarea" placeholder="VD: Vinamilk, Highlands Coffee, Coolmate..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tStatus">Trạng thái</label>
+            <select id="tStatus" name="status" class="select">
+              <option value="draft">Bản nháp</option>
+              <option value="published">Đã xuất bản</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="topicModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu chủ đề</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/teacher-seed-data.js"></script>
+  <script src="../js/teacher-api.js"></script>
+  <script src="../js/teacher-main.js"></script>
+  <script src="../js/modules/teacher-topic-manage.js"></script>
+</body>
+</html>
+

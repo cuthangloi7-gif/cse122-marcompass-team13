@@ -86,6 +86,33 @@ const NAV_STUDENT = [
   { id: "exercise", label: "Bài tập", href: pageUrl("student-exercise.html") }
 ];
 
+const NAV_TEACHER = [
+  { id: "teacher-dashboard", label: "Dashboard", href: pageUrl("teacher-dashboard.html") },
+  { id: "teacher-campaign", label: "Chiến dịch 4P", href: pageUrl("teacher-campaign-manage.html") },
+  { id: "teacher-topic", label: "Chủ đề", href: pageUrl("teacher-topic-manage.html") },
+  { id: "teacher-exercise", label: "Bài tập & chấm", href: pageUrl("teacher-exercise-build.html") },
+  { id: "teacher-analysis", label: "Phân tích lớp", href: pageUrl("teacher-analysis.html") }
+];
+
+const NAV_ADMIN = [
+  { id: "admin-dashboard", label: "Dashboard", href: pageUrl("admin-dashboard.html") },
+  { id: "admin-user", label: "Người dùng", href: pageUrl("admin-user.html") },
+  { id: "admin-config", label: "Case study & cấu hình", href: pageUrl("admin-config.html") }
+];
+
+const ROLE_HOME = {
+  admin: "admin-dashboard.html",
+  teacher: "teacher-dashboard.html",
+  student: "student-dashboard.html"
+};
+
+function navForRole(user, isStudentPage) {
+  if (!user) return NAV_VISITOR;
+  if (user.role === "admin") return NAV_ADMIN;
+  if (user.role === "teacher") return NAV_TEACHER;
+  return isStudentPage ? NAV_STUDENT : NAV_VISITOR;
+}
+
 function brandMarkup(homeHref) {
   return `<a class="mc-brand" href="${homeHref}" aria-label="MarCompass – Trang chủ">
     <span class="mc-brand-mark" aria-hidden="true">M</span>
@@ -94,7 +121,7 @@ function brandMarkup(homeHref) {
 }
 
 function renderHeader(user, active, isStudentPage) {
-  const nav = isStudentPage ? NAV_STUDENT : NAV_VISITOR;
+  const nav = navForRole(user, isStudentPage);
   const links = nav
     .map(
       (item) =>
@@ -111,7 +138,8 @@ function renderHeader(user, active, isStudentPage) {
       <span class="mc-user-name">${escapeHtml(user.name)}</span>
     </span>`;
     if (!isStudentPage) {
-      actions += `<a class="mc-btn mc-btn-primary mc-btn-sm" href="${pageUrl("student-dashboard.html")}">Vào Dashboard</a>`;
+      const home = pageUrl(ROLE_HOME[user.role] || ROLE_HOME.student);
+      actions += `<a class="mc-btn mc-btn-primary mc-btn-sm" href="${home}">Vào Dashboard</a>`;
     }
     actions += `<button type="button" class="mc-btn mc-btn-outline mc-btn-sm" data-mc-logout>${icon("logout", 15)}<span>Đăng xuất</span></button>`;
   } else {

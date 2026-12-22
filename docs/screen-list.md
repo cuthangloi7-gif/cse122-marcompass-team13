@@ -39,6 +39,8 @@ Cập nhật: 22/12/2026 · Đủ 24 màn hình của cả 3 thành viên, đán
 >
 > **Đợt rà responsive 22/12:** đo cả 24 trang bằng iframe 375px trên server cục bộ (`py -m http.server`) sau khi dữ liệu đã nạp xong — 23 trang không tràn ngang, riêng `teacher-dashboard.html` tràn 378px vì `.main-area` là flex item có `min-width: auto` trong khi bảng đặt `min-width: 680px`. Đã vá trong `css/teacher-responsive.css` bằng `.main-area, .page-content, .card { min-width: 0 }`; đo lại còn `scrollWidth = 360` và bảng cuộn bên trong `.table-wrap`. Chi tiết ở lỗi B10 của `docs/team-defect-report.md`.
 >
+> **Chế độ tối chưa áp dụng cho khu giảng viên:** đo với `marcompass_prefs_v1 = { theme: "dark" }`, khu SV1 và SV3 đổi nền đúng (`data-mc-theme="dark"`, nền `rgb(10,15,26)`) nhưng 5 trang giảng viên vẫn sáng (`data-bs-theme="light"`, nền `rgb(244,246,250)`) vì không nạp `js/main.js` và `css/teacher.css` có hệ token `--surface: #ffffff` riêng. Ghi nhận là lỗi B11 của `docs/team-defect-report.md`, thuộc SV2 chủ trì sửa.
+>
 > Dữ liệu mẫu đã có sẵn tài khoản giảng viên (`dung.pham@e.tlu.edu.vn`) và quản trị viên (`admin@e.tlu.edu.vn`), mật khẩu `123456`.
 
 ## 4. Màn hình trong phạm vi SV3 (Quản trị viên + tích hợp)

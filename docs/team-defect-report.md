@@ -168,6 +168,16 @@ Dòng 1 của `pages/teacher-dashboard.html` là `U+FEFF` trước `<!DOCTYPE>`.
 
 > ✅ **SV3 đã sửa** — `css/teacher-responsive.css`, trong khối `@media (max-width: 768px)` thêm `.main-area, .page-content, .card { min-width: 0 }`. Đo lại A/B trên cùng một trang: có quy tắc thì `scrollWidth = 360` và `.table-wrap` = 287/680 (bảng cuộn trong wrapper); ghi đè lại `min-width: auto` thì số trở về 753 và 680/680. Desktop 1440px không đổi vì quy tắc nằm trong media query. Việc còn lại của SV2: chạy lại trên Edge và Cốc Cốc (TASK-38).
 
+### B11. 🟠 Khu giảng viên không đổi theo chế độ tối
+
+Đo ngày 22/12 với `marcompass_prefs_v1 = { theme: "dark" }`: `student-dashboard.html` và `admin-dashboard.html` đều có `data-mc-theme="dark"`, nền `rgb(10,15,26)`, chữ `rgb(229,233,242)`; còn `teacher-dashboard.html` vẫn `data-bs-theme="light"`, nền `rgb(244,246,250)`, thẻ `.card` là `rgb(255,255,255)`.
+
+Nguyên nhân: (1) `applyPrefs()` nằm trong `js/account-shared.js` và được gọi từ `initLayout()` của `js/main.js`, mà 5 trang giảng viên không nạp `js/main.js`; (2) `css/teacher.css:8` khai báo hệ token riêng bắt đầu bằng `--surface: #ffffff` và không có khối tối nào.
+
+**Hệ quả:** trang Cài đặt cho chọn "Tối" nhưng 5 màn giảng viên vẫn sáng — mất nhất quán toàn dự án, và TASK-37 (đo tương phản ở chế độ tối) không áp dụng được cho khu này.
+
+**Cách sửa (SV2 chủ trì, SV3 hỗ trợ token):** đọc `marcompass_prefs_v1` trong `js/teacher-auth.js` rồi đặt `data-mc-theme` trên `<html>` (kể cả nhánh `system` qua `matchMedia`); thêm khối `[data-mc-theme="dark"]` định nghĩa lại `--surface`, `--border`, `--text`, `--muted` của `teacher.css`. **Chưa làm** trong đợt tích hợp 22/12 vì đổi cả hệ token màu là đổi thiết kế của khu giảng viên — cần chủ nhánh SV2 quyết định, đúng quy ước "không sửa tệp của thành viên khác" ở `docs/team-assignment.md` mục 3.
+
 ---
 
 ## C. Việc chung của nhóm (không thuộc riêng ai)

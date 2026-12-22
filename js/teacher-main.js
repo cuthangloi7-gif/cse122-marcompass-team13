@@ -1,0 +1,198 @@
+/* ============================================================
+   js/main.js - Ham dung chung cho ca 5 man hinh Giang vien (SV2)
+   - Render menu Sidebar & Topbar nhat quan
+   - Thong bao Toast, hop thoai trang thai Loading/Empty/Error
+   - Chong loi XSS (escapeHtml), dinh dang tien/ngay
+   - Ham validate form don gian, de hieu
+   ============================================================ */
+
+(function () {
+  const NAV_ITEMS = [
+    { href: "teacher-dashboard.html", label: "Dashboard giảng viên", key: "dashboard" },
+    { href: "teacher-campaign-manage.html", label: "Chiến dịch & Case study", key: "campaign" },
+    { href: "teacher-topic-manage.html", label: "Quản lý lý thuyết", key: "topic" },
+    { href: "teacher-exercise-build.html", label: "Bài tập & Chấm điểm", key: "exercise" },
+    { href: "teacher-analysis.html", label: "Phân tích lớp", key: "analysis" }
+  ];
+
+  // Khoi tao khung trang (Sidebar + Topbar) cho tung man hinh
+  function initLayout(activeKey, pageTitle, pageSubtitle) {
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("sidebarBackdrop");
+    const topbar = document.getElementById("topbar");
+
+    if (sidebar) {
+      const linksHtml = NAV_ITEMS.map(
+        (item) => `
+          <li>
+            <a class="nav-link ${item.key === activeKey ? "active" : ""}" href="${item.href}">
+              <span>${escapeHtml(item.label)}</span>
+            </a>
+          </li>
+        `
+      ).join("");
+
+      sidebar.innerHTML = `
+        <div class="brand">
+          <div class="brand-logo">MC</div>
+          <div>
+            <div class="brand-title">MarCompass</div>
+            <div class="brand-sub">Giảng viên · SV2</div>
+          </div>
+        </div>
+        <ul class="nav-list">${linksHtml}</ul>
+        <div class="sidebar-footer">
+          <span class="data-source-pill" id="dataSourcePill">${escapeHtml(API.getModeLabel())}</span>
+          <button type="button" class="btn btn-outline btn-sm" id="resetDemoBtn" style="color:#fff;background:transparent;border-color:rgba(255,255,255,0.25);">
+            Khôi phục dữ liệu mẫu
+          </button>
+          <div>GV: ThS. Hoàng Lan Phương</div>
+        </div>
+      `;
+
+      const resetBtn = document.getElementById("resetDemoBtn");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          if (!confirm("Khôi phục dữ liệu LocalStorage về trạng thái mẫu ban đầu?")) return;
+          API.resetDemoData();
+          showToast("Đã khôi phục dữ liệu mẫu!", "success");
+          setTimeout(() => location.reload(), 450);
+        });
+      }
+    }
+
+    if (topbar) {
+      topbar.innerHTML = `
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggleBtn" aria-label="Mở menu">☰</button>
+          <div>
+            <h1>${escapeHtml(pageTitle)}</h1>
+            <div class="topbar-sub">${escapeHtml(pageSubtitle || "")}</div>
+          </div>
+        </div>
+        <div class="actions-group">
+          <a href="teacher-analysis.html" class="btn btn-outline btn-sm">Xem phân tích lớp</a>
+        </div>
+      `;
+    }
+
+    const toggleBtn = document.getElementById("menuToggleBtn");
+    if (toggleBtn && sidebar && backdrop) {
+      toggleBtn.addEventListener("click", () => {
+        sidebar.classList.toggle("open");
+        backdrop.classList.toggle("open");
+      });
+      backdrop.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        backdrop.classList.remove("open");
+      });
+    }
+
+    // Cap nhat nhan nguon du lieu sau khi api.js kiem tra server xong
+    API.checkServer().then(() => {
+      const pill = document.getElementById("dataSourcePill");
+      if (pill) pill.textContent = API.getModeLabel();
+    });
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatMoney(amount) {
+    const num = Number(amount) || 0;
+    return num.toLocaleString("vi-VN") + " đ";
+  }
+
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function showToast(message, type = "info") {
+    let container = document.getElementById("toastContainer");
+    if (!container) {
+      container = document.createElement("div");
+      container.id = "toastContainer";
+      container.className = "toast-container";
+      document.body.appendChild(container);
+    }
+    const toast = document.createElement("div");
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+  }
+
+  function renderLoading(container, text = "Đang tải dữ liệu...") {
+    container.innerHTML = `<div class="state-box"><strong>Đang tải</strong>${escapeHtml(text)}</div>`;
+  }
+
+  function renderEmpty(container, title, text) {
+    container.innerHTML = `<div class="state-box"><strong>${escapeHtml(title)}</strong>${escapeHtml(text)}</div>`;
+  }
+
+  function renderError(container, text) {
+    container.innerHTML = `<div class="state-box error"><strong>Có lỗi xảy ra</strong>${escapeHtml(text)}</div>`;
+  }
+
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("open");
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+  }
+
+  // Xoa het thong bao loi cu trong form
+  function clearFormErrors(form) {
+    form.querySelectorAll(".field-error").forEach((el) => (el.textContent = ""));
+    form.querySelectorAll(".input-error").forEach((el) => el.classList.remove("input-error"));
+  }
+
+  // Hien loi duoi dung o nhap
+  function setFieldError(form, fieldName, message) {
+    const input = form.querySelector(`[name="${fieldName}"]`);
+    const errEl = form.querySelector(`[data-error="${fieldName}"]`);
+    if (input) input.classList.add("input-error");
+    if (errEl) errEl.textContent = message;
+  }
+
+  function badgeStatus(status) {
+    const map = {
+      running: { text: "Đang chạy", cls: "badge-info" },
+      completed: { text: "Hoàn thành", cls: "badge-success" },
+      draft: { text: "Bản nháp", cls: "badge-warning" },
+      archived: { text: "Lưu trữ", cls: "badge-gray" },
+      published: { text: "Đã xuất bản", cls: "badge-success" },
+      open: { text: "Đang mở", cls: "badge-info" },
+      closed: { text: "Đã đóng", cls: "badge-gray" },
+      graded: { text: "Đã chấm", cls: "badge-success" },
+      pending: { text: "Chờ chấm", cls: "badge-warning" }
+    };
+    const info = map[status] || { text: status || "Khác", cls: "badge-gray" };
+    return `<span class="badge ${info.cls}">${escapeHtml(info.text)}</span>`;
+  }
+
+  window.UI = {
+    initLayout,
+    escapeHtml,
+    formatMoney,
+    todayIso,
+    showToast,
+    renderLoading,
+    renderEmpty,
+    renderError,
+    openModal,
+    closeModal,
+    clearFormErrors,
+    setFieldError,
+    badgeStatus
+  };
+})();

@@ -34,9 +34,22 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
   }
 
+  // JSON Server chi co khi chay local. Ban deploy khong co :3000, ma trinh
+  // duyet van in loi console cho fetch that bai (khong chan duoc bang
+  // try/catch) va moi lan tai trang phai cho het timeout 700ms, nen bo qua
+  // viec do khi origin khong phai localhost/file.
+  function canProbeServer() {
+    const host = location.hostname;
+    return host === "localhost" || host === "127.0.0.1" || host === "";
+  }
+
   // Kiem tra nhanh xem JSON Server co dang chay khong (timeout 700ms)
   async function checkServer() {
     if (detectedMode) return detectedMode;
+    if (!canProbeServer()) {
+      detectedMode = "local";
+      return detectedMode;
+    }
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 700);

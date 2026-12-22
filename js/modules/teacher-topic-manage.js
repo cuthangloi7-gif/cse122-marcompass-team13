@@ -170,7 +170,7 @@ async function handleSaveTopic(e) {
 }
 
 window.deleteTopic = async function (id) {
-  if (!confirm("Xóa chủ đề lý thuyết này?")) return;
+  if (!(await UI.confirm("Xóa chủ đề lý thuyết này?", { title: "Xóa chủ đề", confirmText: "Xóa", danger: true }))) return;
   try {
     await API.remove("topics", id);
     UI.showToast("Đã xóa chủ đề.", "success");

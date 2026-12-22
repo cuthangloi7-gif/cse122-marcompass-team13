@@ -170,8 +170,7 @@ function renderCaseTable() {
   caseHost.innerHTML = `
     <p class="mc-result-info">Hiển thị <b>${rows.length}</b> / ${state.db.campaigns.length} case study</p>
     <div class="mc-table-wrap">
-      <table class="mc-table">
-        <caption class="visually-hidden">Kho case study Marketing dùng cho mô phỏng 4P</caption>
+      <table class="mc-table" aria-label="Kho case study Marketing dùng cho mô phỏng 4P">
         <thead>
           <tr>
             <th scope="col">Chiến dịch</th>
@@ -181,7 +180,7 @@ function renderCaseTable() {
             <th scope="col">Độ đầy đủ</th>
             <th scope="col">Duyệt</th>
             <th scope="col">Cập nhật</th>
-            <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+            <th scope="col" aria-label="Thao tác">Tác vụ</th>
           </tr>
         </thead>
         <tbody>${body}</tbody>

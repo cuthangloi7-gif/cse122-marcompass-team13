@@ -171,8 +171,7 @@ function renderTable() {
   tableHost.innerHTML = `
     <p class="mc-result-info">Tìm thấy <b>${total}</b> người dùng${state.query ? ` khớp với “${escapeHtml(state.query)}”` : ""}</p>
     <div class="mc-table-wrap">
-      <table class="mc-table">
-        <caption class="visually-hidden">Danh sách người dùng hệ thống MarCompass</caption>
+      <table class="mc-table" aria-label="Danh sách người dùng hệ thống MarCompass">
         <thead>
           <tr>
             <th class="mc-sortable" data-sort="name"${sortIndicator("name")} scope="col">Người dùng</th>
@@ -180,7 +179,7 @@ function renderTable() {
             <th scope="col">Thông tin</th>
             <th class="mc-sortable" data-sort="status"${sortIndicator("status")} scope="col">Trạng thái</th>
             <th class="mc-sortable" data-sort="createdAt"${sortIndicator("createdAt")} scope="col">Cập nhật</th>
-            <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+            <th scope="col" aria-label="Thao tác">Tác vụ</th>
           </tr>
         </thead>
         <tbody>${body}</tbody>

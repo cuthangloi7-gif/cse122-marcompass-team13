@@ -14,3 +14,6 @@ temp/
 # Node (neu sau nay them build tool)
 node_modules/
 npm-debug.log*
+
+# Ban dong goi de deploy demo (Qoder Sites), khong commit
+dist/

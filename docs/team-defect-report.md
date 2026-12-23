@@ -116,6 +116,8 @@ Không `css/style.css`, không Bootstrap 6.0.0-alpha.2 CDN, không font Be Vietn
 
 ### B3. 🔴 Dữ liệu song song, không nối được nghiệp vụ
 
+> ✅ **Đã sửa (23/12)** — `js/teacher-api.js` viết lại thành adapter dùng chung kho `marcompass_db_v1` của `js/api.js`: seed SV2 (`js/teacher-seed-data.js`) chỉ merge thêm users/courses/topics (id +20, email về `@e.tlu.edu.vn`, marker `sv2MergedV1`); khi đọc chuẩn hoá (`submissions.content/studentName`, `exercises.focusP`, `campaigns.segment`…), khi ghi điền trường chia sẻ (`questions[]`, `segmentId`, `isPublic`, `gradedAt/gradedBy`). Đã test xuyên suốt luồng SV nộp → GV chấm → SV xem điểm → Admin thống kê trên cùng một kho. Kho `marcompass_sv2_db_v1` không còn được dùng.
+
 SV2 dùng **duy nhất** khoá `marcompass_sv2_db_v1`; `grep "marcompass_db_v1"` trong nhánh = 0. Kèm theo đó là bảng users riêng ở `assets/data/teacher-db.json:3-8`:
 
 ```
@@ -148,6 +150,8 @@ trong khi SV1 đã có `assets/data/seed.js:26-30` (`Nguyễn Nam Khánh` id 1, 
 
 ### B7. 🟠 File HTML có BOM
 
+> ✅ **Đã sửa (23/12)** — quét lại toàn bộ `*.html/js/css/json`: không còn tệp nào mở đầu bằng `EF BB BF` (đã bỏ BOM khỏi `pages/teacher-dashboard.html` và `js/teacher-seed-data.js`).
+
 Dòng 1 của `pages/teacher-dashboard.html` là `U+FEFF` trước `<!DOCTYPE>`. Lưu lại không BOM (VS Code: Save with Encoding → UTF-8).
 
 ### B8. 🟠 Tiến trình Git yếu so với yêu cầu 15%
@@ -160,6 +164,8 @@ Dòng 1 của `pages/teacher-dashboard.html` là `U+FEFF` trước `<!DOCTYPE>`.
 
 ### B9. 🟠 Không có lối vào từ các trang khác
 
+> ✅ **Đã sửa (23/12)** — hai chiều: SV3 đã thêm `NAV_TEACHER`/`NAV_ADMIN` vào `js/main.js` (nav theo vai trò), và `js/teacher-main.js` vừa bổ sung khối "Tài khoản chung" (Hồ sơ / Thông báo / Cài đặt) vào sidebar khu giảng viên, nên từ 5 trang GV đi được sang các trang chung và ngược lại.
+
 `grep "teacher-dashboard.html"` trên `origin/dev` = 0 file, trên nhánh SV1 = 0 file. SV3 đã thêm `NAV_TEACHER` vào `js/main.js`, nhưng chỉ có tác dụng khi trang giảng viên nạp `js/main.js` (xem B2). Hiện tại người dùng bình thường không có cách nào đi tới khu giảng viên.
 
 ### B10. 🟠 `teacher-dashboard.html` tràn ngang ở viewport 375px
@@ -169,6 +175,8 @@ Dòng 1 của `pages/teacher-dashboard.html` là `U+FEFF` trước `<!DOCTYPE>`.
 > ✅ **SV3 đã sửa** — `css/teacher-responsive.css`, trong khối `@media (max-width: 768px)` thêm `.main-area, .page-content, .card { min-width: 0 }`. Đo lại A/B trên cùng một trang: có quy tắc thì `scrollWidth = 360` và `.table-wrap` = 287/680 (bảng cuộn trong wrapper); ghi đè lại `min-width: auto` thì số trở về 753 và 680/680. Desktop 1440px không đổi vì quy tắc nằm trong media query. Việc còn lại của SV2: chạy lại trên Edge và Cốc Cốc (TASK-38).
 
 ### B11. 🟠 Khu giảng viên không đổi theo chế độ tối
+
+> ✅ **Đã sửa (23/12)** — `js/teacher-auth.js` đọc `marcompass_prefs_v1` ngay trong `<head>` (kể cả nhánh `system` qua `matchMedia`) và đặt `data-mc-theme` + `data-bs-theme` trên `<html>`; `css/teacher.css` bổ sung khối `:root[data-mc-theme="dark"]` định nghĩa lại bộ token. Đã đo lại: chọn "Tối" ở trang Cài đặt thì cả 5 trang giảng viên nền `#0a0f1a`, chữ `#e5e9f2`.
 
 Đo ngày 22/12 với `marcompass_prefs_v1 = { theme: "dark" }`: `student-dashboard.html` và `admin-dashboard.html` đều có `data-mc-theme="dark"`, nền `rgb(10,15,26)`, chữ `rgb(229,233,242)`; còn `teacher-dashboard.html` vẫn `data-bs-theme="light"`, nền `rgb(244,246,250)`, thẻ `.card` là `rgb(255,255,255)`.
 

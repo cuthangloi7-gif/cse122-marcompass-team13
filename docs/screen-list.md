@@ -88,3 +88,5 @@ Cập nhật: 22/12/2026 · Đủ 24 màn hình của cả 3 thành viên, đán
 ### Ảnh chụp kiểm chứng
 
 `design/screenshots/`: `sv3-register-desktop.png`, `sv3-profile-desktop.png`, `sv3-settings-desktop.png` (teal), `sv3-notifications-desktop.png`, `sv3-settings-mobile.png`, và `sv3-student-dashboard-dark.png` — ảnh cuối chứng minh chế độ tối áp dụng cả trên màn hình của SV1.
+
+> **Cập nhật 23/12:** lỗi B2/B3 đã được xử lý ở tầng adapter — `js/teacher-api.js` giờ dùng chung kho `marcompass_db_v1` và `js/teacher-auth.js` áp theme từ `marcompass_prefs_v1`; bố cục `css/teacher.css` vẫn giữ riêng theo thiết kế SV2 nhưng đã có bộ token chế độ tối. Chi tiết: mục B trong `docs/team-defect-report.md`.

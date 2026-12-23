@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarCompass · Bộ thiết kế Canva/Figma SV1 (8 Màn hình)</title>
+  <!-- Google Fonts: Be Vietnam Pro & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            mcNavy: '#4F46E5',
+            mcNavyDark: '#4338CA',
+            mcTeal: '#EC4899',
+            mcOrange: '#7C3AED',
+            mcSurface: '#F5F7FB',
+            mcBorder: '#E2E8F0',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Nền dot-grid phong cách Figma/Canva Workspace */
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background-color: #F5F7FB;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #0F172A;
+    }
+
+    /* Thanh cuộn tinh gọn */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Hiệu ứng 3D Flip cho Flashcard Case Study */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 0.875rem;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Hiệu ứng shimmer loading skeleton */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+      border-radius: 0.5rem;
+    }
+
+    /* Toast thông báo nổi */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter { animation: toastIn 0.22s ease-out; }
+
+    /* Quy tắc khung Wireframe ảnh chéo */
+    .wf-img {
+      background:
+        linear-gradient(to top right, transparent calc(50% - 1px), #CBD5E1 calc(50% - 0.5px), #CBD5E1 calc(50% + 0.5px), transparent calc(50% + 1px)),
+        linear-gradient(to bottom right, transparent calc(50% - 1px), #CBD5E1 calc(50% - 0.5px), #CBD5E1 calc(50% + 0.5px), transparent calc(50% + 1px)),
+        #F1F5F9;
+      border: 1px dashed #94A3B8;
+    }
+
+    /* Chế độ in / Xuất PDF đưa vào Canva */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+      }
+      .no-print { display: none !important; }
+      .print-break { page-break-before: always; break-before: page; }
+      .tab-panel { display: block !important; margin-bottom: 24px; }
+      .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-mcTeal/20 selection:text-mcNavy">
+
+  <!-- ================= HEADER / WORKSPACE TOOLBAR ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-mcBorder shadow-sm no-print">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5">
+      <!-- Dòng 1: Thương hiệu + Badge + Hành động nhanh -->
+      <div class="h-14 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Inline SVG MarCompass Logo Mark -->
+          <div class="w-9 h-9 rounded-xl bg-mcNavy flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="#FFFFFF" stroke-width="1.8" opacity="0.9"/>
+              <path d="M12 4.5L14.6 10.6L19.5 12L14.6 13.4L12 19.5L9.4 13.4L4.5 12L9.4 10.6L12 4.5Z" fill="#EC4899"/>
+              <path d="M12 4.5L14.2 12H9.8L12 4.5Z" fill="#7C3AED"/>
+              <circle cx="12" cy="12" r="1.4" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-extrabold text-mcNavy text-sm sm:text-base tracking-tight">MarCompass Studio</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-mcNavy/10 text-mcNavy border border-mcNavy/15">
+                BTL-13 · SV1 · 8 Màn hình
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 truncate hidden md:block">Bảng thiết kế Canva/Figma tương tác — Học phần CSE122 · Nhóm 13 · SV1 Nguyễn Nam Khánh · đồng bộ theo app thật</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="copyFigmaLinkTemplate()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-mcBorder bg-white text-mcNavy hover:bg-slate-50 hover:border-mcTeal transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-mcTeal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span class="hidden sm:inline">Sao chép mẫu figma-link.txt</span>
+            <span class="sm:hidden">Mẫu link</span>
+          </button>
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-mcOrange text-white hover:bg-violet-700 shadow-sm transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>In / Xuất PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dòng 2: 5 Tab điều hướng workspace -->
+      <nav class="flex items-center gap-1 overflow-x-auto pb-2 pt-0.5 -mx-1 px-1" aria-label="Workspace Tabs">
+        <button type="button" data-tab="tab-overview" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+          01 · Sơ đồ &amp; Kiểm kê
+        </button>
+        <button type="button" data-tab="tab-system" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+          02 · Design System &amp; Trạng thái
+        </button>
+        <button type="button" data-tab="tab-wireframe" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+          03 · Wireframe (8 màn)
+        </button>
+        <button type="button" data-tab="tab-mockup" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+          04 · Mockup Desktop &amp; Mobile
+        </button>
+        <button type="button" data-tab="tab-canva" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+          05 · Slide Canva, OBS &amp; Nộp bài
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="max-w-[1600px] mx-auto px-3 sm:px-5 py-5 sm:py-6 space-y-6">
+
+    <!-- ==================== TAB 1: SƠ ĐỒ & KIỂM KÊ ==================== -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- Info Banner giải thích phạm vi 6 vs 8 màn -->
+      <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-pink-50 border border-pink-200 text-mcTeal flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-mcNavy">Giải thích phạm vi thiết kế của SV1: Đủ 8 màn hình (3 Khách + 5 Sinh viên)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+              Trong đề bài BTL-13, <strong>Mục §</strong> liệt kê 6 màn hình cốt lõi cho SV1, trong khi <strong>Mục 08 + 11 + 15</strong> bổ sung thêm 2 màn hình sáng tạo quan trọng là
+              <code class="font-mono text-[12px] bg-slate-100 px-1.5 py-0.5 rounded text-mcNavy">visitor-campaign-gallery.html</code> (Thư viện Case study thẻ lật) và
+              <code class="font-mono text-[12px] bg-slate-100 px-1.5 py-0.5 rounded text-mcNavy">student-segment.html</code> (Bản đồ phân khúc khách hàng).
+              → Bộ thiết kế này dựng <strong>đủ 8/8 màn hình</strong> để bao phủ 100% bảng kiểm kê và 4 cách truyền đạt kiến thức trực quan.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="switchTab('tab-mockup')" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-mcNavy text-white text-xs font-bold hover:bg-mcNavyDark transition cursor-pointer">
+          Mở Mockup Hi-Fi ngay →
+        </button>
+      </div>
+
+      <!-- Sơ đồ trang (Sitemap) -->
+      <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mcTeal">Mục 19 · Architecture</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-mcNavy">Sơ đồ trang (Sitemap) — MarCompass</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-50 text-mcOrange border border-violet-200"><span class="w-2 h-2 rounded-full bg-mcOrange"></span>SV1 · Khách (3)</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-50 text-mcTeal border border-pink-200"><span class="w-2 h-2 rounded-full bg-mcTeal"></span>SV1 · Sinh viên (5)</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-dashed border-slate-300">Dùng chung</span>
+          </div>
+        </div>
+
+        <!-- Visual Sitemap Nodes -->
+        <div class="flex flex-col items-center">
+          <!-- Root Node -->
+          <div class="px-6 py-3 rounded-2xl bg-mcNavy text-white font-extrabold text-sm shadow-md border-2 border-mcNavy flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-mcTeal"></span>
+            MarCompass · Hệ thống học tập Marketing
+          </div>
+          <!-- Vertical connector -->
+          <div class="w-0.5 h-6 bg-slate-300"></div>
+          <!-- Horizontal branch bar -->
+          <div class="w-full max-w-5xl hidden lg:block h-0.5 bg-slate-300 relative"></div>
+
+          <!-- 4 Branches -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 w-full mt-3 lg:mt-4">
+            <!-- Branch 1: Khách (SV1) -->
+            <div class="rounded-xl border-2 border-violet-200 bg-violet-50/40 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-mcOrange uppercase tracking-wide">Khách (Công khai)</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-mcOrange text-white font-bold">SV1 · 3</span>
+              </div>
+              <div class="space-y-1.5 text-xs">
+                <button onclick="openScreenMockup('index')" class="w-full text-left bg-white border border-violet-200 rounded-lg px-2.5 py-2 hover:border-mcOrange transition cursor-pointer">
+                  <div class="font-bold text-mcNavy">1. Trang chủ</div>
+                  <div class="font-mono text-[10px] text-slate-500">index.html (R)</div>
+                </button>
+                <button onclick="openScreenMockup('visitor-sim-preview')" class="w-full text-left bg-white border border-violet-200 rounded-lg px-2.5 py-2 hover:border-mcOrange transition cursor-pointer">
+                  <div class="font-bold text-mcNavy">2. Xem trước mô phỏng 4P</div>
+                  <div class="font-mono text-[10px] text-slate-500">visitor-sim-preview.html (R)</div>
+                </button>
+                <button onclick="openScreenMockup('visitor-campaign-gallery')" class="w-full text-left bg-white border border-violet-200 rounded-lg px-2.5 py-2 hover:border-mcOrange transition cursor-pointer">
+                  <div class="font-bold text-mcNavy">3. Thư viện Case study</div>
+                  <div class="font-mono text-[10px] text-slate-500">visitor-campaign-gallery.html (R)</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Branch 2: Sinh viên (SV1) -->
+            <div class="rounded-xl border-2 border-pink-200 bg-pink-50/40 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-mcTeal uppercase tracking-wide">Sinh viên (Đã ĐN)</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-mcTeal text-white font-bold">SV1 · 5</span>
+              </div>
+              <div class="space-y-1.5 text-xs">
+                <button onclick="openScreenMockup('student-dashboard')" class="w-full text-left bg-white border border-pink-200 rounded-lg px-2.5 py-2 hover:border-mcTeal transition cursor-pointer">
+                  <div class="font-bold text-mcNavy">4. Dashboard sinh viên</div>
+                  <div class="font-mono text-[10px] text-slate-500">student-dashboard.html (R)</div>
+                </button>
+                <button onclick="openScreenMockup('student-campaign-sim')" class="w-full text-left bg-white border border-pink-200 rounded-lg px-2.5 py-2 hover:border-mcTeal transition cursor-pointer">
+                  <div class="font-bold text-mcNavy">5. Studio 4P</div>
+                  <div class="font-mono text-[10px] text-slate-500">student-campaign-sim.html (C/R/U)</div>
+                </button>
+                <button onclick="openScreenMockup('student-journey')" class="w-full text-left bg-white border border-pink-200 rounded-lg px-2.5 py-2 hover:border-mcTeal transition cursor-pointer">
+                  <div class="font-bold text-mcNavy">6. Customer Journey</div>
+                  <div class="font-mono text-[10px] text-slate-500">student-journey.html (C/R/U)</div>
+                </button>
+                <button onclick="openScreenMockup('student-segment')" class="w-full text-left bg-white border border-pink-200 rounded-lg px-2.5 py-2 hover:border-mcTeal transition cursor-pointer">
+                  <div class="font-bold text-mcNavy">7. Phân khúc khách hàng</div>
+                  <div class="font-mono text-[10px] text-slate-500">student-segment.html (R)</div>
+                </button>
+                <button onclick="openScreenMockup('student-exercise')" class="w-full text-left bg-white border border-pink-200 rounded-lg px-2.5 py-2 hover:border-mcTeal transition cursor-pointer">
+                  <div class="font-bold text-mcNavy">8. Bài tập thực hành</div>
+                  <div class="font-mono text-[10px] text-slate-500">student-exercise.html (C/R/U)</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Branch 3: Dùng chung -->
+            <div class="rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-600 uppercase tracking-wide">Dùng chung (Shared)</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 font-bold">Phối hợp</span>
+              </div>
+              <div class="space-y-1.5 text-xs">
+                <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono text-[11px] text-slate-700">pages/login.html · Đăng nhập</div>
+                <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono text-[11px] text-slate-700">js/api.js · Mock API (localStorage)</div>
+                <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono text-[11px] text-slate-700">assets/data/seed.js · Dữ liệu mẫu</div>
+                <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono text-[11px] text-slate-700">css/style.css · responsive.css</div>
+              </div>
+              <p class="text-[11px] text-slate-500 leading-snug pt-1">Chưa đăng nhập, trang sinh viên tự chuyển về <code>login.html?redirect=&lt;trang&gt;</code>; phiên lưu trong localStorage. SV2/SV3 dùng chung mock API và điều hướng này.</p>
+            </div>
+
+            <!-- Branch 4: Liên kết bàn giao SV2 & SV3 -->
+            <div class="rounded-xl border-2 border-indigo-200 bg-indigo-50/40 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-indigo-800 uppercase tracking-wide">Bàn giao SV2 &amp; SV3</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">Handoff</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="bg-white border border-indigo-200 rounded-lg p-2.5">
+                  <div class="font-bold text-indigo-900">SV2 · Giảng viên (5 màn)</div>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Nhận bài nộp từ SV1 → Chấm điểm, phản hồi &amp; dựng case study mẫu.</p>
+                </div>
+                <div class="bg-white border border-indigo-200 rounded-lg p-2.5">
+                  <div class="font-bold text-indigo-900">SV3 · Quản trị viên (3 màn)</div>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Quản lý tài khoản, kho case study &amp; tích hợp điều hướng chung.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Luồng người dùng (User Flow) -->
+      <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mcOrange">Mục 19 · User Flow</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-mcNavy">Luồng người dùng chính &amp; các nhánh ngoại lệ</h3>
+        </div>
+
+        <!-- Flow A: Khách -->
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-mcOrange uppercase tracking-wide">Flow A · Hành trình Khách (Công khai)</div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="px-3.5 py-2.5 rounded-xl bg-violet-50 border border-violet-200 font-semibold text-mcNavy">Trang chủ<br><span class="font-mono text-[10px] text-slate-500">index.html</span></div>
+            <span class="text-slate-400 font-bold">→</span>
+            <div class="px-3.5 py-2.5 rounded-xl bg-white border border-violet-200 font-semibold text-mcNavy">Thư viện Case study / Xem trước 4P<br><span class="font-mono text-[10px] text-slate-500">visitor-campaign-gallery · visitor-sim-preview</span></div>
+            <span class="text-slate-400 font-bold">→</span>
+            <div class="px-3.5 py-2.5 rounded-xl bg-mcNavy text-white font-semibold">Đăng nhập<br><span class="font-mono text-[10px] text-slate-300">pages/login.html</span></div>
+          </div>
+        </div>
+
+        <!-- Flow B: Sinh viên -->
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-mcTeal uppercase tracking-wide">Flow B · Hành trình Sinh viên (End-to-End)</div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="px-3 py-2 rounded-xl bg-pink-50 border border-pink-200 font-semibold text-mcNavy">Dashboard<br><span class="font-mono text-[10px] text-slate-500">KPI · tiến độ chương · 4P</span></div>
+            <span class="text-slate-400 font-bold">→</span>
+            <div class="px-3 py-2 rounded-xl bg-white border border-pink-200 font-semibold text-mcNavy">Chọn phân khúc<br><span class="font-mono text-[10px] text-slate-500">student-segment</span></div>
+            <span class="text-slate-400 font-bold">→</span>
+            <div class="px-3 py-2 rounded-xl bg-white border border-pink-200 font-semibold text-mcNavy">Studio 4P (Bước 1–4)<br><span class="font-mono text-[10px] text-slate-500">student-campaign-sim · lưu nháp</span></div>
+            <span class="text-slate-400 font-bold">→</span>
+            <div class="px-3 py-2 rounded-xl bg-white border border-pink-200 font-semibold text-mcNavy">Gắn Journey (5 giai đoạn)<br><span class="font-mono text-[10px] text-slate-500">student-journey</span></div>
+            <span class="text-slate-400 font-bold">→</span>
+            <div class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold text-emerald-800">Hoàn thành → Đang chạy<br><span class="font-mono text-[10px] text-emerald-700">Bản kế hoạch 4P</span></div>
+            <span class="text-slate-400 font-bold">→</span>
+            <div class="px-3 py-2 rounded-xl bg-white border border-pink-200 font-semibold text-mcNavy">Nộp bài tập 4 nhánh<br><span class="font-mono text-[10px] text-slate-500">student-exercise (≥ 30 ký tự)</span></div>
+            <span class="text-slate-400 font-bold">→</span>
+            <div class="px-3 py-2 rounded-xl bg-mcNavy text-white font-semibold">Xem điểm &amp; phản hồi<br><span class="font-mono text-[10px] text-slate-300">từ giảng viên (SV2)</span></div>
+          </div>
+        </div>
+
+        <!-- Nhánh quyết định / Ngoại lệ -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+          <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3 text-xs">
+            <div class="font-bold text-rose-800">◆ Nhánh lỗi nhập liệu (Validation)</div>
+            <p class="text-rose-700 mt-1">Studio 4P: tối thiểu 20 ký tự mỗi nhánh. Bài tập: tối thiểu 30 ký tự mỗi nhánh. Journey: điểm chạm ≥ 2 ký tự, nhiệm vụ ≥ 5 ký tự → cảnh báo đỏ inline, chặn chuyển bước / nộp.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs">
+            <div class="font-bold text-slate-800">◆ Nhánh dữ liệu rỗng (Empty State)</div>
+            <p class="text-slate-600 mt-1">Chưa có chiến dịch → CTA <strong>"+ Tạo chiến dịch đầu tiên"</strong>; lọc case study ra 0 kết quả → nút <strong>"Xoá bộ lọc"</strong>; lọc bài tập rỗng → dòng gợi ý.</p>
+          </div>
+          <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3 text-xs">
+            <div class="font-bold text-amber-800">◆ Nhánh phân quyền (requireAuth)</div>
+            <p class="text-amber-700 mt-1">Chưa đăng nhập → chuyển về <code>login.html?redirect=&lt;trang&gt;</code>. Phiên lưu trong localStorage; khách chỉ xem 3 màn công khai, sinh viên mở 5 màn còn lại.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng kiểm kê 8 màn hình SV1 -->
+      <div class="bg-white border border-mcBorder rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-mcBorder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mcTeal">Bảng kiểm kê · SV1</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-mcNavy">Danh sách 8 màn hình phụ trách</h3>
+          </div>
+          <!-- Filter pills -->
+          <div class="flex flex-wrap gap-1.5" id="inv-filters">
+            <button type="button" data-filter="all" class="inv-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-mcNavy text-white cursor-pointer">Tất cả (8)</button>
+            <button type="button" data-filter="Khách" class="inv-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-violet-50 hover:text-mcOrange cursor-pointer">Khách (3)</button>
+            <button type="button" data-filter="Sinh viên" class="inv-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-pink-50 hover:text-mcTeal cursor-pointer">Sinh viên (5)</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider border-b border-mcBorder">
+                <th class="px-4 py-3 font-bold">#</th>
+                <th class="px-4 py-3 font-bold">Vai trò</th>
+                <th class="px-4 py-3 font-bold">Tên màn hình</th>
+                <th class="px-4 py-3 font-bold">Tệp HTML</th>
+                <th class="px-4 py-3 font-bold">CRUD</th>
+                <th class="px-4 py-3 font-bold">Điểm nhấn Mục 11</th>
+                <th class="px-4 py-3 font-bold">Video OBS</th>
+                <th class="px-4 py-3 font-bold text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DESIGN SYSTEM & TRẠNG THÁI ==================== -->
+    <section id="tab-system" class="tab-panel hidden space-y-6 print-break">
+      <!-- Bảng màu thương hiệu -->
+      <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mcTeal">Brand Tokens</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-mcNavy">Bảng màu MarCompass (nhấn vào ô màu để sao chép HEX)</h3>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="color-swatches"></div>
+      </div>
+
+      <!-- Typography Scale & Component Library -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Typography -->
+        <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mcOrange">Typography</span>
+            <h3 class="text-base font-extrabold text-mcNavy">Hệ chữ: Be Vietnam Pro &amp; JetBrains Mono</h3>
+          </div>
+          <div class="space-y-3 divide-y divide-slate-100">
+            <div class="pt-1">
+              <div class="text-2xl font-extrabold text-mcNavy tracking-tight">H1 Hero · Học Marketing trực quan cùng MarCompass</div>
+              <div class="font-mono text-[11px] text-slate-400">28-32px · ExtraBold 800 · Line-height 1.2</div>
+            </div>
+            <div class="pt-3">
+              <div class="text-lg font-bold text-mcNavy">H2 Section · Bốn nhánh chiến lược của Cà phê sạch Ecom</div>
+              <div class="font-mono text-[11px] text-slate-400">20px · Bold 700</div>
+            </div>
+            <div class="pt-3">
+              <div class="text-base font-bold text-mcNavy">H3 Card · Sổ tay học tập Nota</div>
+              <div class="font-mono text-[11px] text-slate-400">16px · Bold 700</div>
+            </div>
+            <div class="pt-3">
+              <div class="text-sm text-slate-600">Body · Văn bản nội dung mô tả bài tập, gợi ý 4P và hướng dẫn sinh viên đọc dễ chịu.</div>
+              <div class="font-mono text-[11px] text-slate-400">14px · Regular 400 / Medium 500</div>
+            </div>
+            <div class="pt-3">
+              <span class="font-mono text-xs font-semibold px-2 py-1 rounded bg-slate-100 text-mcNavy">student-campaign-sim.html · Bước 3/5</span>
+              <div class="font-mono text-[11px] text-slate-400 mt-1">Mono Badge · 12px · JetBrains Mono</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Component Library -->
+        <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-6 shadow-sm space-y-5">
+          <div>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mcTeal">UI Components</span>
+            <h3 class="text-base font-extrabold text-mcNavy">Hướng dẫn thành phần tối thiểu</h3>
+          </div>
+          <!-- Buttons -->
+          <div class="space-y-2">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Nút bấm (Buttons)</div>
+            <div class="flex flex-wrap gap-2">
+              <button class="px-3.5 py-2 rounded-lg text-xs font-bold bg-mcNavy text-white">Primary Indigo</button>
+              <button class="px-3.5 py-2 rounded-lg text-xs font-bold bg-mcTeal text-white">Accent Pink</button>
+              <button class="px-3.5 py-2 rounded-lg text-xs font-bold bg-mcOrange text-white">CTA Violet</button>
+              <button class="px-3.5 py-2 rounded-lg text-xs font-bold border border-mcBorder bg-white text-mcNavy">Outline</button>
+              <button class="px-3.5 py-2 rounded-lg text-xs font-bold bg-rose-600 text-white">Danger</button>
+              <button disabled class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-200 text-slate-400 cursor-not-allowed">Disabled</button>
+            </div>
+          </div>
+          <!-- Form Inputs -->
+          <div class="space-y-2">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Biểu mẫu &amp; Kiểm tra hợp lệ</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-semibold text-mcNavy block mb-1">Tên chiến dịch (Hợp lệ)</label>
+                <input type="text" value="Sổ tay học tập Nota" readonly class="w-full px-3 py-2 text-xs rounded-lg border border-mcTeal ring-2 ring-mcTeal/15 bg-white text-mcNavy" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-rose-700 block mb-1">Mô tả nhánh Phân phối (Lỗi)</label>
+                <input type="text" value="" placeholder="Mô tả kênh bán, điểm bán, cách đưa sản phẩm đến khách hàng…" readonly class="w-full px-3 py-2 text-xs rounded-lg border border-rose-500 bg-rose-50/40 text-rose-900" />
+                <p class="text-[11px] text-rose-600 mt-1">Nội dung cần tối thiểu 20 ký tự.</p>
+              </div>
+            </div>
+          </div>
+          <!-- 4P Tags & Progress -->
+          <div class="space-y-2">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Thẻ 4P &amp; Thanh tiến độ</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">P1 · Sản phẩm</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">P2 · Giá</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">P3 · Phân phối</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">P4 · Truyền thông</span>
+            </div>
+            <div class="pt-1">
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1"><span>Chương 3: Chiến lược 4P — tiến độ học tập</span><span>60%</span></div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-mcNavy to-mcTeal rounded-full" style="width: 60%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Trạng thái UI bắt buộc (Mục 19) -->
+      <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mcOrange">Mục 19 · Bắt buộc</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-mcNavy">3 Trạng thái giao diện cốt lõi (Loading · Empty · Error)</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Loading -->
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-600 uppercase">1. Đang tải (Loading)</span>
+              <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 border-t-mcTeal animate-spin"></span>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5">
+              <div class="skeleton h-4 w-2/3"></div>
+              <div class="skeleton h-3 w-full"></div>
+              <div class="skeleton h-3 w-4/5"></div>
+              <div class="flex gap-2 pt-1">
+                <div class="skeleton h-6 w-16 rounded-full"></div>
+                <div class="skeleton h-6 w-20 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+          <!-- Empty -->
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50 flex flex-col items-center justify-center text-center space-y-2.5">
+            <span class="text-xs font-bold text-slate-600 uppercase self-start">2. Rỗng (Empty)</span>
+            <div class="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+              </svg>
+            </div>
+            <div class="text-sm font-bold text-mcNavy">Chưa có chiến dịch nào</div>
+            <p class="text-xs text-slate-500">Bạn chưa có chiến dịch nào. Tạo chiến dịch đầu tiên và điền dần 4 nhánh theo hướng dẫn.</p>
+            <button type="button" onclick="openScreenMockup('student-campaign-sim')" class="px-3 py-1.5 rounded-lg bg-mcTeal text-white text-xs font-bold cursor-pointer">+ Tạo chiến dịch đầu tiên</button>
+          </div>
+          <!-- Error -->
+          <div class="rounded-xl border border-rose-200 p-4 bg-rose-50/40 flex flex-col justify-between space-y-3">
+            <span class="text-xs font-bold text-rose-700 uppercase">3. Lỗi (Error)</span>
+            <div class="space-y-1.5">
+              <div class="text-sm font-bold text-rose-900">Không thể tải dữ liệu</div>
+              <p class="text-xs text-rose-700">Dữ liệu cục bộ (localStorage) gặp sự cố hoặc phản hồi quá thời gian. Vui lòng thử lại.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="showToast('Đang tải lại dữ liệu...')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Thử lại</button>
+              <button type="button" onclick="showToast('Đã chuyển sang dữ liệu mẫu (seed.js)!')" class="px-3 py-1.5 rounded-lg border border-rose-300 bg-white text-rose-700 text-xs font-bold cursor-pointer">Dùng dữ liệu mẫu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 Trạng thái nghiệp vụ -->
+      <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mcTeal">Mục § · Semantic States</span>
+          <h3 class="text-base font-extrabold text-mcNavy">Ma trận trạng thái giao diện, nghiệp vụ &amp; trạng thái chiến dịch</h3>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">● Đang tải</span>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-50 text-slate-500 border border-dashed border-slate-300">○ Chưa có dữ liệu (Rỗng)</span>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Thành công</span>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">✕ Lỗi</span>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-200 text-slate-500 border border-slate-300">⊘ Vô hiệu hóa</span>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-300">✎ Bản nháp (chiến dịch)</span>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">▶ Đang chạy (chiến dịch)</span>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">★ Hoàn thành (chiến dịch)</span>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-300">▣ Lưu trữ</span>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">◷ Đang chờ chấm (bài nộp)</span>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">! Bị từ chối (bài nộp)</span>
+          <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200">✓ Đã chấm (bài nộp)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: WIREFRAME (8 MÀN) ==================== -->
+    <section id="tab-wireframe" class="tab-panel hidden space-y-5 print-break">
+      <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">Low-Fidelity Blueprint</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-mcNavy">Bộ Wireframe phác thảo bố cục cho 8 màn hình (WF-01 → WF-08)</h3>
+        </div>
+        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+          <button type="button" id="wf-btn-desktop" onclick="setWireframeMode('desktop')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-mcNavy shadow-sm cursor-pointer">Desktop</button>
+          <button type="button" id="wf-btn-mobile" onclick="setWireframeMode('mobile')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 cursor-pointer">Mobile</button>
+        </div>
+      </div>
+      <div id="wireframe-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: MOCKUP DESKTOP & MOBILE ==================== -->
+    <section id="tab-mockup" class="tab-panel hidden space-y-4 print-break">
+      <div class="grid grid-cols-1 xl:grid-cols-[270px_minmax(0,1fr)] gap-4 items-start">
+        <!-- Left Sidebar: Screen Selector -->
+        <aside class="bg-white border border-mcBorder rounded-2xl p-3 shadow-sm xl:sticky xl:top-28 no-print">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 pb-2">Khách (3 màn hình)</div>
+          <div id="sidebar-guest" class="space-y-1 mb-4"></div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 pb-2">Sinh viên (5 màn hình)</div>
+          <div id="sidebar-student" class="space-y-1"></div>
+        </aside>
+
+        <!-- Right Artboard Area -->
+        <div class="space-y-4 min-w-0">
+          <!-- Controls Toolbar -->
+          <div class="bg-white border border-mcBorder rounded-2xl p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="active-screen-badge" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-mcNavy text-white">01</span>
+                <h2 id="active-screen-title" class="text-sm sm:text-base font-extrabold text-mcNavy truncate">Trang chủ</h2>
+                <span id="active-screen-file" class="font-mono text-[11px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded">index.html</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- View Mode -->
+              <div class="flex items-center bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
+                <button type="button" data-view="both" class="view-btn px-2.5 py-1 rounded-lg bg-white text-mcNavy shadow-sm cursor-pointer">Song song</button>
+                <button type="button" data-view="desktop" class="view-btn px-2.5 py-1 rounded-lg text-slate-600 cursor-pointer">Desktop</button>
+                <button type="button" data-view="mobile" class="view-btn px-2.5 py-1 rounded-lg text-slate-600 cursor-pointer">Mobile</button>
+              </div>
+              <!-- State Switcher -->
+              <select id="mockup-state-select" onchange="setMockupState(this.value)" class="px-2.5 py-1.5 rounded-xl border border-mcBorder bg-white text-xs font-bold text-mcNavy cursor-pointer">
+                <option value="normal">Trạng thái: Bình thường</option>
+                <option value="loading">Trạng thái: Đang tải</option>
+                <option value="empty">Trạng thái: Rỗng</option>
+                <option value="error">Trạng thái: Lỗi</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Artboards Wrapper -->
+          <div id="artboards-wrapper" class="flex flex-col lg:flex-row gap-5 items-start justify-center">
+            <!-- DESKTOP BROWSER FRAME -->
+            <div id="desktop-frame-wrap" class="w-full min-w-0 flex-1 bg-white rounded-2xl border border-slate-300 shadow-lg overflow-hidden">
+              <!-- Browser Chrome -->
+              <div class="h-9 bg-slate-100 border-b border-slate-200 px-3 flex items-center gap-2">
+                <div class="flex gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                </div>
+                <div id="desktop-url-bar" class="ml-2 flex-1 max-w-md bg-white border border-slate-200 rounded-md px-2.5 py-0.5 font-mono text-[11px] text-slate-500 truncate">
+                  https://marcompass.tlu.edu.vn/index.html
+                </div>
+                <span class="font-mono text-[10px] font-bold text-slate-400 hidden sm:inline">1440px Desktop</span>
+              </div>
+              <!-- Desktop Screen Content -->
+              <div id="desktop-screen-content" class="min-h-[480px] bg-mcSurface"></div>
+            </div>
+
+            <!-- MOBILE PHONE BEZEL FRAME -->
+            <div id="mobile-frame-wrap" class="w-full max-w-[330px] mx-auto lg:mx-0 shrink-0 bg-slate-900 rounded-[2.2rem] p-2.5 shadow-xl border-4 border-slate-800">
+              <div class="bg-white rounded-[1.6rem] overflow-hidden flex flex-col min-h-[540px] max-h-[680px]">
+                <!-- Notch / Status Bar -->
+                <div class="h-6 bg-white border-b border-slate-100 px-4 flex items-center justify-between text-[10px] font-bold text-slate-700 shrink-0">
+                  <span>9:41</span>
+                  <div class="w-16 h-3 bg-slate-900 rounded-full"></div>
+                  <span>5G · 100%</span>
+                </div>
+                <!-- Mobile Screen Content -->
+                <div id="mobile-screen-content" class="flex-1 overflow-y-auto bg-mcSurface"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ghi chú thiết kế dùng cho Video OBS -->
+          <div class="bg-white border border-mcBorder rounded-2xl overflow-hidden shadow-sm">
+            <button type="button" onclick="toggleObsNote()" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-50 transition cursor-pointer">
+              <span class="flex items-center gap-2 text-xs font-extrabold text-mcNavy">
+                <span class="px-2 py-0.5 rounded bg-violet-100 text-mcOrange font-mono text-[10px]">OBS NOTE</span>
+                Lưu ý thiết kế (Vì sao thiết kế vậy — dùng để thuyết trình trong Video OBS)
+              </span>
+              <span id="obs-note-arrow" class="text-slate-400 text-xs font-bold">▾</span>
+            </button>
+            <div id="obs-note-body" class="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SLIDE CANVA, OBS & NỘP BÀI ==================== -->
+    <section id="tab-canva" class="tab-panel hidden space-y-6 print-break">
+      <!-- Hướng dẫn đưa sang Canva -->
+      <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mcOrange">Canva Workflow</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-mcNavy">Hướng dẫn 3 bước đưa bộ Mockup này lên Canva để nộp bài</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-slate-50 border border-mcBorder p-4 space-y-1.5">
+            <div class="w-7 h-7 rounded-lg bg-mcNavy text-white font-mono text-xs font-bold flex items-center justify-center">01</div>
+            <div class="text-sm font-bold text-mcNavy">Xuất PDF từ công cụ này</div>
+            <p class="text-xs text-slate-600">Nhấn nút <strong>"In / Xuất PDF"</strong> ở thanh trên cùng → Chọn <em>Save as PDF</em>, khổ ngang (Landscape), kích thước chuẩn <strong>16:9 / A4</strong>.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-mcBorder p-4 space-y-1.5">
+            <div class="w-7 h-7 rounded-lg bg-mcTeal text-white font-mono text-xs font-bold flex items-center justify-center">02</div>
+            <div class="text-sm font-bold text-mcNavy">Tải lên Canva</div>
+            <p class="text-xs text-slate-600">Mở Canva → <em>Tạo thiết kế (1920×1080px)</em> → Kéo thả file PDF vừa xuất vào để Canva tự tách từng trang Slide/Artboard.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-mcBorder p-4 space-y-1.5">
+            <div class="w-7 h-7 rounded-lg bg-mcOrange text-white font-mono text-xs font-bold flex items-center justify-center">03</div>
+            <div class="text-sm font-bold text-mcNavy">Chia sẻ &amp; Dán link</div>
+            <p class="text-xs text-slate-600">Bấm <em>Share → Anyone with the link can view</em> → Sao chép URL và dán vào tệp <code class="font-mono text-[11px] bg-white px-1 rounded border">design/figma-link.txt</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khung 11 Slide Deck Outline -->
+      <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mcTeal">16:9 Presentation</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-mcNavy">Dàn ý 11 Slide trên Canva (trình bày đủ 8 màn hình của SV1)</h3>
+        </div>
+        <div id="slide-outline-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- OBS Checklist + figma-link.txt -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- OBS Guide -->
+        <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mcOrange">Mục 18 · Minh chứng chính</span>
+            <h3 class="text-base font-extrabold text-mcNavy">Kịch bản 7 điểm cho mỗi Video OBS (SV1)</h3>
+          </div>
+          <ol class="space-y-2 text-xs sm:text-sm text-slate-700 list-decimal pl-5">
+            <li>Hiện <strong>khuôn mặt + giọng nói</strong> sinh viên giải thích rõ ràng.</li>
+            <li>Mở <strong>mockup Figma/Canva</strong> và nêu lý do thiết kế bố cục.</li>
+            <li>Mở đúng tệp <strong>HTML / CSS / JS</strong> tương ứng.</li>
+            <li>Giải thích layout + logic nghiệp vụ + ý nghĩa từng phần UI.</li>
+            <li>Thực hiện <strong>1 thay đổi nhỏ tại chỗ</strong> (đổi style, thêm filter, validation...) rồi chạy lại.</li>
+            <li>Commit thay đổi lên GitHub (Conventional Commit: <code class="font-mono text-[11px] bg-slate-100 px-1 rounded">feat: / style:</code>).</li>
+            <li><strong>Làm lại 1 thao tác</strong> chứng minh hiểu sâu và tự làm lại được.</li>
+          </ol>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 font-mono text-[11px] text-slate-700">
+            <div class="font-bold text-mcNavy mb-1">Quy tắc đặt tên file video (8 file):</div>
+            <div>SV1-01-index.mp4 · SV1-02-visitor-sim-preview.mp4</div>
+            <div>SV1-03-visitor-campaign-gallery.mp4 · SV1-04-student-dashboard.mp4</div>
+            <div>SV1-05-student-campaign-sim.mp4 · SV1-06-student-journey.mp4</div>
+            <div>SV1-07-student-segment.mp4 · SV1-08-student-exercise.mp4</div>
+          </div>
+        </div>
+
+        <!-- figma-link.txt -->
+        <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mcTeal">Repository Deliverable</span>
+              <h3 class="text-base font-extrabold text-mcNavy">Mẫu tệp <code class="font-mono text-sm">design/figma-link.txt</code></h3>
+            </div>
+            <button type="button" onclick="copyFigmaLinkTemplate()" class="px-3 py-1.5 rounded-lg bg-mcNavy text-white text-xs font-bold hover:bg-mcNavyDark cursor-pointer">Sao chép</button>
+          </div>
+          <pre id="figma-link-code" class="bg-slate-900 text-slate-100 rounded-xl p-4 font-mono text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap"></pre>
+        </div>
+      </div>
+
+      <!-- DoD Interactive Checklist -->
+      <div class="bg-white border border-mcBorder rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-mcOrange">Mục § · Definition of Done</span>
+            <h3 class="text-base font-extrabold text-mcNavy">Checklist Định nghĩa hoàn thành (SV1 tự theo dõi)</h3>
+          </div>
+          <span id="dod-counter" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-pink-50 text-mcTeal border border-pink-200">0 / 11 hoàn thành</span>
+        </div>
+        <div id="dod-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- ================= APPLICATION SCRIPT ================= -->
+  <script>
+    /* ================================================================
+       1. DỮ LIỆU CỐT LÕI (BÁM SÁT ĐỀ BÀI BTL-13 & db.json MỤC 13)
+       ================================================================ */
+    const SCREENS = [
+      {
+        id: 'index', num: '01', role: 'Khách', crud: 'R',
+        title: 'Trang chủ',
+        file: 'index.html',
+        video: 'SV1-01-index.mp4',
+        m11: '4 cách trực quan hoá kiến thức',
+        note: `Trang chủ dẫn dắt khách theo trình tự: Hero (tiêu đề “Học Marketing trực quan cùng MarCompass”, nút “Khám phá case study →” và “Đăng nhập sinh viên”) → 4 thống kê thật lấy từ dữ liệu (6 case study 4P, 5 chương học trực quan, 5 phân khúc khách hàng, 5 bài tập thực hành) → 4 cách trực quan hoá (thẻ lật 4P, phòng mô phỏng 4P, bản đồ hành trình khách hàng, bản đồ phân khúc bong bóng) → case study nổi bật → lộ trình 5 bước → dải CTA. Nền hero dùng gradient thương hiệu tím → hồng (indigo → violet → pink) đồng bộ với toàn bộ app.`
+      },
+      {
+        id: 'visitor-sim-preview', num: '02', role: 'Khách', crud: 'R',
+        title: 'Xem trước mô phỏng 4P',
+        file: 'visitor-sim-preview.html',
+        video: 'SV1-02-visitor-sim-preview.mp4',
+        m11: 'Xem thử chiến dịch 4P',
+        note: `Bản xem trước chỉ đọc dành cho khách: chọn 1 trong 6 chiến dịch công khai (mặc định “Cà phê sạch Ecom” — Ecom Coffee), xem banner chiến dịch (phân khúc, trạng thái, 4/4 nhánh 4P) rồi đọc đủ 4 thẻ nhánh Sản phẩm / Giá / Phân phối / Truyền thông kèm vai trò và nội dung thật từ mock API. Phía dưới là Customer Journey 5 giai đoạn của chính chiến dịch đó và dải CTA mời khách đăng nhập để thực hành.`
+      },
+      {
+        id: 'visitor-campaign-gallery', num: '03', role: 'Khách', crud: 'R',
+        title: 'Thư viện Case study',
+        file: 'visitor-campaign-gallery.html',
+        video: 'SV1-03-visitor-campaign-gallery.mp4',
+        m11: 'Cách 3 · Thẻ lật flashcard',
+        note: `Áp dụng Cách truyền đạt 3 (Mục 11): mỗi case study là một thẻ lật 3D. Mặt trước gồm ngành hàng, trạng thái (Đang chạy / Hoàn thành), phân khúc, thương hiệu và mô tả ngắn; mặt sau giải mã 4 nhánh 4P thật của 6 chiến dịch công khai. Có lọc theo ngành hàng (F&B, Thể thao, EdTech, Làm đẹp, FMCG), ô tìm kiếm theo tên/thương hiệu và trạng thái rỗng khi bộ lọc trả về 0 kết quả kèm nút “Xoá bộ lọc”.`
+      },
+      {
+        id: 'student-dashboard', num: '04', role: 'Sinh viên', crud: 'R',
+        title: 'Dashboard sinh viên',
+        file: 'student-dashboard.html',
+        video: 'SV1-04-student-dashboard.mp4',
+        m11: 'Theo dõi mức thành thạo 4P',
+        note: `Lời chào “Xin chào, Nam Khánh!” kèm Lớp 67CNTT1 · MSSV 2551271167. 4 thẻ KPI tính trực tiếp từ dữ liệu: Bài đã nộp 3/5 (2 đã chấm · 1 chờ chấm · 1 cần nộp lại), Điểm trung bình 7,8/10, Chương hoàn thành 2/5, Chiến dịch của tôi 1. Bảng “Tiến độ theo chương” quy ước Đã chấm = 100%, Đang chờ chấm = 60%, Bị từ chối = 30%. Biểu đồ “Thành thạo 4P” (Sản phẩm 83%, Giá 75%, Phân phối 78%, Truyền thông 75%) tự chỉ ra nhánh yếu nhất là Giá (75%) kèm lối tắt ôn lại. Thẻ chiến dịch “Sổ tay học tập Nota” — Nota Studio · 2/4 nhánh 4P đã điền · Bản nháp.`
+      },
+      {
+        id: 'student-campaign-sim', num: '05', role: 'Sinh viên', crud: 'C/R/U',
+        title: 'Studio 4P',
+        file: 'student-campaign-sim.html',
+        video: 'SV1-05-student-campaign-sim.mp4',
+        m11: 'Cách 1 · Mô phỏng 4P từng bước',
+        note: `Áp dụng Cách truyền đạt 1 (Mục 11): quản lý “Chiến dịch của tôi” (tạo mới qua hộp thoại, sửa thông tin) và wizard 5 bước Sản phẩm → Giá → Phân phối → Truyền thông → Bản kế hoạch 4P. Mỗi bước có bộ đếm ký tự (tối thiểu 20 ký tự mỗi nhánh), câu hỏi gợi ý và lời khuyên ở cột phải; nút “Lưu nháp”, “Bước trước”, “Bước tiếp →”. Ở bước tổng hợp, nút “Hoàn thành chiến dịch ✓” chỉ bật khi đủ 4 nhánh và chuyển chiến dịch sang trạng thái Đang chạy.`
+      },
+      {
+        id: 'student-journey', num: '06', role: 'Sinh viên', crud: 'C/R/U',
+        title: 'Customer Journey',
+        file: 'student-journey.html',
+        video: 'SV1-06-student-journey.mp4',
+        m11: 'Cách 2 · Hành trình tương tác',
+        note: `Áp dụng Cách truyền đạt 2 (Mục 11): 5 cột giai đoạn Nhận biết 👀 → Cân nhắc 🤔 → Mua 🛒 → Dùng ⭐ → Trung thành 🤝. Thanh công cụ chọn chiến dịch (mặc định “Sổ tay học tập Nota”) kèm thống kê số điểm chạm, số giai đoạn có dữ liệu và số loại cảm xúc. Nút “+ Thêm điểm chạm” mở hộp thoại (điểm chạm, cảm xúc, nhiệm vụ marketing); mỗi thẻ điểm chạm có nút sửa/xoá và xoá luôn hỏi xác nhận bằng hộp thoại.`
+      },
+      {
+        id: 'student-segment', num: '07', role: 'Sinh viên', crud: 'R',
+        title: 'Phân khúc khách hàng',
+        file: 'student-segment.html',
+        video: 'SV1-07-student-segment.mp4',
+        m11: 'Cách 4 · Bản đồ phân khúc SVG',
+        note: `Áp dụng Cách truyền đạt 4 (Mục 11): bản đồ bong bóng SVG với trục “Khả năng chi trả ↑” và “Phong cách sống năng động →”. 5 phân khúc thật: Sinh viên năng động 28%, Gen Z sống ảo 22%, Nhân viên văn phòng trẻ 20%, Mẹ nội trợ hiện đại 18%, Người yêu thể thao 12%; kích thước bong bóng tỉ lệ thị phần, nhãn tên tự tránh chồng lấn. Chọn bong bóng bằng chuột hoặc Tab + Enter để xem chân dung: độ tuổi, thị phần, thu nhập, nhu cầu chính, nỗi đau, hành vi, kênh tiếp cận và case study liên quan.`
+      },
+      {
+        id: 'student-exercise', num: '08', role: 'Sinh viên', crud: 'C/R/U',
+        title: 'Bài tập thực hành',
+        file: 'student-exercise.html',
+        video: 'SV1-08-student-exercise.mp4',
+        m11: 'Thực hành phân tích & nộp bài',
+        note: `Danh sách 5 bài tập lọc theo trạng thái (Tất cả, Chưa làm, Đang chờ chấm, Đã chấm, Bị từ chối). Mỗi bài có 4 ô phân tích Sản phẩm → Giá → Phân phối → Truyền thông kèm câu hỏi gợi ý và bộ đếm ký tự (tối thiểu 30 ký tự mỗi nhánh). Nút “Nộp bài ✓” kiểm tra hợp lệ rồi mở hộp thoại xác nhận, sau đó bài chuyển sang “Đang chờ chấm”. Bài đã chấm hiển thị banner điểm (vd 8,5/10), điểm từng nhánh, nhận xét của giảng viên, bài làm đã nộp và đáp án tham khảo; bài bị từ chối có thể sửa và “Nộp lại bài ✓”.`
+      }
+    ];
+
+    const COLORS = [
+      { name: 'Primary Indigo', hex: '#4F46E5', desc: 'Màu chính — header, nút chính, tiêu đề (--mc-primary)' },
+      { name: 'Primary Strong', hex: '#4338CA', desc: 'Trạng thái hover/nhấn của màu chính (--mc-primary-strong)' },
+      { name: 'Primary Soft', hex: '#EEF2FF', desc: 'Nền nhấn nhẹ, badge, viền thẻ 4P (--mc-primary-soft)' },
+      { name: 'Violet', hex: '#7C3AED', desc: 'Điểm giữa của dải gradient thương hiệu' },
+      { name: 'Accent Pink', hex: '#EC4899', desc: 'Màu nhấn — nút CTA, thẻ lật, điểm nhấn 4P (--mc-accent)' },
+      { name: 'Gradient End', hex: '#DB2777', desc: 'Điểm cuối gradient: #4F46E5 → #7C3AED → #DB2777' },
+      { name: 'Ink', hex: '#0F172A', desc: 'Chữ chính, tiêu đề (--mc-ink)' },
+      { name: 'Ink Soft', hex: '#334155', desc: 'Chữ phụ trong đoạn văn (--mc-ink-soft)' },
+      { name: 'Muted', hex: '#64748B', desc: 'Chữ gợi ý, nhãn, metadata (--mc-muted)' },
+      { name: 'Line', hex: '#E2E8F0', desc: 'Viền thẻ, đường kẻ, bong bóng phân khúc (--mc-line)' },
+      { name: 'Background', hex: '#F5F7FB', desc: 'Nền toàn trang (--mc-bg)' },
+      { name: 'Surface', hex: '#FFFFFF', desc: 'Nền thẻ, bảng, hộp thoại' },
+      { name: 'Success', hex: '#059669', desc: 'Trạng thái thành công · nhánh Giá (emerald-600)' },
+      { name: 'Warning', hex: '#D97706', desc: 'Trạng thái chờ · nhánh Phân phối (amber-600)' },
+      { name: 'Danger', hex: '#E11D48', desc: 'Lỗi, từ chối · nhánh Truyền thông (rose-600)' },
+      { name: 'Info', hex: '#0284C7', desc: 'Thông tin, chiến dịch đang chạy (sky-600)' }
+    ];
+
+    /* 4 nhánh 4P: hướng dẫn + câu hỏi gợi ý (khớp js/constants.js của app) */
+    const P_KEYS = ['product', 'price', 'place', 'promotion'];
+    const P_GUIDES = {
+      product: {
+        name: 'Sản phẩm', en: 'Product', icon: '📦', color: '#4F46E5',
+        role: 'Những gì doanh nghiệp cung cấp cho khách hàng: chất lượng, bao bì, danh mục, dịch vụ đi kèm.',
+        prompts: ['Khách hàng mục tiêu cần giải quyết nhu cầu gì?', 'Sản phẩm có đặc điểm, bao bì hay danh mục nào nổi bật?', 'Có dịch vụ hoặc lợi ích đi kèm nào không?'],
+        placeholder: 'Mô tả sản phẩm, bao bì, dịch vụ đi kèm…'
+      },
+      price: {
+        name: 'Giá', en: 'Price', icon: '💰', color: '#059669',
+        role: 'Số tiền khách hàng trả và cách doanh nghiệp định giá: chiến lược giá, ưu đãi, combo, chính sách thanh toán.',
+        prompts: ['Mức giá cụ thể là bao nhiêu?', 'Đang dùng chiến lược giá nào (thâm nhập, theo phân khúc…)?', 'Có ưu đãi, combo hay hỗ trợ thanh toán nào?'],
+        placeholder: 'Mô tả mức giá, chiến lược giá, ưu đãi…'
+      },
+      place: {
+        name: 'Phân phối', en: 'Place', icon: '🚚', color: '#D97706',
+        role: 'Cách sản phẩm đến tay khách hàng: kênh bán, vận chuyển và điểm tiếp cận.',
+        prompts: ['Khách hàng mua ở đâu thuận tiện nhất?', 'Kênh trực tiếp và trực tuyến phối hợp ra sao?', 'Điểm bán nào giúp tăng trải nghiệm khách hàng?'],
+        placeholder: 'Mô tả kênh bán, điểm bán, cách đưa sản phẩm đến khách hàng…'
+      },
+      promotion: {
+        name: 'Truyền thông', en: 'Promotion', icon: '📣', color: '#E11D48',
+        role: 'Cách doanh nghiệp thông báo và thuyết phục khách hàng: quảng cáo, khuyến mãi, mạng xã hội.',
+        prompts: ['Thông điệp chính muốn truyền tải là gì?', 'Chọn kênh truyền thông nào và vì sao phù hợp phân khúc?', 'Có hoạt động xúc tiến bán hàng nào?'],
+        placeholder: 'Mô tả thông điệp, kênh truyền thông, hoạt động xúc tiến…'
+      }
+    };
+
+    const EMOJI = { 'Tò mò': '🤔', 'Hào hứng': '😄', 'Phân vân': '😕', 'Tin tưởng': '😊', 'Hài lòng': '😍', 'Chưa hài lòng': '😟', 'Trung thành': '🤝' };
+    const EMOTIONS = ['Tò mò', 'Hào hứng', 'Phân vân', 'Tin tưởng', 'Hài lòng', 'Chưa hài lòng', 'Trung thành'];
+    const STAGES_MINI = [
+      { name: 'Nhận biết', icon: '👀', color: '#6366f1' },
+      { name: 'Cân nhắc', icon: '🤔', color: '#0ea5e9' },
+      { name: 'Mua', icon: '🛒', color: '#f59e0b' },
+      { name: 'Dùng', icon: '⭐', color: '#10b981' },
+      { name: 'Trung thành', icon: '🤝', color: '#ec4899' }
+    ];
+
+    /* 6 case study công khai thật (assets/data/seed.js — campaigns 1–6 + mkt_mix) */
+    const CASE_STUDIES = [
+      {
+        id: 1, icon: '☕', name: 'Cà phê sạch Ecom', brand: 'Ecom Coffee', category: 'F&B', status: 'running', segmentId: 1,
+        tagline: 'Chuỗi cà phê hạt rang xay nguyên chất hướng tới sinh viên và người làm văn phòng: hạt Việt chọn lọc, giá dễ tiếp cận, bán tại trường học và kênh online.',
+        p1: 'Hạt Arabica – Robusta rang xay nguyên chất, túi giấy kraft 250g/500g, tuỳ chọn hạt xay sẵn.',
+        p2: '85.000đ/250g, 160.000đ/500g; combo 2 túi 150.000đ; sinh viên giảm 10%.',
+        p3: 'Cửa hàng trong khuôn viên trường, website, Shopee, Facebook/Zalo và 3 quán cà phê liên kết.',
+        p4: '“Một ly tỉnh táo”: tặng voucher lần đầu, review fanpage nhận quà, quảng cáo nhắm sinh viên trên Facebook & TikTok.',
+        mix: {
+          product: 'Cà phê hạt Arabica – Robusta rang xay nguyên chất, đóng gói túi giấy kraft 250g và 500g, có lựa chọn hạt xay sẵn theo phong cách pha (phin, máy, cold brew).',
+          price: 'Giá lẻ 85.000đ/250g và 160.000đ/500g; combo 2 túi 150.000đ; sinh viên giảm 10% khi đưa thẻ sinh viên.',
+          place: 'Cửa hàng tại khuôn viên trường, kênh online (website, Shopee, Facebook/Zalo) và phối hợp với 3 quán cà phê trong khu vực.',
+          promotion: 'Chiến dịch “Một ly tỉnh táo”: tặng voucher cho lần mua đầu, review trên fanpage nhận quà, quảng cáo nhắm mục tiêu sinh viên trên Facebook và TikTok.'
+        }
+      },
+      {
+        id: 2, icon: '🌿', name: 'Trà sữa Nhà Lá', brand: 'Nhà Lá Tea', category: 'F&B', status: 'running', segmentId: 2,
+        tagline: 'Thương hiệu trà sữa tươi ủ lạnh với ly giấy thân thiện môi trường, hướng tới Gen Z yêu câu chuyện xanh và trải nghiệm đăng ảnh đẹp.',
+        p1: 'Trà sữa tươi ủ lạnh vị trà lài, matcha, trà đào; topping trân châu giòn, thạch trái cây; ly giấy thân thiện môi trường.',
+        p2: '35.000đ – 55.000đ/ly; combo 2 ly 90.000đ; thẻ tích điểm mua 5 ly tặng 1 ly.',
+        p3: 'Chuỗi 2 cửa hàng gần trường đại học, đặt qua GrabFood/ShopeeFood, fanpage nhận đơn theo nhóm.',
+        p4: 'Minigame “Đoán vị trà” trên TikTok, mã giảm 20% cho đơn đầu qua ứng dụng, hợp tác KOL học sinh – sinh viên địa phương.',
+        mix: {
+          product: 'Trà sữa tươi ủ lạnh vị trà lài, trà xanh matcha và trà đào; topping trân châu giòn, thạch trái cây; ly giấy thân thiện với môi trường.',
+          price: '35.000đ – 55.000đ/ly; combo 2 ly 90.000đ; thẻ tích điểm mua 5 ly tặng 1 ly.',
+          place: 'Chuỗi 2 cửa hàng gần trường đại học, đặt qua GrabFood/ShopeeFood, fanpage nhận đơn theo nhóm.',
+          promotion: 'Minigame “Đoán vị trà” trên TikTok, mã giảm 20% cho đơn đầu qua ứng dụng, hợp tác KOL học sinh – sinh viên địa phương.'
+        }
+      },
+      {
+        id: 3, icon: '👟', name: 'Giày chạy VeloRun', brand: 'VeloRun', category: 'Thể thao', status: 'running', segmentId: 5,
+        tagline: 'Giày chạy bộ siêu nhẹ dành cho người mới tập chạy và dân chạy phong trào: đệm êm, giá tầm trung, gắn với cộng đồng chạy bộ sinh viên.',
+        p1: 'Giày chạy bộ đệm êm siêu nhẹ (210g), lưới dệt thoáng khí, đế EVA đàn hồi, tặng kèm bộ tất chống trượt.',
+        p2: '1.290.000đ/đôi; ưu đãi ra mắt 999.000đ cho 100 đơn đầu tiên; hỗ trợ trả góp 0%.',
+        p3: 'Bán online trên website và sàn TMĐT, phòng thử giày tại 2 cửa hàng, chạy thử miễn phí tại công viên cuối tuần.',
+        p4: 'Thử thách “Chạy 30 ngày đổi dáng”, tài trợ giải chạy sinh viên, video đánh giá của reviewer trên YouTube và TikTok.',
+        mix: {
+          product: 'Giày chạy bộ đệm êm siêu nhẹ (210g), lưới dệt thoáng khí, đế EVA đàn hồi, tặng kèm bộ tất chống trượt.',
+          price: '1.290.000đ/đôi; ưu đãi ra mắt 999.000đ cho 100 đơn đầu tiên; hỗ trợ trả góp 0%.',
+          place: 'Bán online trên website và sàn thương mại điện tử, phòng thử giày tại 2 cửa hàng, chạy thử miễn phí tại công viên cuối tuần.',
+          promotion: 'Thử thách “Chạy 30 ngày đổi dáng”, tài trợ giải chạy sinh viên, video đánh giá của reviewer chạy bộ trên YouTube và TikTok.'
+        }
+      },
+      {
+        id: 4, icon: '🎧', name: 'Ứng dụng FluentGo', brand: 'FluentGo', category: 'EdTech', status: 'completed', segmentId: 1,
+        tagline: 'Ứng dụng học tiếng Anh giao tiếp qua hội thoại thực tế, lộ trình cá nhân hóa, chiến dịch ra mắt nhắm tới sinh viên và các câu lạc bộ tiếng Anh.',
+        p1: 'Học tiếng Anh giao tiếp qua tình huống thực tế, lộ trình cá nhân hóa, luyện nói phản xạ cùng gia sư ảo.',
+        p2: 'Miễn phí 7 ngày dùng thử; gói tháng 99.000đ, gói năm 799.000đ, ưu đãi nhóm cho câu lạc bộ.',
+        p3: 'Phát hành trên App Store, Google Play và web; hợp tác trung tâm ngoại ngữ và CLB tiếng Anh các trường.',
+        p4: 'Cuộc thi “30 ngày nói tiếng Anh” trên TikTok, mã giới thiệu tặng 1 tháng Premium cho cả hai, email theo lộ trình học.',
+        mix: {
+          product: 'Ứng dụng học tiếng Anh giao tiếp qua các tình huống thực tế, lộ trình cá nhân hóa và luyện nói phản xạ cùng gia sư ảo.',
+          price: 'Miễn phí 7 ngày dùng thử; gói tháng 99.000đ, gói năm 799.000đ, ưu đãi nhóm cho câu lạc bộ.',
+          place: 'Phát hành trên App Store, Google Play và web; hợp tác với trung tâm ngoại ngữ và CLB tiếng Anh các trường.',
+          promotion: 'Cuộc thi “30 ngày nói tiếng Anh” trên TikTok, mã giới thiệu tặng 1 tháng Premium cho cả hai người, email marketing theo lộ trình học.'
+        }
+      },
+      {
+        id: 5, icon: '🌸', name: 'Mỹ phẩm Mộc An', brand: 'Mộc An', category: 'Làm đẹp', status: 'completed', segmentId: 4,
+        tagline: 'Bộ dưỡng da thuần chay từ nguyên liệu Việt (nghệ, rau má, hoa hồng), bao bì thủy tinh tái chế, xây dựng niềm tin qua livestream và chia sẻ của khách hàng thật.',
+        p1: 'Xà phòng nghệ – rau má, serum hoa hồng, kem dưỡng ẩm bơ hạt mỡ, bao bì thủy tinh tái chế.',
+        p2: 'Xà phòng 65.000đ, serum 185.000đ, kem dưỡng 165.000đ; set đủ bộ 380.000đ.',
+        p3: 'Cửa hàng online, livestream Facebook/TikTok Shop và đại lý mỹ phẩm thiên nhiên địa phương.',
+        p4: 'Livestream “Làn da thuần chay” mỗi tuần, trải nghiệm mẫu thử cho thành viên, chia sẻ câu chuyện thương hiệu trên fanpage.',
+        mix: {
+          product: 'Bộ dưỡng da thuần chay: xà phòng nghệ – rau má, serum hoa hồng, kem dưỡng ẩm bơ hạt mỡ, bao bì thủy tinh tái chế.',
+          price: 'Xà phòng 65.000đ, serum 185.000đ, kem dưỡng 165.000đ; set đủ bộ 380.000đ.',
+          place: 'Cửa hàng online, các phiên livestream trên Facebook/TikTok Shop và đại lý mỹ phẩm thiên nhiên địa phương.',
+          promotion: 'Livestream “Làn da thuần chay” mỗi tuần, trải nghiệm mẫu thử cho thành viên và chia sẻ câu chuyện làm nên thương hiệu trên fanpage.'
+        }
+      },
+      {
+        id: 6, icon: '🌾', name: 'Gạo thơm Hương Việt', brand: 'Hương Việt', category: 'FMCG', status: 'completed', segmentId: 4,
+        tagline: 'Gạo ST25 và gạo lứt hữu cơ có mã truy xuất nguồn gốc, kể câu chuyện nông dân Việt qua bao bì, chinh phục các gia đình trẻ qua kênh online và trạm gạo tự động.',
+        p1: 'Gạo ST25, nếp cẩm và gạo lứt hữu cơ đóng túi 5kg có mã truy xuất nguồn gốc.',
+        p2: 'ST25 160.000đ/5kg, gạo lứt 130.000đ/5kg; mua 2 túi giảm 10%, miễn phí giao nội thành.',
+        p3: 'Kênh online, siêu thị mini, đại lý thực phẩm sạch và trạm gạo tự động tại các chung cư.',
+        p4: '“Bữa cơm nhà Việt”: kể câu chuyện nông dân trên bao bì, mã giảm giá lần mua đầu, quảng cáo trong hội nhóm gia đình.',
+        mix: {
+          product: 'Gạo thơm ST25, nếp cẩm và gạo lứt hữu cơ đóng túi 5kg có mã truy xuất nguồn gốc.',
+          price: 'Gạo ST25 160.000đ/5kg, gạo lứt 130.000đ/5kg; mua 2 túi giảm 10%, miễn phí giao hàng nội thành.',
+          place: 'Kênh online, siêu thị mini, đại lý thực phẩm sạch và trạm gạo tự động tại các chung cư.',
+          promotion: 'Chiến dịch “Bữa cơm nhà Việt”: kể câu chuyện nông dân trên bao bì, mã giảm giá cho lần mua đầu, quảng cáo trên các hội nhóm gia đình.'
+        }
+      }
+    ];
+
+    /* Customer Journey thật của 6 case study (seed.js — bảng journeys) */
+    const JOURNEYS = {
+      1: [
+        { stage: 'Nhận biết', tp: 'Fanpage Facebook & TikTok Ecom Coffee', emo: 'Tò mò', task: 'Đăng video rang cà phê và câu chuyện hạt cà phê Việt.' },
+        { stage: 'Cân nhắc', tp: 'Website và bài review trong group sinh viên', emo: 'Phân vân', task: 'Cung cấp bảng so sánh hạt Arabica – Robusta và ưu đãi dùng thử.' },
+        { stage: 'Mua', tp: 'Gian hàng trong khuôn viên trường & Shopee', emo: 'Hào hứng', task: 'Ưu đãi sinh viên 10%, tư vấn chọn hạt xay tại quầy.' },
+        { stage: 'Dùng', tp: 'Bao bì có hướng dẫn pha phin/máy', emo: 'Hài lòng', task: 'Gửi tin nhắn hướng dẫn pha kèm video ngắn sau khi mua.' },
+        { stage: 'Trung thành', tp: 'Nhóm Zalo “Cộng đồng yêu cà phê Ecom”', emo: 'Trung thành', task: 'Thẻ tích điểm, thông báo hạt mới và mời workshop pha chế.' }
+      ],
+      2: [
+        { stage: 'Nhận biết', tp: 'Video ngắn “câu chuyện ly giấy xanh” trên TikTok', emo: 'Tò mò', task: 'Sản xuất chuỗi video hậu trường ủ trà và cam kết ly giấy thân thiện môi trường.' },
+        { stage: 'Cân nhắc', tp: 'Bài đăng lookbook check-in của KOL học sinh – sinh viên', emo: 'Hào hứng', task: 'Đẩy nội dung check-in đẹp mắt, kèm mã giảm 20% cho đơn đầu qua ứng dụng.' },
+        { stage: 'Mua', tp: 'Cửa hàng gần trường hoặc đặt qua GrabFood/ShopeeFood', emo: 'Hào hứng', task: 'Nhận đơn theo nhóm trên fanpage, nhắc thẻ tích điểm mua 5 ly tặng 1 ly.' },
+        { stage: 'Dùng', tp: 'Ly giấy in thông điệp xanh, topping trân châu giòn', emo: 'Hài lòng', task: 'In mã QR dẫn tới minigame “Đoán vị trà” trên ly.' },
+        { stage: 'Trung thành', tp: 'Fanpage nhận đơn nhóm và nhóm khách quen', emo: 'Trung thành', task: 'Thông báo vị trà mới, ưu đãi cho nhóm đặt chung và mời tham gia minigame.' }
+      ],
+      3: [
+        { stage: 'Nhận biết', tp: 'Video đánh giá giày của reviewer chạy bộ trên YouTube/TikTok', emo: 'Tò mò', task: 'Gửi giày dùng thử cho reviewer, đăng video trải nghiệm 210g siêu nhẹ.' },
+        { stage: 'Cân nhắc', tp: 'Chạy thử miễn phí tại công viên cuối tuần', emo: 'Hào hứng', task: 'Tổ chức buổi chạy thử, tư vấn size và đế EVA đàn hồi tại chỗ.' },
+        { stage: 'Mua', tp: 'Website, sàn TMĐT hoặc phòng thử giày tại 2 cửa hàng', emo: 'Tin tưởng', task: 'Ưu đãi ra mắt 999.000đ cho 100 đơn đầu, hỗ trợ trả góp 0%.' },
+        { stage: 'Dùng', tp: 'Tất chống trượt tặng kèm và thử thách “Chạy 30 ngày đổi dáng”', emo: 'Hài lòng', task: 'Gửi lịch chạy mẫu và nhắc cập nhật tiến độ thử thách mỗi tuần.' },
+        { stage: 'Trung thành', tp: 'Cộng đồng chạy bộ sinh viên do VeloRun tài trợ', emo: 'Trung thành', task: 'Tài trợ giải chạy sinh viên, mời tham gia nhóm chạy và ưu đãi khách quay lại.' }
+      ],
+      4: [
+        { stage: 'Nhận biết', tp: 'Cuộc thi “30 ngày nói tiếng Anh” trên TikTok', emo: 'Tò mò', task: 'Tổ chức thử thách nói tiếng Anh hằng ngày, đăng bài mẫu từ FluentGo.' },
+        { stage: 'Cân nhắc', tp: 'Dùng thử miễn phí 7 ngày và ưu đãi nhóm cho câu lạc bộ', emo: 'Hào hứng', task: 'Gửi lộ trình cá nhân hóa sau khi đăng ký dùng thử, nhắc gói nhóm cho CLB.' },
+        { stage: 'Mua', tp: 'App Store, Google Play, web hoặc đăng ký qua CLB tiếng Anh', emo: 'Tin tưởng', task: 'Hiển thị gói tháng 99.000đ / gói năm 799.000đ và mã giới thiệu tặng 1 tháng Premium.' },
+        { stage: 'Dùng', tp: 'Luyện nói phản xạ cùng gia sư ảo theo tình huống thực tế', emo: 'Hài lòng', task: 'Email marketing theo lộ trình học, nhắc mục tiêu hội thoại mỗi tuần.' },
+        { stage: 'Trung thành', tp: 'Chương trình mã giới thiệu bạn bè trong CLB', emo: 'Trung thành', task: 'Tặng 1 tháng Premium cho cả hai khi giới thiệu bạn cùng học.' }
+      ],
+      5: [
+        { stage: 'Nhận biết', tp: 'Livestream “Làn da thuần chay” trên Facebook/TikTok Shop', emo: 'Tò mò', task: 'Livestream hằng tuần giới thiệu nguyên liệu Việt: nghệ, rau má, hoa hồng.' },
+        { stage: 'Cân nhắc', tp: 'Chia sẻ của khách hàng thật trên fanpage', emo: 'Phân vân', task: 'Đăng feedback khách hàng thật, gửi mẫu thử cho thành viên để trải nghiệm.' },
+        { stage: 'Mua', tp: 'Cửa hàng online hoặc đại lý mỹ phẩm thiên nhiên địa phương', emo: 'Tin tưởng', task: 'Chốt set đủ bộ 380.000đ kèm ưu đãi khi mua lần đầu trên livestream.' },
+        { stage: 'Dùng', tp: 'Serum hoa hồng, kem dưỡng ẩm bơ hạt mỡ, bao bì thủy tinh tái chế', emo: 'Hài lòng', task: 'Hướng dẫn quy trình dưỡng da 3 bước qua tin nhắn sau khi mua.' },
+        { stage: 'Trung thành', tp: 'Nhóm thành viên nhận mẫu thử và ưu đãi livestream', emo: 'Trung thành', task: 'Mời thành viên tham gia livestream tuần mới, chia sẻ câu chuyện thương hiệu.' }
+      ],
+      6: [
+        { stage: 'Nhận biết', tp: 'Quảng cáo “Bữa cơm nhà Việt” trong hội nhóm gia đình', emo: 'Tò mò', task: 'Kể câu chuyện nông dân Việt trên bao bì và bài đăng hội nhóm gia đình.' },
+        { stage: 'Cân nhắc', tp: 'Mã truy xuất nguồn gốc trên bao bì gạo ST25', emo: 'Tin tưởng', task: 'Cung cấp thông tin truy xuất nguồn gốc, tem chứng nhận gạo lứt hữu cơ.' },
+        { stage: 'Mua', tp: 'Siêu thị mini, đại lý thực phẩm sạch, trạm gạo tự động tại chung cư', emo: 'Hào hứng', task: 'Mã giảm giá lần mua đầu, mua 2 túi giảm 10% và miễn phí giao nội thành.' },
+        { stage: 'Dùng', tp: 'Bao bì 5kg có mã truy xuất nguồn gốc', emo: 'Hài lòng', task: 'Gửi gợi ý bảo quản gạo và công thức nấu cơm ngon sau khi mua.' },
+        { stage: 'Trung thành', tp: 'Hội nhóm gia đình chia sẻ mẹo nấu ăn cùng gạo Hương Việt', emo: 'Trung thành', task: 'Duy trì nội dung hội nhóm gia đình và ưu đãi cho khách mua lại.' }
+      ]
+    };
+
+    /* 5 phân khúc khách hàng thật (seed.js — bảng segments) */
+    const SEGMENTS = [
+      {
+        id: 1, short: 'Sinh viên', name: 'Sinh viên năng động', emoji: '🎒', age: '18–24', income: 'Dưới 5 triệu/tháng', share: 28, x: 0.3, y: 0.32, color: '#6366f1',
+        quote: 'Học và trải nghiệm, nhưng giá phải hợp lý với sinh viên.',
+        need: 'Sản phẩm tiện lợi, giá sinh viên, ưu đãi theo nhóm; thông tin nhanh, dễ hiểu trên mạng xã hội.',
+        pain: 'Ngân sách hạn chế, ít thời gian, sợ mua phải hàng kém chất lượng không rõ nguồn gốc.',
+        behavior: 'Mua theo trải nghiệm bạn bè giới thiệu, thích thử sản phẩm mới và chia sẻ trong nhóm học tập.',
+        channels: 'Facebook, TikTok, Zalo, cửa hàng gần trường.',
+        cases: 'Cà phê sạch Ecom · Ứng dụng FluentGo'
+      },
+      {
+        id: 2, short: 'Gen Z', name: 'Gen Z sống ảo', emoji: '📱', age: '16–24', income: 'Phụ thuộc gia đình', share: 22, x: 0.74, y: 0.3, color: '#ec4899',
+        quote: 'Mua vì câu chuyện và phong cách sống mà thương hiệu mang lại.',
+        need: 'Mẫu mã đẹp, thương hiệu có câu chuyện, sản phẩm tạo được nội dung để chia sẻ lên mạng xã hội.',
+        pain: 'Dễ chán, xu hướng thay đổi nhanh, khó bị thuyết phục bằng quảng cáo truyền thống.',
+        behavior: 'Phản ứng nhanh với video ngắn, ưu tiên thiết kế và cá tính thương hiệu hơn giá.',
+        channels: 'TikTok, Instagram, Shopee, KOL/KOC.',
+        cases: 'Trà sữa Nhà Lá'
+      },
+      {
+        id: 3, short: 'Văn phòng', name: 'Nhân viên văn phòng trẻ', emoji: '💼', age: '23–32', income: '8–20 triệu/tháng', share: 20, x: 0.62, y: 0.7, color: '#0ea5e9',
+        quote: 'Đắt một chút không sao, miễn là tiện và đáng tin cậy.',
+        need: 'Chất lượng ổn định, dịch vụ nhanh, mua sắm online tiện lợi và tiết kiệm thời gian.',
+        pain: 'Thiếu thời gian, áp lực công việc, cần ra quyết định mua nhanh nhưng vẫn phải so sánh kỹ.',
+        behavior: 'Đọc đánh giá trước khi mua, trung thành nếu dịch vụ tốt và sẵn sàng trả giá cao hơn cho sự tiện lợi.',
+        channels: 'Website, Shopee/Lazada, email, LinkedIn, Facebook.',
+        cases: 'Chưa có case study nào nhắm tới phân khúc này.'
+      },
+      {
+        id: 4, short: 'Mẹ nội trợ', name: 'Mẹ nội trợ hiện đại', emoji: '🏠', age: '28–45', income: '12–30 triệu/hộ gia đình', share: 18, x: 0.42, y: 0.74, color: '#f59e0b',
+        quote: 'Cả nhà cùng dùng nên phải an toàn, tiết kiệm và tiện mua.',
+        need: 'Sản phẩm an toàn cho gia đình, giá trị sử dụng cao, mua theo combo và giao hàng nhanh.',
+        pain: 'Lo ngại hàng giả, ít thời gian đi chợ, muốn mua online nhưng cần nơi tin cậy.',
+        behavior: 'Tham khảo kinh nghiệm trong hội nhóm gia đình, trung thành với thương hiệu uy tín, chú trọng ưu đãi.',
+        channels: 'Facebook hội nhóm gia đình, Zalo, siêu thị, sàn thương mại điện tử.',
+        cases: 'Mỹ phẩm Mộc An · Gạo thơm Hương Việt'
+      },
+      {
+        id: 5, short: 'Thể thao', name: 'Người yêu thể thao', emoji: '🏃', age: '20–40', income: '8–25 triệu/tháng', share: 12, x: 0.78, y: 0.62, color: '#10b981',
+        quote: 'Đầu tư cho sức khỏe nên cần sản phẩm chuyên dụng, hiệu năng tốt.',
+        need: 'Sản phẩm chuyên dụng, hiệu năng tốt, tư vấn chuyên môn và cộng đồng cùng đam mê.',
+        pain: 'Sợ mua nhầm size hoặc sản phẩm không phù hợp, thiếu nơi trải nghiệm thử trước khi mua.',
+        behavior: 'Theo dõi reviewer và chuyên gia, sẵn sàng trả giá cao cho chất lượng, tham gia cộng đồng thể thao.',
+        channels: 'YouTube, Strava, TikTok, website chuyên sản phẩm.',
+        cases: 'Giày chạy VeloRun'
+      }
+    ];
+
+    /* 5 bài tập thực hành thật (seed.js — exercises + submissions của Nguyễn Nam Khánh) */
+    const EX_BRAND = { 1: 'Ecom Coffee', 2: 'Nhà Lá Tea', 3: 'VeloRun', 4: 'Mộc An', 5: 'Hương Việt' };
+    const EXERCISES = [
+      {
+        id: 1, topic: 'Chương 1: Tổng quan Marketing', caseId: 1, due: '08/12/2026', status: 'graded',
+        title: 'Phân tích 4P chiến dịch Cà phê sạch Ecom',
+        prompt: 'Đọc phần mô tả chiến dịch Cà phê sạch Ecom và phân tích từng nhánh 4P (Sản phẩm, Giá, Phân phối, Truyền thông). Mỗi nhánh cần nêu rõ quyết định marketing và lý do phù hợp với phân khúc mục tiêu.',
+        score: 8.5, pScores: { product: 9, price: 8, place: 8.5, promotion: 8.5 },
+        submittedAt: '04/12/2026', gradedAt: '06/12/2026',
+        feedback: 'Phân tích tốt nhánh Sản phẩm và Giá, dẫn chứng cụ thể từ mô tả chiến dịch. Nhánh Phân phối cần làm rõ hơn vai trò của kênh online so với cửa hàng trong trường.',
+        answers: {
+          product: 'Ecom Coffee bán cà phê hạt Arabica – Robusta rang xay nguyên chất trong túi giấy kraft 250g và 500g, có tuỳ chọn xay sẵn theo phong cách pha (phin, máy, cold brew). Bao bì kraft gợi cảm giác mộc mạc, dễ tái chế, phù hợp với hình ảnh “cà phê sạch” và túi 250g có giá vừa túi tiền sinh viên.',
+          price: 'Giá lẻ 85.000đ/250g và 160.000đ/500g, combo 2 túi 150.000đ giúp khách mua nhiều hơn, sinh viên được giảm 10% khi đưa thẻ sinh viên. Đây là chiến lược giá theo phân khúc: giá dễ tiếp cận với sinh viên nhưng vẫn giữ được biên lợi nhuận nhờ bán theo túi và combo.',
+          place: 'Sản phẩm có mặt tại cửa hàng trong khuôn viên trường – nơi sinh viên đi học hằng ngày, đồng thời bán trên website, Shopee, Facebook/Zalo và phối hợp với 3 quán cà phê trong khu vực. Mạng lưới này giúp khách vừa mua trực tiếp vừa đặt online thuận tiện.',
+          promotion: 'Chiến dịch “Một ly tỉnh táo” tặng voucher cho lần mua đầu để kích thích dùng thử, tặng quà khi review trên fanpage để tạo nội dung lan truyền và quảng cáo nhắm mục tiêu sinh viên trên Facebook, TikTok – đúng kênh sinh viên hay dùng. Thông điệp ngắn gọn, dễ nhớ.'
+        }
+      },
+      {
+        id: 2, topic: 'Chương 2: Phân khúc & Định vị (STP)', caseId: 2, due: '15/12/2026', status: 'graded',
+        title: 'Phân tích 4P chiến dịch Trà sữa Nhà Lá',
+        prompt: 'Phân tích 4 nhánh P của chiến dịch Trà sữa Nhà Lá và chỉ ra cách phối thức marketing gắn với phân khúc Gen Z sống ảo.',
+        score: 7, pScores: { product: 7.5, price: 7, place: 7, promotion: 6.5 },
+        submittedAt: '12/12/2026', gradedAt: '14/12/2026',
+        feedback: 'Nắm được ý chính nhưng nhánh Truyền thông còn chung chung, cần nêu rõ thông điệp truyền tải và vai trò của từng kênh cụ thể.',
+        answers: {
+          product: 'Nhà Lá Tea bán trà sữa tươi ủ lạnh vị trà lài, matcha và trà đào, topping trân châu giòn và thạch trái cây, ly giấy thân thiện với môi trường. Ly giấy và câu chuyện xanh giúp sản phẩm vừa ngon vừa “đăng ảnh đẹp”, hợp với Gen Z sống ảo.',
+          price: 'Giá 35.000đ – 55.000đ/ly ở mức trung bình, combo 2 ly 90.000đ khuyến khích mua theo nhóm bạn và thẻ tích điểm mua 5 ly tặng 1 ly giữ chân khách quay lại.',
+          place: 'Chuỗi 2 cửa hàng gần trường đại học giúp học sinh – sinh viên ghé mua dễ dàng, đặt qua GrabFood/ShopeeFood cho khách lười đi lại và fanpage nhận đơn theo nhóm cho các lớp, câu lạc bộ.',
+          promotion: 'Thương hiệu chạy minigame “Đoán vị trà” trên TikTok, mã giảm 20% cho đơn đầu qua ứng dụng và hợp tác KOL học sinh – sinh viên địa phương. Tuy nhiên bài làm chưa nêu rõ thông điệp chính mà chiến dịch muốn truyền tải.'
+        }
+      },
+      {
+        id: 3, topic: 'Chương 3: Chiến lược 4P', caseId: 3, due: '22/12/2026', status: 'pending',
+        title: 'Phân tích 4P chiến dịch Giày chạy VeloRun',
+        prompt: 'Phân tích 4 nhánh P của chiến dịch Giày chạy VeloRun. Lưu ý làm rõ cách nhánh Truyền thông hỗ trợ cộng đồng chạy bộ sinh viên.',
+        submittedAt: '18/12/2026',
+        answers: {
+          product: 'VeloRun cung cấp giày chạy bộ đệm êm siêu nhẹ chỉ 210g, lưới dệt thoáng khí, đế EVA đàn hồi và tặng kèm bộ tất chống trượt. Đây là sản phẩm chuyên dụng, hiệu năng tốt cho người mới tập chạy và dân chạy phong trào.',
+          price: 'Giá 1.290.000đ/đôi ở mức tầm trung; ưu đãi ra mắt 999.000đ cho 100 đơn đầu tạo cảm giác khan hiếm thúc đẩy mua sớm; hỗ trợ trả góp 0% giúp người yêu thể thao sẵn sàng đầu tư.',
+          place: 'Bán online trên website và sàn thương mại điện tử, phòng thử giày tại 2 cửa hàng để khách chọn đúng size, chạy thử miễn phí tại công viên cuối tuần – giải quyết nỗi sợ mua nhầm size.',
+          promotion: 'Thử thách “Chạy 30 ngày đổi dáng” tạo động lực thay đổi bản thân, tài trợ giải chạy sinh viên và mời reviewer chạy bộ đánh giá trên YouTube, TikTok giúp cộng đồng chạy bộ sinh viên lan toả thương hiệu.'
+        }
+      },
+      {
+        id: 4, topic: 'Chương 4: Customer Journey & Đo lường', caseId: 5, due: '29/12/2026', status: 'todo',
+        title: 'Phân tích 4P chiến dịch Mỹ phẩm Mộc An',
+        prompt: 'Phân tích 4P của chiến dịch Mỹ phẩm Mộc An và liên hệ với từng giai đoạn trong hành trình khách hàng (Nhận biết → Trung thành).'
+      },
+      {
+        id: 5, topic: 'Chương 5: Thương hiệu & Truyền thông tích hợp', caseId: 6, due: '05/01/2027', status: 'rejected',
+        title: 'Phân tích 4P chiến dịch Gạo thơm Hương Việt',
+        prompt: 'Phân tích 4P của chiến dịch Gạo thơm Hương Việt, đặc biệt chú ý cách thương hiệu xây dựng niềm tin với phân khúc gia đình.',
+        submittedAt: '10/12/2026',
+        feedback: 'Bài làm còn thiếu dẫn chứng ở nhánh Phân phối và chưa liên hệ với phân khúc mục tiêu (Mẹ nội trợ hiện đại). Hãy bổ sung vai trò của từng kênh và nộp lại.',
+        answers: {
+          product: 'Hương Việt bán gạo thơm ST25, nếp cẩm và gạo lứt hữu cơ đóng túi 5kg có mã truy xuất nguồn gốc, kể câu chuyện nông dân Việt trên bao bì. Điều này tạo niềm tin về nguồn gốc và an toàn cho gia đình.',
+          price: 'Gạo ST25 160.000đ/5kg, gạo lứt 130.000đ/5kg; mua 2 túi giảm 10% và miễn phí giao hàng nội thành. Mức giá phù hợp với ngân sách hộ gia đình 12–30 triệu/tháng.',
+          place: 'Sản phẩm được bán chủ yếu online nên ít dẫn chứng về kênh phân phối trực tiếp.',
+          promotion: 'Chiến dịch “Bữa cơm nhà Việt” kể câu chuyện nông dân trên bao bì, tặng mã giảm giá cho lần mua đầu và quảng cáo trong các hội nhóm gia đình – đúng nơi các bà mẹ thường tham khảo kinh nghiệm mua sắm.'
+        }
+      }
+    ];
+
+    const DOD_ITEMS = [
+      'Bản mô phỏng Figma/Canva hoàn chỉnh (đủ 8 màn SV1)',
+      'HTML ngữ nghĩa (header, nav, main, section, footer)',
+      'CSS hoàn chỉnh + Responsive (Desktop & Mobile)',
+      'Tương tác JavaScript (4P wizard, Journey, Flip card, Filter)',
+      'Kiểm tra hợp lệ biểu mẫu (Form validation inline)',
+      'Dữ liệu mock API (localStorage, seed.js & db.json)',
+      'Trạng thái rỗng + tải + lỗi đầy đủ',
+      'Khả năng tiếp cận cơ bản (contrast, aria-label, focus)',
+      'PR đã review, merge vào nhánh dev',
+      '8 video OBS giảng giải + chứng minh "làm lại được"',
+      'Cập nhật README & bảng kiểm kê + design/figma-link.txt'
+    ];
+
+    const FIGMA_LINK_TEMPLATE = `# BTL-13 — MarCompass (CSE122 · Nhóm 13)
+# File: design/figma-link.txt
+
+Nhóm thực hiện: Nhóm 13 (3 sinh viên)
+Phụ trách bộ thiết kế này: SV1 — Nguyễn Nam Khánh (MSSV 2551271167): Khách (3 màn hình) + Sinh viên (5 màn hình)
+Công cụ thiết kế: Canva (Presentation 16:9 - 1920x1080px) / Figma
+Nguồn dựng mockup:
+  - design/mockup-board.html  (bảng thiết kế tương tác: In / Xuất PDF để đưa lên Canva hoặc chụp từng tab)
+  - design/mockups/           (23 ảnh PNG chụp trực tiếp từ giao diện thật, kèm sơ đồ luồng & thành phần)
+
+Link Canva (Anyone with the link can view):
+https://www.canva.com/design/DAxxxxxxxx/view?utm_content=marcompass-sv1
+
+Link Figma (Anyone with the link can view):
+https://www.figma.com/design/xxxxxxxxxxxxxxxx/MarCompass-SV1?node-id=0-1
+
+Danh sách 8 màn hình đã thiết kế (kèm Wireframe + Desktop + Mobile + States):
+1. index.html                      -> Trang chủ (Khách | R)
+2. visitor-sim-preview.html        -> Xem trước mô phỏng 4P (Khách | R)
+3. visitor-campaign-gallery.html   -> Thư viện Case study - thẻ lật 3D (Khách | R)
+4. student-dashboard.html          -> Dashboard sinh viên (Sinh viên | R)
+5. student-campaign-sim.html       -> Studio 4P (Sinh viên | C/R/U)
+6. student-journey.html            -> Customer Journey (Sinh viên | C/R/U)
+7. student-segment.html            -> Phân khúc khách hàng - bản đồ bong bóng SVG (Sinh viên | R)
+8. student-exercise.html           -> Bài tập thực hành (Sinh viên | C/R/U)
+
+8 video OBS minh chứng (đặt tên đúng file):
+SV1-01-index.mp4
+SV1-02-visitor-sim-preview.mp4
+SV1-03-visitor-campaign-gallery.mp4
+SV1-04-student-dashboard.mp4
+SV1-05-student-campaign-sim.mp4
+SV1-06-student-journey.mp4
+SV1-07-student-segment.mp4
+SV1-08-student-exercise.mp4
+
+Link thư mục video OBS (Google Drive / YouTube unlisted):
+https://drive.google.com/drive/folders/xxxxxxxxxxxxxxxx`;
+
+    /* ================================================================
+       2. TRẠNG THÁI ỨNG DỤNG (INTERACTIVE STATE)
+       ================================================================ */
+    const state = {
+      activeTab: 'tab-overview',
+      invFilter: 'all',
+      wfMode: 'desktop',
+      activeScreenId: 'index',
+      viewMode: 'both', // both | desktop | mobile
+      mockupState: 'normal', // normal | loading | empty | error
+      obsOpen: true,
+
+      // Thư viện case study (thẻ lật)
+      gallerySearch: '',
+      galleryCat: 'Tất cả',
+      flippedIds: {},
+
+      // Xem trước mô phỏng 4P (chỉ đọc)
+      previewCampaignId: 1,
+
+      // Studio 4P — chiến dịch "Sổ tay học tập Nota" (bản nháp, 2/4 nhánh đã điền: Sản phẩm, Giá)
+      simStep: 3,
+      simData: {
+        name: 'Sổ tay học tập Nota',
+        brand: 'Nota Studio',
+        industry: 'Giáo dục',
+        segment: '🎒 Sinh viên năng động',
+        product: 'Sổ tay học tập bìa cứng 200 trang giấy kraft, kèm sticker đánh dấu và lịch học tuần.',
+        price: '79.000đ/cuốn; combo 2 cuốn 140.000đ.',
+        place: '',
+        promotion: '',
+        status: 'draft' // draft | running
+      },
+      simErrors: {},
+
+      // Customer Journey — chiến dịch "Sổ tay học tập Nota" (1 điểm chạm ở giai đoạn Nhận biết)
+      journeyStages: [
+        { name: 'Nhận biết', icon: '👀', color: '#6366f1', touches: [{ touchpoint: 'Fanpage CLB học tập của trường', emotion: 'Tò mò', task: 'Bài giới thiệu sổ tay Nota mùa tựu trường.' }] },
+        { name: 'Cân nhắc', icon: '🤔', color: '#0ea5e9', touches: [] },
+        { name: 'Mua', icon: '🛒', color: '#f59e0b', touches: [] },
+        { name: 'Dùng', icon: '⭐', color: '#10b981', touches: [] },
+        { name: 'Trung thành', icon: '🤝', color: '#ec4899', touches: [] }
+      ],
+      journeyStage: 0,
+      journeyForm: { touchpoint: '', emotion: 'Tò mò', task: '' },
+      journeyError: null,
+      journeyEditing: null,
+
+      // Phân khúc khách hàng
+      selectedSegmentId: 1,
+
+      // Bài tập thực hành — mặc định chọn bài 4 (Chưa làm) để minh hoạ form phân tích 4P
+      exFilter: 'all',
+      exSelectedId: 4,
+      exDraft: {},
+      exStatus: {},
+      exErrors: {},
+
+      // DoD Checklist
+      dodChecked: {}
+    };
+
+    /* ================================================================
+       3. HÀM TIỆN ÍCH (TOAST, COPY, TAB SWITCH)
+       ================================================================ */
+    function showToast(msg) {
+      const root = document.getElementById('toast-root');
+      const el = document.createElement('div');
+      el.className = 'toast-enter pointer-events-auto bg-mcNavy text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-white/10 flex items-center gap-2';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-mcTeal shrink-0"></span><span>${msg}</span>`;
+      root.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    function copyText(text, toastMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(toastMsg || 'Đã sao chép vào bộ nhớ tạm!');
+      } catch (e) {
+        showToast('Không thể sao chép tự động.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyFigmaLinkTemplate() {
+      copyText(FIGMA_LINK_TEMPLATE, 'Đã sao chép mẫu design/figma-link.txt!');
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('hidden', p.id !== tabId);
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tabId;
+        b.classList.toggle('bg-mcNavy', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('shadow-sm', active);
+        b.classList.toggle('text-slate-600', !active);
+        b.classList.toggle('hover:bg-slate-100', !active);
+      });
+      if (tabId === 'tab-mockup') renderActiveMockup();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openScreenMockup(screenId) {
+      state.activeScreenId = screenId;
+      switchTab('tab-mockup');
+    }
+
+    /* ================================================================
+       4. TAB 1: RENDER BẢNG KIỂM KÊ
+       ================================================================ */
+    function renderInventory() {
+      const tbody = document.getElementById('inventory-tbody');
+      const filtered = state.invFilter === 'all' ? SCREENS : SCREENS.filter(s => s.role === state.invFilter);
+      tbody.innerHTML = filtered.map(s => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="px-4 py-3 font-mono font-bold text-slate-400">${s.num}</td>
+          <td class="px-4 py-3">
+            <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold ${s.role === 'Khách' ? 'bg-violet-50 text-mcOrange border border-violet-200' : 'bg-pink-50 text-mcTeal border border-pink-200'}">${s.role}</span>
+          </td>
+          <td class="px-4 py-3 font-bold text-mcNavy">${s.title}</td>
+          <td class="px-4 py-3 font-mono text-[11px] text-slate-600">${s.file}</td>
+          <td class="px-4 py-3"><span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-mcNavy">${s.crud}</span></td>
+          <td class="px-4 py-3 text-xs text-slate-600">${s.m11}</td>
+          <td class="px-4 py-3 font-mono text-[11px] text-slate-500">${s.video}</td>
+          <td class="px-4 py-3 text-right">
+            <button type="button" onclick="openScreenMockup('${s.id}')" class="px-2.5 py-1 rounded-lg bg-mcNavy/5 hover:bg-mcNavy hover:text-white text-mcNavy text-xs font-bold transition cursor-pointer">
+              Mở mockup →
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    /* ================================================================
+       5. TAB 2: RENDER COLOR SWATCHES
+       ================================================================ */
+    function renderColorSwatches() {
+      const wrap = document.getElementById('color-swatches');
+      wrap.innerHTML = COLORS.map(c => `
+        <button type="button" onclick="copyText('${c.hex}', 'Đã sao chép mã màu ${c.hex} (${c.name})')" class="group text-left rounded-xl border border-mcBorder overflow-hidden hover:border-mcTeal transition shadow-xs cursor-pointer bg-white">
+          <div class="h-16 w-full" style="background-color:${c.hex};"></div>
+          <div class="p-2.5">
+            <div class="text-xs font-bold text-mcNavy">${c.name}</div>
+            <div class="font-mono text-[11px] font-semibold text-mcTeal group-hover:underline">${c.hex}</div>
+            <div class="text-[10px] text-slate-500 mt-0.5 leading-snug">${c.desc}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    /* ================================================================
+       6. TAB 3: WIREFRAME GRID
+       ================================================================ */
+    function setWireframeMode(mode) {
+      state.wfMode = mode;
+      const bd = document.getElementById('wf-btn-desktop');
+      const bm = document.getElementById('wf-btn-mobile');
+      if (mode === 'desktop') {
+        bd.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-mcNavy shadow-sm cursor-pointer';
+        bm.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 cursor-pointer';
+      } else {
+        bm.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-mcNavy shadow-sm cursor-pointer';
+        bd.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 cursor-pointer';
+      }
+      renderWireframes();
+    }
+
+    function renderWireframes() {
+      const grid = document.getElementById('wireframe-grid');
+      const isMob = state.wfMode === 'mobile';
+      grid.innerHTML = SCREENS.map(s => `
+        <div class="bg-white border border-mcBorder rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">WF-${s.num}</span>
+              <span class="text-sm font-extrabold text-mcNavy ml-1.5">${s.title}</span>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${s.role === 'Khách' ? 'bg-violet-50 text-mcOrange' : 'bg-pink-50 text-mcTeal'}">${s.role}</span>
+          </div>
+          <div class="${isMob ? 'max-w-[180px] mx-auto border-2 border-slate-400 rounded-2xl p-2 bg-slate-50' : 'border border-slate-300 rounded-xl p-2.5 bg-slate-50'} space-y-2">
+            <!-- HEADER -->
+            <div class="h-5 bg-slate-200 rounded px-2 flex items-center justify-between text-[9px] font-mono text-slate-500">
+              <span>HEADER · NAV</span><span>${isMob ? '☰' : 'LINKS · CTA'}</span>
+            </div>
+            <!-- BODY -->
+            <div class="grid ${isMob ? 'grid-cols-1' : 'grid-cols-12'} gap-2">
+              <div class="${isMob ? '' : 'col-span-8'} space-y-1.5">
+                <div class="wf-img h-20 rounded flex items-center justify-center text-[9px] font-mono text-slate-500 font-bold">
+                  ${s.id === 'student-campaign-sim' ? '4P STEPPER + FORM' : s.id === 'student-journey' ? '5 STAGE JOURNEY BOARD' : s.id === 'student-segment' ? 'BUBBLE SEGMENT MAP' : s.id === 'visitor-campaign-gallery' ? 'FLIP CARDS 3×2' : s.id === 'student-dashboard' ? 'KPI + CHAPTER BARS' : s.id === 'student-exercise' ? 'EXERCISE LIST + 4P FORM' : s.id === 'visitor-sim-preview' ? '4P CARDS + 5 STAGES' : 'HERO + 4 FEATURES'}
+                </div>
+                <div class="h-2.5 bg-slate-200 rounded w-3/4"></div>
+                <div class="h-2 bg-slate-200 rounded w-full"></div>
+              </div>
+              <div class="${isMob ? 'grid grid-cols-2 gap-1.5' : 'col-span-4 space-y-1.5'}">
+                <div class="h-12 bg-slate-200/80 border border-dashed border-slate-300 rounded flex items-center justify-center text-[8px] font-mono text-slate-500">PANEL / CARD</div>
+                <div class="h-12 bg-slate-200/80 border border-dashed border-slate-300 rounded flex items-center justify-center text-[8px] font-mono text-slate-500">KPI / NOTE</div>
+              </div>
+            </div>
+            <!-- FOOTER -->
+            <div class="h-4 bg-slate-200 rounded px-2 flex items-center justify-center text-[8px] font-mono text-slate-500">
+              FOOTER · ${isMob ? '1 CỘT' : '12-COL GRID'}
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="font-mono text-[11px] text-slate-500">${s.file}</span>
+            <button type="button" onclick="openScreenMockup('${s.id}')" class="text-xs font-bold text-mcTeal hover:underline cursor-pointer">Xem Hi-Fi Mockup →</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ================================================================
+       7. TAB 4: MOCKUP DESKTOP & MOBILE (MAIN INTERACTIVE STUDIO)
+       ================================================================ */
+    function renderMockupSidebar() {
+      const renderItem = s => {
+        const active = s.id === state.activeScreenId;
+        return `
+          <button type="button" onclick="selectMockupScreen('${s.id}')" class="w-full text-left px-2.5 py-2 rounded-xl transition cursor-pointer flex items-center justify-between gap-2 ${active ? 'bg-mcNavy text-white shadow-sm' : 'hover:bg-slate-100 text-mcNavy'}">
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">${s.num}. ${s.title}</div>
+              <div class="font-mono text-[10px] truncate ${active ? 'text-slate-300' : 'text-slate-400'}">${s.file}</div>
+            </div>
+            <span class="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0 ${active ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-600'}">${s.crud}</span>
+          </button>
+        `;
+      };
+      document.getElementById('sidebar-guest').innerHTML = SCREENS.filter(s => s.role === 'Khách').map(renderItem).join('');
+      document.getElementById('sidebar-student').innerHTML = SCREENS.filter(s => s.role === 'Sinh viên').map(renderItem).join('');
+    }
+
+    function selectMockupScreen(id) {
+      state.activeScreenId = id;
+      renderMockupSidebar();
+      renderActiveMockup();
+    }
+
+    function setMockupState(val) {
+      state.mockupState = val;
+      renderActiveMockup();
+    }
+
+    function toggleObsNote() {
+      state.obsOpen = !state.obsOpen;
+      document.getElementById('obs-note-body').classList.toggle('hidden', !state.obsOpen);
+      document.getElementById('obs-note-arrow').textContent = state.obsOpen ? '▾' : '▸';
+    }
+
+    function renderSharedStateOverlay(isMobile) {
+      if (state.mockupState === 'loading') {
+        return `
+          <div class="p-5 space-y-4">
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-500">
+              <span class="w-4 h-4 rounded-full border-2 border-slate-300 border-t-mcTeal animate-spin"></span>
+              Đang tải dữ liệu...
+            </div>
+            <div class="skeleton h-8 w-2/3"></div>
+            <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-3'} gap-3">
+              <div class="skeleton h-28"></div>
+              <div class="skeleton h-28"></div>
+              <div class="skeleton h-28"></div>
+            </div>
+            <div class="skeleton h-24 w-full"></div>
+          </div>
+        `;
+      }
+      if (state.mockupState === 'empty') {
+        return `
+          <div class="p-8 flex flex-col items-center justify-center text-center min-h-[380px] space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center">
+              <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+              </svg>
+            </div>
+            <div class="text-base font-extrabold text-mcNavy">Chưa có chiến dịch nào</div>
+            <p class="text-xs text-slate-500 max-w-xs">Bạn chưa có chiến dịch nào. Tạo chiến dịch đầu tiên và điền dần 4 nhánh theo hướng dẫn.</p>
+            <button type="button" onclick="document.getElementById('mockup-state-select').value='normal'; setMockupState('normal')" class="px-4 py-2 rounded-xl bg-mcNavy text-white text-xs font-bold cursor-pointer">+ Tạo chiến dịch đầu tiên</button>
+          </div>
+        `;
+      }
+      if (state.mockupState === 'error') {
+        return `
+          <div class="p-8 flex flex-col items-center justify-center text-center min-h-[380px] space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center font-extrabold text-xl">!</div>
+            <div class="text-base font-extrabold text-rose-900">Không thể tải dữ liệu</div>
+            <p class="text-xs text-rose-700 max-w-xs">Dữ liệu cục bộ (localStorage) gặp sự cố hoặc phản hồi quá thời gian. Vui lòng thử lại.</p>
+            <div class="flex flex-wrap gap-2 justify-center">
+              <button type="button" onclick="document.getElementById('mockup-state-select').value='normal'; setMockupState('normal'); showToast('Đã tải lại dữ liệu thành công!')" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold cursor-pointer">Thử lại</button>
+              <button type="button" onclick="document.getElementById('mockup-state-select').value='normal'; setMockupState('normal'); showToast('Đang dùng dữ liệu mẫu (seed.js).')" class="px-4 py-2 rounded-xl border border-rose-300 bg-white text-rose-700 text-xs font-bold cursor-pointer">Dùng dữ liệu mẫu</button>
+            </div>
+          </div>
+        `;
+      }
+      return null;
+    }
+
+    function miniNav(isMobile, role) {
+      if (isMobile) {
+        return `
+          <div class="bg-white border-b border-slate-200 px-3 py-2.5 flex items-center justify-between sticky top-0 z-10">
+            <div class="flex items-center gap-1.5 font-extrabold text-xs text-mcNavy">
+              <span class="w-2.5 h-2.5 rounded-full bg-mcNavy"></span> MarCompass
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-pink-50 text-mcTeal">${role}</span>
+              <span class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-xs text-slate-600">☰</span>
+            </div>
+          </div>
+        `;
+      }
+      if (role === 'Khách') {
+        return `
+          <div class="bg-white border-b border-slate-200 px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2 font-extrabold text-sm text-mcNavy">
+              <span class="w-6 h-6 rounded-lg bg-mcNavy text-white flex items-center justify-center text-[11px]">M</span> MarCompass
+              <div class="flex items-center gap-4 ml-3 text-[11px] font-semibold text-slate-600">
+                <button onclick="selectMockupScreen('index')" class="hover:text-mcNavy cursor-pointer">Trang chủ</button>
+                <button onclick="selectMockupScreen('visitor-campaign-gallery')" class="hover:text-mcNavy cursor-pointer">Case study</button>
+                <button onclick="selectMockupScreen('visitor-sim-preview')" class="hover:text-mcNavy cursor-pointer">Mô phỏng 4P</button>
+              </div>
+            </div>
+            <button onclick="showToast('Mở màn hình Đăng nhập (pages/login.html)')" class="px-3 py-1.5 rounded-lg bg-mcNavy text-white text-[11px] font-bold cursor-pointer">Đăng nhập</button>
+          </div>
+        `;
+      }
+      return `
+        <div class="bg-white border-b border-slate-200 px-4 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-2 font-extrabold text-sm text-mcNavy">
+            <span class="w-6 h-6 rounded-lg bg-mcNavy text-white flex items-center justify-center text-[11px]">M</span> MarCompass
+            <div class="flex items-center gap-3 ml-3 text-[11px] font-semibold text-slate-600">
+              <button onclick="selectMockupScreen('student-dashboard')" class="hover:text-mcNavy cursor-pointer">Dashboard</button>
+              <button onclick="selectMockupScreen('student-campaign-sim')" class="hover:text-mcNavy cursor-pointer">Studio 4P</button>
+              <button onclick="selectMockupScreen('student-journey')" class="hover:text-mcNavy cursor-pointer">Journey</button>
+              <button onclick="selectMockupScreen('student-segment')" class="hover:text-mcNavy cursor-pointer">Phân khúc</button>
+              <button onclick="selectMockupScreen('student-exercise')" class="hover:text-mcNavy cursor-pointer">Bài tập</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-pink-50 text-mcTeal">Sinh viên</span>
+            <span class="w-7 h-7 rounded-full bg-mcNavy text-white flex items-center justify-center text-[10px] font-bold">NK</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* -------- HÀM HỖ TRỢ TƯƠNG TÁC CHO MOCKUP -------- */
+    function attr(str) {
+      return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    }
+    function fmt(n) {
+      return Number(n).toFixed(1).replace('.', ',');
+    }
+
+    // Studio 4P
+    function simSetStep(n) {
+      state.simStep = n;
+      state.simErrors = {};
+      renderActiveMockup();
+    }
+    function simInput(key, el) {
+      state.simData[key] = el.value;
+      delete state.simErrors[key];
+      const cnt = document.getElementById('sim-count');
+      if (cnt) {
+        const len = el.value.trim().length;
+        cnt.textContent = `${len} ký tự · tối thiểu 20 ký tự`;
+        cnt.className = `font-semibold ${len >= 20 ? 'text-emerald-600 font-bold' : ''}`;
+      }
+    }
+    function simBranchOk(k) {
+      return String(state.simData[k] || '').trim().length >= 20;
+    }
+    function simNext() {
+      if (state.simStep >= 1 && state.simStep <= 4) {
+        const key = P_KEYS[state.simStep - 1];
+        const val = String(state.simData[key] || '').trim();
+        if (val.length < 20) {
+          state.simErrors = { [key]: `Nội dung cần tối thiểu 20 ký tự (hiện có ${val.length}). Hãy trả lời thêm các câu hỏi gợi ý bên phải.` };
+          renderActiveMockup();
+          return;
+        }
+        state.simErrors = {};
+        showToast(`Đã lưu nhánh ${P_GUIDES[key].name}.`);
+        state.simStep += 1;
+      }
+      renderActiveMockup();
+    }
+    function simPrev() {
+      if (state.simStep > 1) {
+        state.simStep -= 1;
+        state.simErrors = {};
+        renderActiveMockup();
+      }
+    }
+    function simSaveDraft() {
+      const key = P_KEYS[state.simStep - 1];
+      if (key && String(state.simData[key] || '').trim().length) {
+        showToast(`Đã lưu nháp nhánh ${P_GUIDES[key].name}.`);
+      } else {
+        showToast('Chưa có nội dung để lưu nháp.');
+      }
+    }
+    function simComplete() {
+      const missing = P_KEYS.filter(k => !simBranchOk(k)).length;
+      if (missing) {
+        showToast(`Còn ${missing} nhánh chưa đủ 20 ký tự. Hãy điền đủ 4 nhánh trước khi hoàn thành.`);
+        return;
+      }
+      state.simData.status = 'running';
+      showToast('Chiến dịch “Sổ tay học tập Nota” đã chuyển sang trạng thái Đang chạy!');
+      renderActiveMockup();
+    }
+
+    // Customer Journey
+    function journeySelectStage(i) {
+      state.journeyStage = i;
+      state.journeyEditing = null;
+      state.journeyError = null;
+      state.journeyForm = { touchpoint: '', emotion: 'Tò mò', task: '' };
+      renderActiveMockup();
+    }
+    function journeyStartAdd(i) {
+      state.journeyStage = i;
+      state.journeyEditing = null;
+      state.journeyError = null;
+      state.journeyForm = { touchpoint: '', emotion: 'Tò mò', task: '' };
+      renderActiveMockup();
+    }
+    function journeyStartEdit(stageIdx, tIdx) {
+      const t = state.journeyStages[stageIdx].touches[tIdx];
+      state.journeyStage = stageIdx;
+      state.journeyEditing = tIdx;
+      state.journeyError = null;
+      state.journeyForm = { touchpoint: t.touchpoint, emotion: t.emotion, task: t.task };
+      renderActiveMockup();
+    }
+    function journeyInput(field, el) {
+      state.journeyForm[field] = el.value;
+    }
+    function journeySave(stageIdx) {
+      const f = state.journeyForm;
+      const stage = state.journeyStages[stageIdx];
+      if (!f.touchpoint.trim()) { state.journeyError = 'Vui lòng nhập điểm chạm.'; renderActiveMockup(); return; }
+      if (f.touchpoint.trim().length < 2) { state.journeyError = 'Điểm chạm cần tối thiểu 2 ký tự.'; renderActiveMockup(); return; }
+      if (!f.task.trim()) { state.journeyError = 'Vui lòng nhập nhiệm vụ marketing.'; renderActiveMockup(); return; }
+      if (f.task.trim().length < 5) { state.journeyError = 'Nhiệm vụ marketing cần tối thiểu 5 ký tự.'; renderActiveMockup(); return; }
+      const item = { touchpoint: f.touchpoint.trim(), emotion: f.emotion, task: f.task.trim() };
+      if (state.journeyEditing !== null) {
+        stage.touches[state.journeyEditing] = item;
+        showToast(`Đã cập nhật điểm chạm “${item.touchpoint}”.`);
+      } else {
+        stage.touches.push(item);
+        showToast(`Đã thêm điểm chạm “${item.touchpoint}” vào giai đoạn ${stage.name}.`);
+      }
+      state.journeyEditing = null;
+      state.journeyError = null;
+      state.journeyForm = { touchpoint: '', emotion: 'Tò mò', task: '' };
+      renderActiveMockup();
+    }
+    function journeyDelete(stageIdx, tIdx) {
+      const removed = state.journeyStages[stageIdx].touches.splice(tIdx, 1)[0];
+      if (state.journeyEditing === tIdx) {
+        state.journeyEditing = null;
+        state.journeyForm = { touchpoint: '', emotion: 'Tò mò', task: '' };
+      }
+      showToast(`Đã xoá điểm chạm “${removed ? removed.touchpoint : ''}”.`);
+      renderActiveMockup();
+    }
+
+    // Bài tập thực hành
+    function exGet(id) {
+      return EXERCISES.find(x => x.id === id);
+    }
+    function exStatusOf(id) {
+      return state.exStatus[id] || exGet(id).status;
+    }
+    function exAnswersOf(id) {
+      if (!state.exDraft[id]) {
+        const ex = exGet(id);
+        state.exDraft[id] = ex.answers ? { ...ex.answers } : { product: '', price: '', place: '', promotion: '' };
+      }
+      return state.exDraft[id];
+    }
+    function exStatusMeta(id) {
+      const st = exStatusOf(id);
+      if (st === 'graded') {
+        const ex = exGet(id);
+        return { filter: 'graded', full: `Đã chấm · ${fmt(ex.score)}`, cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+      }
+      if (st === 'pending') return { filter: 'pending', full: 'Đang chờ chấm', cls: 'bg-amber-50 text-amber-700 border-amber-200' };
+      if (st === 'rejected') return { filter: 'rejected', full: 'Bị từ chối', cls: 'bg-rose-50 text-rose-700 border-rose-200' };
+      return { filter: 'todo', full: 'Chưa làm', cls: 'bg-slate-100 text-slate-600 border-slate-200' };
+    }
+    function exSelect(id) {
+      state.exSelectedId = id;
+      state.exErrors = {};
+      renderActiveMockup();
+    }
+    function exSetFilter(f) {
+      state.exFilter = f;
+      renderActiveMockup();
+    }
+    function exInput(id, key, el) {
+      exAnswersOf(id)[key] = el.value;
+      delete state.exErrors[key];
+      const c = document.getElementById(`ex-count-${id}-${key}`);
+      if (c) {
+        const len = el.value.trim().length;
+        c.textContent = `${len} ký tự · tối thiểu 30`;
+        c.className = len >= 30 ? 'text-emerald-600 font-bold' : '';
+      }
+    }
+    function exSubmit(id) {
+      const ex = exGet(id);
+      const ans = exAnswersOf(id);
+      const errors = {};
+      let short = 0;
+      P_KEYS.forEach(k => {
+        const len = String(ans[k] || '').trim().length;
+        if (len < 30) {
+          errors[k] = `Nhánh ${P_GUIDES[k].name} cần tối thiểu 30 ký tự (hiện có ${len}). Hãy nêu thêm quyết định marketing và lý do.`;
+          short += 1;
+        }
+      });
+      if (short) {
+        state.exErrors = errors;
+        showToast(`Còn ${short} nhánh chưa đủ 30 ký tự.`);
+        renderActiveMockup();
+        return;
+      }
+      state.exErrors = {};
+      state.exStatus[id] = 'pending';
+      showToast(`Bài “${ex.title}” đã được nộp và đang chờ giảng viên chấm.`);
+      renderActiveMockup();
+    }
+
+    /* -------- BUILD HTML CHO TỪNG MÀN HÌNH (DESKTOP & MOBILE) -------- */
+    function buildScreenHTML(screenId, isMobile) {
+      const s = SCREENS.find(x => x.id === screenId);
+      const stateOverlay = renderSharedStateOverlay(isMobile);
+      if (stateOverlay) return miniNav(isMobile, s.role) + stateOverlay;
+
+      // 1. index.html
+      if (screenId === 'index') {
+        const features = [
+          { icon: '🃏', title: 'Thẻ lật 4P (Flip card)', desc: 'Lật từng thẻ case study để giải mã 4 nhánh Sản phẩm – Giá – Phân phối – Truyền thông.', action: `selectMockupScreen('visitor-campaign-gallery')`, cta: 'Xem bộ thẻ Case study →', tone: 'bg-indigo-50 text-mcNavy border-indigo-200' },
+          { icon: '🧪', title: 'Phòng mô phỏng 4P', desc: 'Đi từng bước Sản phẩm → Giá → Phân phối → Truyền thông với câu hỏi gợi ý và bộ đếm ký tự.', action: `selectMockupScreen('visitor-sim-preview')`, cta: 'Xem thử chiến dịch 4P →', tone: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+          { icon: '🗺️', title: 'Bản đồ hành trình khách hàng', desc: 'Theo dõi khách hàng qua 5 giai đoạn: Nhận biết → Cân nhắc → Mua → Dùng → Trung thành.', action: `showToast('Đăng nhập để dùng Customer Journey')`, cta: 'Xem hành trình mẫu →', tone: 'bg-amber-50 text-amber-700 border-amber-200' },
+          { icon: '🫧', title: 'Bản đồ phân khúc bong bóng', desc: 'So sánh 5 phân khúc theo khả năng chi trả và phong cách sống, kích thước bong bóng tỉ lệ thị phần.', action: `showToast('Đăng nhập để xem bản đồ phân khúc')`, cta: 'Xem bản đồ phân khúc →', tone: 'bg-rose-50 text-rose-700 border-rose-200' }
+        ];
+        const stats = [['6', 'Case study 4P'], ['5', 'Chương học trực quan'], ['5', 'Phân khúc khách hàng'], ['5', 'Bài tập thực hành']];
+        return `
+          ${miniNav(isMobile, 'Khách')}
+          <div class="space-y-5 pb-5">
+            <div class="bg-gradient-to-br from-mcNavy via-mcOrange to-mcTeal text-white px-4 sm:px-6 py-6 space-y-3">
+              <span class="inline-flex px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-mono font-bold">🧭 Học phần CSE122 · Nhóm 13 · BTL-13</span>
+              <h1 class="${isMobile ? 'text-xl' : 'text-3xl'} font-extrabold leading-tight max-w-xl">Học Marketing trực quan cùng <span class="text-pink-200">MarCompass</span></h1>
+              <p class="text-xs sm:text-sm text-slate-100/90 leading-relaxed max-w-xl">Khám phá chiến lược 4P qua case study thật, tự tay xây dựng chiến dịch, vẽ hành trình khách hàng và luyện phân tích cùng giảng viên — tất cả trong một la bàn Marketing.</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button onclick="selectMockupScreen('visitor-campaign-gallery')" class="px-3.5 py-2 rounded-xl bg-white text-mcNavy text-xs font-bold cursor-pointer">Khám phá case study →</button>
+                <button onclick="showToast('Mở màn hình Đăng nhập (pages/login.html)')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold cursor-pointer">Đăng nhập sinh viên</button>
+              </div>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-[10px] font-semibold text-pink-100">
+                <span>✓ 6 case study 4P</span><span>✓ Mô phỏng 4P tương tác</span><span>✓ Customer Journey 5 giai đoạn</span><span>✓ Bản đồ phân khúc trực quan</span>
+              </div>
+            </div>
+            <div class="px-4 grid ${isMobile ? 'grid-cols-2' : 'grid-cols-4'} gap-2.5">
+              ${stats.map(([v, l]) => `
+                <div class="bg-white border border-mcBorder rounded-xl p-3 text-center"><div class="text-lg font-extrabold text-mcNavy">${v}</div><div class="text-[10px] text-slate-500 font-semibold">${l}</div></div>
+              `).join('')}
+            </div>
+            <div class="px-4 space-y-2.5">
+              <div class="text-center">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcTeal">Trực quan hoá kiến thức</span>
+                <h2 class="text-sm sm:text-base font-extrabold text-mcNavy">4 cách MarCompass biến lý thuyết thành trải nghiệm</h2>
+              </div>
+              <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-4'} gap-2.5">
+                ${features.map(f => `
+                  <div class="bg-white border border-mcBorder rounded-xl p-3 flex flex-col justify-between gap-2">
+                    <div class="space-y-1">
+                      <span class="w-8 h-8 rounded-lg ${f.tone} border flex items-center justify-center text-base">${f.icon}</span>
+                      <div class="text-xs font-extrabold text-mcNavy">${f.title}</div>
+                      <p class="text-[10px] text-slate-500 leading-snug">${f.desc}</p>
+                    </div>
+                    <button onclick="${f.action}" class="text-left text-[10px] font-bold text-mcTeal hover:underline cursor-pointer">${f.cta}</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="px-4 space-y-2.5">
+              <div class="text-center">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcOrange">Case study nổi bật</span>
+                <h2 class="text-sm sm:text-base font-extrabold text-mcNavy">Chọn một thương hiệu và xem cách họ làm 4P</h2>
+              </div>
+              <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-3'} gap-2.5">
+                ${CASE_STUDIES.slice(0, 3).map(c => `
+                  <button onclick="state.previewCampaignId=${c.id}; selectMockupScreen('visitor-sim-preview')" class="text-left bg-white border border-mcBorder rounded-xl p-3 cursor-pointer hover:border-mcNavy transition">
+                    <div class="flex items-center justify-between"><span class="text-lg">${c.icon}</span><span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-pink-50 text-mcTeal">${c.category}</span></div>
+                    <div class="text-xs font-extrabold text-mcNavy mt-1.5">${c.name}</div>
+                    <div class="text-[10px] text-slate-500">${c.brand} · ${SEGMENTS.find(sg => sg.id === c.segmentId).name}</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="px-4 text-center text-[10px] text-slate-400 pt-2 border-t border-slate-200">© 2026 MarCompass · Học phần CSE122 · Nhóm 13 · BTL-13</div>
+          </div>
+        `;
+      }
+
+      // 2. visitor-sim-preview.html
+      if (screenId === 'visitor-sim-preview') {
+        const camp = CASE_STUDIES.find(c => c.id === state.previewCampaignId) || CASE_STUDIES[0];
+        const seg = SEGMENTS.find(sg => sg.id === camp.segmentId);
+        const jr = JOURNEYS[camp.id] || [];
+        const stLabel = camp.status === 'running' ? 'Đang chạy' : 'Hoàn thành';
+        return `
+          ${miniNav(isMobile, 'Khách')}
+          <div class="p-4 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcTeal">Mô phỏng 4P · Chế độ xem trước</span>
+                <h2 class="text-base font-extrabold text-mcNavy">Xem trước phòng mô phỏng 4P</h2>
+                <p class="text-[11px] text-slate-500 max-w-xl">Chọn một chiến dịch để xem đủ 4 nhánh chiến lược cùng hành trình khách hàng của chiến dịch đó.</p>
+              </div>
+              <button onclick="selectMockupScreen('visitor-campaign-gallery')" class="px-3 py-1.5 rounded-lg border border-mcBorder bg-white text-[11px] font-bold text-mcNavy cursor-pointer">← Bộ thẻ Case study</button>
+            </div>
+            <div class="bg-white border border-mcBorder rounded-xl p-3 flex flex-wrap items-center gap-2">
+              <label class="text-xs font-bold text-mcNavy">🎯 Chọn chiến dịch</label>
+              <select onchange="state.previewCampaignId=Number(this.value); renderActiveMockup()" class="px-2.5 py-1.5 rounded-lg border border-mcBorder bg-white text-xs font-semibold text-mcNavy w-full sm:w-auto max-w-full min-w-0">
+                ${CASE_STUDIES.map(c => `<option value="${c.id}" ${c.id === camp.id ? 'selected' : ''}>${c.icon} ${c.name} — ${c.brand}</option>`).join('')}
+              </select>
+              <span class="text-[10px] text-slate-500 font-semibold">6 chiến dịch công khai · chỉ xem</span>
+            </div>
+            <div class="rounded-xl bg-pink-50/70 border border-pink-200 p-3 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs text-slate-700">👀 <strong>Chế độ khách:</strong> bạn đang xem bản giới hạn, chưa thể chỉnh sửa. Đăng nhập để tự tay xây dựng chiến dịch của riêng bạn.</span>
+              <button onclick="showToast('Mở màn hình Đăng nhập (pages/login.html)')" class="px-3 py-1 rounded-lg bg-mcNavy text-white text-[11px] font-bold cursor-pointer">Đăng nhập để thực hành</button>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-br from-mcNavy via-mcOrange to-mcTeal text-white p-4 flex items-start gap-3">
+              <span class="text-2xl">${camp.icon}</span>
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-base font-extrabold">${camp.name}</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15">${camp.brand} · ${camp.category}</span>
+                </div>
+                <p class="text-[11px] text-slate-100/90 leading-relaxed">${camp.tagline}</p>
+                <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-semibold">
+                  <span class="px-2 py-0.5 rounded-full bg-white/15">🎯 ${seg.emoji} ${seg.name} (${seg.share}%)</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/15">📌 ${stLabel}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/15">🧩 4/4 nhánh 4P đã có nội dung</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcTeal">Chiến lược 4P</span>
+              <h3 class="text-sm font-extrabold text-mcNavy">Bốn nhánh chiến lược của ${camp.name}</h3>
+            </div>
+            <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-2'} gap-2.5">
+              ${P_KEYS.map(key => {
+                const g = P_GUIDES[key];
+                return `
+                  <div class="bg-white border border-mcBorder rounded-xl p-3 space-y-1.5" style="border-top: 4px solid ${g.color};">
+                    <div class="flex items-center gap-2">
+                      <span class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-base">${g.icon}</span>
+                      <div><div class="font-mono text-[9px] font-bold text-slate-400 uppercase">${g.en}</div><div class="text-xs font-extrabold text-mcNavy">${g.name}</div></div>
+                    </div>
+                    <p class="text-[10px] text-slate-500 italic">${g.role}</p>
+                    <p class="text-[11px] text-slate-700 leading-relaxed">${camp.mix[key]}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcTeal">Customer Journey</span>
+              <h3 class="text-sm font-extrabold text-mcNavy">Hành trình khách hàng qua 5 giai đoạn</h3>
+            </div>
+            <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-5'} gap-2">
+              ${STAGES_MINI.map((st, i) => {
+                const j = jr[i] || {};
+                return `
+                  <div class="bg-white border border-mcBorder rounded-xl p-2.5 space-y-1" style="border-top: 3px solid ${st.color};">
+                    <div class="text-[10px] font-extrabold text-mcNavy">${i + 1}. ${st.icon} ${st.name}</div>
+                    <div class="text-[10px] font-bold text-slate-700 leading-snug">${j.tp || '—'}</div>
+                    <div class="text-[10px] text-slate-500">Cảm xúc: ${j.emo ? (EMOJI[j.emo] || '📍') + ' ' + j.emo : '—'}</div>
+                    <div class="text-[10px] text-slate-500 leading-snug"><strong>Nhiệm vụ:</strong> ${j.task || '—'}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="rounded-2xl bg-gradient-to-r from-mcNavy via-mcOrange to-mcTeal text-white p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-extrabold">Sẵn sàng tự tay xây chiến dịch 4P?</div>
+                <p class="text-[11px] text-slate-100/90">Đăng nhập để mở Studio 4P, điền từng nhánh theo hướng dẫn, lưu nháp và hoàn thành chiến dịch của riêng bạn.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="showToast('Mở màn hình Đăng nhập (pages/login.html)')" class="px-3 py-1.5 rounded-lg bg-white text-mcNavy text-[11px] font-bold cursor-pointer">Đăng nhập &amp; thực hành</button>
+                <button onclick="selectMockupScreen('visitor-campaign-gallery')" class="px-3 py-1.5 rounded-lg bg-white/15 border border-white/25 text-white text-[11px] font-bold cursor-pointer">Xem tất cả case study</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 3. visitor-campaign-gallery.html
+      if (screenId === 'visitor-campaign-gallery') {
+        const cats = ['Tất cả', 'F&B', 'Thể thao', 'EdTech', 'Làm đẹp', 'FMCG'];
+        const q = state.gallerySearch.trim().toLowerCase();
+        const list = CASE_STUDIES.filter(c =>
+          (state.galleryCat === 'Tất cả' || c.category === state.galleryCat) &&
+          (!q || (c.name + ' ' + c.brand + ' ' + c.tagline).toLowerCase().includes(q))
+        );
+        return `
+          ${miniNav(isMobile, 'Khách')}
+          <div class="p-4 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcTeal">Thư viện tiếp cận · Cách truyền đạt 3</span>
+                <h2 class="text-base font-extrabold text-mcNavy">Thư viện Case study — Thẻ lật 4P</h2>
+                <p class="text-[11px] text-slate-500 max-w-xl">Mỗi thẻ tóm tắt một chiến dịch công khai. Nhấn vào thẻ để lật mặt sau và xem đủ 4 nhánh Sản phẩm – Giá – Phân phối – Truyền thông.</p>
+              </div>
+              <button onclick="selectMockupScreen('visitor-sim-preview')" class="px-3 py-1.5 rounded-lg border border-mcBorder bg-white text-[11px] font-bold text-mcNavy cursor-pointer">Xem mô phỏng 4P →</button>
+            </div>
+            <div class="bg-white border border-mcBorder rounded-xl p-3 space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="text-xs font-bold text-mcNavy">🔎 Tìm kiếm</label>
+                <input type="search" value="${attr(state.gallerySearch)}" oninput="state.gallerySearch=this.value; renderActiveMockup()" placeholder="Tìm theo tên chiến dịch, thương hiệu…" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded-lg border border-mcBorder bg-white text-xs text-mcNavy" />
+                <span class="text-[10px] text-slate-500">Hiển thị <b class="text-mcNavy">${list.length}</b>/6 chiến dịch công khai${state.galleryCat !== 'Tất cả' ? ' · Ngành: <b>' + state.galleryCat + '</b>' : ''}${q ? ' · Từ khoá: “' + attr(state.gallerySearch) + '”' : ''}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${cats.map(c => `<button onclick="state.galleryCat='${c}'; renderActiveMockup()" class="px-2.5 py-1 rounded-full text-[10px] font-bold border cursor-pointer ${state.galleryCat === c ? 'bg-mcNavy text-white border-mcNavy' : 'bg-white text-slate-600 border-mcBorder hover:border-mcNavy'}">${c}</button>`).join('')}
+              </div>
+            </div>
+            ${list.length ? `
+              <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-3'} gap-2.5">
+                ${list.map(c => {
+                  const flipped = !!state.flippedIds[c.id];
+                  const seg = SEGMENTS.find(sg => sg.id === c.segmentId);
+                  const run = c.status === 'running';
+                  return `
+                    <div class="flip-card h-60 ${flipped ? 'is-flipped' : ''}" onclick="state.flippedIds[${c.id}]=!state.flippedIds[${c.id}]; renderActiveMockup()">
+                      <div class="flip-card-inner">
+                        <div class="flip-face bg-white border border-mcBorder rounded-2xl p-3 flex flex-col justify-between shadow-xs">
+                          <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                              <span class="px-2 py-0.5 rounded-full bg-pink-50 text-mcTeal text-[9px] font-bold">${c.category}</span>
+                              <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold ${run ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-indigo-50 text-mcNavy border-indigo-200'}">${run ? 'Đang chạy' : 'Hoàn thành'}</span>
+                            </div>
+                            <div class="text-base">${c.icon}</div>
+                            <div class="text-xs font-extrabold text-mcNavy leading-snug">${c.name}</div>
+                            <div class="text-[10px] font-bold text-slate-500">${c.brand}</div>
+                            <p class="text-[10px] text-slate-500 leading-snug line-clamp-4">${c.tagline}</p>
+                          </div>
+                          <div class="text-[9px] text-slate-400 flex items-center justify-between"><span>🎯 ${seg.emoji} ${seg.name}</span><span class="font-bold text-mcTeal">↻ Lật xem 4P</span></div>
+                        </div>
+                        <div class="flip-face flip-back bg-mcNavy text-white rounded-2xl p-3 flex flex-col justify-between">
+                          <div class="space-y-1.5">
+                            <div class="text-xs font-extrabold text-white">${c.icon} ${c.name}</div>
+                            <div class="text-[9px] font-semibold text-pink-200">${c.brand} · ${c.category}</div>
+                            <div class="text-[10px] leading-snug text-slate-100"><b class="text-pink-200">P1 · Sản phẩm:</b> ${c.p1}</div>
+                            <div class="text-[10px] leading-snug text-slate-100"><b class="text-pink-200">P2 · Giá:</b> ${c.p2}</div>
+                            <div class="text-[10px] leading-snug text-slate-100"><b class="text-pink-200">P3 · Phân phối:</b> ${c.p3}</div>
+                            <div class="text-[10px] leading-snug text-slate-100"><b class="text-pink-200">P4 · Truyền thông:</b> ${c.p4}</div>
+                          </div>
+                          <button onclick="event.stopPropagation(); state.previewCampaignId=${c.id}; selectMockupScreen('visitor-sim-preview')" class="w-full mt-1.5 px-2.5 py-1.5 rounded-lg bg-mcTeal text-white text-[10px] font-bold cursor-pointer">Xem chiến dịch đầy đủ →</button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-8 flex flex-col items-center justify-center text-center gap-2 min-h-[200px]">
+                <div class="text-2xl">🧭</div>
+                <div class="text-sm font-extrabold text-mcNavy">Không tìm thấy case study phù hợp</div>
+                <p class="text-[11px] text-slate-500 max-w-xs">Thử từ khoá khác hoặc xoá bộ lọc để xem lại toàn bộ 6 chiến dịch công khai.</p>
+                <button onclick="state.gallerySearch=''; state.galleryCat='Tất cả'; renderActiveMockup()" class="px-3 py-1.5 rounded-lg bg-mcNavy text-white text-[11px] font-bold cursor-pointer">Xoá bộ lọc</button>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      // 4. student-dashboard.html
+      if (screenId === 'student-dashboard') {
+        const chapters = [
+          { icon: '🧭', name: 'Chương 1: Tổng quan Marketing', pct: 100, sub: '5 bài học · Hoàn thành' },
+          { icon: '🎯', name: 'Chương 2: Phân khúc & Định vị (STP)', pct: 100, sub: '6 bài học · Hoàn thành' },
+          { icon: '🧩', name: 'Chương 3: Chiến lược 4P', pct: 60, sub: '8 bài học · Đang học' },
+          { icon: '🗺️', name: 'Chương 4: Customer Journey & Đo lường', pct: 0, sub: '5 bài học · Chưa bắt đầu' },
+          { icon: '📣', name: 'Chương 5: Thương hiệu & Truyền thông tích hợp', pct: 30, sub: '4 bài học · Học dở dang' }
+        ];
+        const mastery = [
+          { icon: '📦', name: 'Sản phẩm', pct: 83, col: '#4F46E5' },
+          { icon: '💰', name: 'Giá', pct: 75, col: '#059669' },
+          { icon: '🚚', name: 'Phân phối', pct: 78, col: '#D97706' },
+          { icon: '📣', name: 'Truyền thông', pct: 75, col: '#E11D48' }
+        ];
+        const recent = [
+          { id: 3, title: 'Phân tích 4P chiến dịch Giày chạy VeloRun', st: 'Đang chờ chấm', cls: 'bg-amber-50 text-amber-700 border-amber-200', score: '—', date: '18/12/2026' },
+          { id: 2, title: 'Phân tích 4P chiến dịch Trà sữa Nhà Lá', st: 'Đã chấm', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', score: '7,0/10', date: '12/12/2026' },
+          { id: 5, title: 'Phân tích 4P chiến dịch Gạo thơm Hương Việt', st: 'Bị từ chối', cls: 'bg-rose-50 text-rose-700 border-rose-200', score: '—', date: '10/12/2026' },
+          { id: 1, title: 'Phân tích 4P chiến dịch Cà phê sạch Ecom', st: 'Đã chấm', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', score: '8,5/10', date: '04/12/2026' }
+        ];
+        const kpis = [
+          { icon: '📝', tone: 'bg-indigo-50 text-mcNavy', label: 'Bài đã nộp', val: '3<small class="text-xs font-bold text-slate-400">/5</small>', note: '2 đã chấm · 1 chờ chấm · 1 cần nộp lại' },
+          { icon: '🏅', tone: 'bg-emerald-50 text-emerald-700', label: 'Điểm trung bình', val: '7,8<small class="text-xs font-bold text-slate-400">/10</small>', note: 'Tính từ 2 bài đã chấm' },
+          { icon: '📚', tone: 'bg-amber-50 text-amber-700', label: 'Chương hoàn thành', val: '2<small class="text-xs font-bold text-slate-400">/5</small>', note: 'Chương 1 và Chương 2 đạt 100%' },
+          { icon: '🚀', tone: 'bg-rose-50 text-rose-700', label: 'Chiến dịch của tôi', val: '1', note: 'Sổ tay học tập Nota · Bản nháp' }
+        ];
+        return `
+          ${miniNav(isMobile, 'Sinh viên')}
+          <div class="p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full bg-mcNavy text-white flex items-center justify-center text-xs font-bold">NK</span>
+                <div>
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcTeal">Dashboard sinh viên</span>
+                  <h2 class="text-base font-extrabold text-mcNavy">Xin chào, Nam Khánh!</h2>
+                  <p class="text-[10px] text-slate-500">Lớp 67CNTT1 · MSSV 2551271167 · Marketing căn bản · Học kỳ 1 - 2026-2027</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="selectMockupScreen('student-campaign-sim')" class="px-2.5 py-1.5 rounded-lg bg-mcNavy text-white text-[11px] font-bold cursor-pointer">+ Xây chiến dịch 4P</button>
+                <button onclick="selectMockupScreen('student-exercise')" class="px-2.5 py-1.5 rounded-lg border border-mcBorder bg-white text-[11px] font-bold text-mcNavy cursor-pointer">Làm bài tập</button>
+              </div>
+            </div>
+            <div class="grid ${isMobile ? 'grid-cols-2' : 'grid-cols-4'} gap-2.5">
+              ${kpis.map(k => `
+                <div class="bg-white border border-mcBorder rounded-xl p-3 space-y-1">
+                  <div class="flex items-center justify-between"><span class="w-7 h-7 rounded-lg ${k.tone} flex items-center justify-center text-sm">${k.icon}</span><span class="text-[9px] text-slate-400 font-semibold text-right">${k.label}</span></div>
+                  <div class="text-lg font-extrabold text-mcNavy">${k.val}</div>
+                  <div class="text-[10px] text-slate-500 leading-snug">${k.note}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-12'} gap-3 items-start">
+              <div class="${isMobile ? '' : 'col-span-7'} space-y-3">
+                <div class="bg-white border border-mcBorder rounded-xl p-3.5 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <div class="text-xs font-extrabold text-mcNavy">📊 Tiến độ theo chương</div>
+                    <span class="text-[9px] text-slate-400">Đã chấm = 100% · Đang chờ chấm = 60% · Bị từ chối = 30%</span>
+                  </div>
+                  ${chapters.map(ch => `
+                    <div class="space-y-1">
+                      <div class="flex items-center justify-between gap-2 text-[11px]">
+                        <span class="font-semibold text-slate-700">${ch.icon} ${ch.name}</span>
+                        <span class="font-mono font-bold text-mcNavy shrink-0">${ch.pct}%</span>
+                      </div>
+                      <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-mcNavy to-mcTeal" style="width:${ch.pct}%;"></div></div>
+                      <div class="text-[9px] text-slate-500">${ch.sub}</div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="bg-white border border-mcBorder rounded-xl p-3.5 space-y-2">
+                  <div class="text-xs font-extrabold text-mcNavy">📝 Bài nộp gần đây</div>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left text-[11px]">
+                      <thead><tr class="text-[9px] uppercase text-slate-400 font-mono"><th class="py-1 pr-2">Bài tập</th><th class="py-1 pr-2">Trạng thái</th><th class="py-1 pr-2">Điểm</th><th class="py-1">Ngày nộp</th></tr></thead>
+                      <tbody>
+                        ${recent.map(r => `
+                          <tr onclick="state.exSelectedId=${r.id}; selectMockupScreen('student-exercise')" class="border-t border-slate-100 cursor-pointer hover:bg-slate-50">
+                            <td class="py-1.5 pr-2 font-semibold text-mcNavy">${r.title}</td>
+                            <td class="py-1.5 pr-2"><span class="px-1.5 py-0.5 rounded-full border text-[9px] font-bold whitespace-nowrap ${r.cls}">${r.st}</span></td>
+                            <td class="py-1.5 pr-2 font-mono font-bold text-mcNavy">${r.score}</td>
+                            <td class="py-1.5 text-slate-500 whitespace-nowrap">${r.date}</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="${isMobile ? '' : 'col-span-5'} space-y-3">
+                <div class="bg-white border border-mcBorder rounded-xl p-3.5 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <div class="text-xs font-extrabold text-mcNavy">🎯 Thành thạo 4P</div>
+                    <span class="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-pink-50 text-mcTeal">Điểm từng nhánh</span>
+                  </div>
+                  ${mastery.map(m => `
+                    <div class="flex items-center gap-2 text-[11px]">
+                      <span class="w-24 font-semibold text-slate-700 shrink-0">${m.icon} ${m.name}</span>
+                      <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${m.pct}%;background:${m.col};"></div></div>
+                      <span class="w-8 text-right font-mono font-bold text-mcNavy">${m.pct}%</span>
+                    </div>
+                  `).join('')}
+                  <div class="rounded-lg bg-amber-50 border border-amber-200 p-2.5 text-[10px] text-amber-900 leading-snug">
+                    🎯 <b>Nhánh yếu nhất hiện tại là Giá (75%)</b> —<br>
+                    <button onclick="state.exSelectedId=3; selectMockupScreen('student-exercise')" class="font-bold text-mcNavy underline cursor-pointer">ôn lại qua bài tập Giày chạy VeloRun →</button>
+                  </div>
+                </div>
+                <div class="bg-white border border-mcBorder rounded-xl p-3.5 space-y-2">
+                  <div class="text-xs font-extrabold text-mcNavy">🚀 Chiến dịch của tôi</div>
+                  <div class="flex flex-wrap items-center gap-2 bg-slate-50 border border-mcBorder rounded-lg p-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-sky-100 flex items-center justify-center text-base">📒</span>
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs font-bold text-mcNavy">Sổ tay học tập Nota</div>
+                      <div class="text-[10px] text-slate-500">Nota Studio · 2/4 nhánh 4P đã điền</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border bg-slate-100 text-slate-600 border-slate-200">Bản nháp</span>
+                    <button onclick="selectMockupScreen('student-campaign-sim')" class="px-2.5 py-1 rounded-lg bg-mcNavy text-white text-[10px] font-bold cursor-pointer">Mở →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 5. student-campaign-sim.html
+      if (screenId === 'student-campaign-sim') {
+        const steps = [
+          { n: 1, key: 'product', label: 'Sản phẩm' },
+          { n: 2, key: 'price', label: 'Giá' },
+          { n: 3, key: 'place', label: 'Phân phối' },
+          { n: 4, key: 'promotion', label: 'Truyền thông' },
+          { n: 5, key: 'summary', label: 'Bản kế hoạch' }
+        ];
+        const cur = steps[state.simStep - 1];
+        const g = cur.key === 'summary' ? null : P_GUIDES[cur.key];
+        const filledAny = P_KEYS.filter(k => String(state.simData[k] || '').trim().length).length;
+        const allOk = P_KEYS.every(k => simBranchOk(k));
+        const running = state.simData.status === 'running';
+        const statusBadge = running ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-slate-100 text-slate-600 border-slate-200';
+        const statusText = running ? 'Đang chạy' : 'Bản nháp';
+        const curVal = cur.key === 'summary' ? '' : String(state.simData[cur.key] || '');
+        const curLen = curVal.trim().length;
+        return `
+          ${miniNav(isMobile, 'Sinh viên')}
+          <div class="p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcTeal">Studio 4P · Cách truyền đạt 1</span>
+                <h2 class="text-base font-extrabold text-mcNavy">Phòng mô phỏng chiến lược 4P</h2>
+              </div>
+              <button onclick="showToast('Mở hộp thoại Tạo chiến dịch mới')" class="px-2.5 py-1.5 rounded-lg bg-mcNavy text-white text-[11px] font-bold cursor-pointer">+ Chiến dịch mới</button>
+            </div>
+            <div class="bg-white border border-mcBorder rounded-xl p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <span class="text-xs font-extrabold text-mcNavy">Chiến dịch của tôi <span class="ml-1 px-1.5 py-0.5 rounded-full bg-pink-50 text-mcTeal font-mono text-[9px]">1</span></span>
+                <span class="text-[10px] text-slate-500">Chọn một chiến dịch bên dưới để tiếp tục xây dựng 4 nhánh.</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 bg-slate-50 border border-mcBorder rounded-lg p-2.5">
+                <span class="w-8 h-8 rounded-lg bg-sky-100 flex items-center justify-center text-base">📒</span>
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-bold text-mcNavy">Sổ tay học tập Nota</div>
+                  <div class="text-[10px] text-slate-500">Nota Studio · ${filledAny}/4 nhánh 4P đã điền</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusBadge}">${statusText}</span>
+                <button class="px-2.5 py-1 rounded-lg bg-mcNavy text-white text-[10px] font-bold cursor-pointer">Đang mở</button>
+                <button onclick="showToast('Mở hộp thoại Sửa thông tin chiến dịch')" class="px-2.5 py-1 rounded-lg border border-mcBorder bg-white text-[10px] font-bold text-mcNavy cursor-pointer">Sửa thông tin</button>
+              </div>
+            </div>
+            <div class="bg-white border border-mcBorder rounded-xl p-3.5 space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-extrabold text-mcNavy">📒 Sổ tay học tập Nota</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusBadge}">${statusText}</span>
+                  </div>
+                  <p class="text-[10px] text-slate-500 mt-0.5">Nota Studio · Giáo dục · Phân khúc mục tiêu: ${state.simData.segment}</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <button onclick="showToast('Mở hộp thoại Sửa thông tin chiến dịch')" class="px-2.5 py-1 rounded-lg border border-mcBorder text-[10px] font-bold text-mcNavy cursor-pointer">Sửa thông tin</button>
+                </div>
+              </div>
+              <div class="flex gap-1 overflow-x-auto pb-1">
+                ${steps.map(st => {
+                  const active = state.simStep === st.n;
+                  const ok = st.key !== 'summary' && simBranchOk(st.key);
+                  return `
+                    <button onclick="simSetStep(${st.n})" class="px-2.5 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer ${active ? 'bg-mcNavy text-white' : ok ? 'bg-emerald-50 border border-emerald-200 text-emerald-700' : 'bg-white border border-mcBorder text-slate-600'}">${st.n}. ${st.label}${ok ? ' ✓' : ''}</button>
+                  `;
+                }).join('')}
+              </div>
+              <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-12'} gap-3">
+                <div class="${isMobile ? '' : 'col-span-8'} bg-slate-50/60 border border-mcBorder rounded-xl p-3.5 space-y-2.5">
+                  ${state.simStep < 5 ? `
+                    <div class="font-mono text-[10px] font-bold text-slate-400 uppercase">Bước ${state.simStep}/5 · ${g.en}</div>
+                    <label class="text-xs font-bold text-mcNavy block">${g.icon} Nhánh ${g.name} (${g.en})</label>
+                    <div class="text-[10px] text-slate-500 italic">${g.role}</div>
+                    <textarea rows="${isMobile ? 4 : 5}" oninput="simInput('${cur.key}', this)" placeholder="${g.placeholder}" class="w-full px-3 py-2 rounded-lg border ${state.simErrors[cur.key] ? 'border-rose-500 bg-rose-50/40' : 'border-mcBorder'} bg-white text-xs text-mcNavy leading-relaxed">${attr(curVal)}</textarea>
+                    ${state.simErrors[cur.key] ? `<div class="text-[11px] text-rose-600 font-semibold">${state.simErrors[cur.key]}</div>` : ''}
+                    <div class="flex justify-between gap-2 text-[10px] text-slate-500">
+                      <span>Nên viết 2–4 câu, bám sát phân khúc ${state.simData.segment}.</span>
+                      <span id="sim-count" class="font-semibold ${curLen >= 20 ? 'text-emerald-600 font-bold' : ''}">${curLen} ký tự · tối thiểu 20 ký tự</span>
+                    </div>
+                  ` : `
+                    <div class="font-mono text-[10px] font-bold text-slate-400 uppercase">Bước 5/5 · Tổng hợp</div>
+                    <div class="text-xs font-extrabold text-mcNavy">Bản kế hoạch 4P</div>
+                    <div class="text-[10px] text-slate-500 italic">Rà soát lại 4 nhánh trước khi hoàn thành chiến dịch. Nhấn “Sửa” ở từng nhánh để quay lại bước tương ứng.</div>
+                    ${P_KEYS.map((k, i) => {
+                      const gg = P_GUIDES[k];
+                      const ok = simBranchOk(k);
+                      const val = String(state.simData[k] || '').trim();
+                      return `
+                        <div class="bg-white border border-mcBorder rounded-lg p-2.5 space-y-1">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold text-mcNavy">${gg.icon} ${gg.name} <span class="text-slate-400 font-mono text-[9px] uppercase">${gg.en}</span></span>
+                            <div class="flex items-center gap-1.5">
+                              <span class="text-[9px] font-bold ${ok ? 'text-emerald-600' : 'text-amber-600'}">${ok ? '✓ Đủ nội dung' : 'Thiếu nội dung'}</span>
+                              <button onclick="simSetStep(${i + 1})" class="px-2 py-0.5 rounded bg-pink-50 border border-pink-200 text-[10px] font-bold text-mcNavy cursor-pointer">Sửa</button>
+                            </div>
+                          </div>
+                          <p class="text-[11px] ${val ? 'text-slate-700' : 'text-slate-400 italic'} leading-relaxed">${val || 'Chưa có nội dung — hãy quay lại bước này để điền.'}</p>
+                        </div>
+                      `;
+                    }).join('')}
+                    ${allOk ? '' : `<div class="rounded-lg bg-amber-50 border border-amber-200 p-2.5 text-[11px] text-amber-900">Còn <strong>${4 - P_KEYS.filter(k => simBranchOk(k)).length}</strong> nhánh chưa đủ nội dung (tối thiểu 20 ký tự). Hãy điền đủ 4 nhánh để có thể hoàn thành chiến dịch.</div>`}
+                  `}
+                  <div class="flex flex-wrap justify-between gap-2 pt-1 border-t border-slate-200">
+                    <div class="flex gap-1.5">
+                      <button onclick="simPrev()" ${state.simStep === 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border border-mcBorder bg-white text-[11px] font-bold ${state.simStep === 1 ? 'text-slate-300 cursor-not-allowed' : 'text-slate-600 cursor-pointer'}">← Bước trước</button>
+                      ${state.simStep < 5 ? `<button onclick="simSaveDraft()" class="px-2.5 py-1.5 rounded-lg bg-pink-50 border border-pink-200 text-[11px] font-bold text-mcNavy cursor-pointer">Lưu nháp</button>` : ''}
+                    </div>
+                    ${state.simStep < 5
+                      ? `<button onclick="simNext()" class="px-3 py-1.5 rounded-lg bg-mcNavy text-white text-[11px] font-bold cursor-pointer">${state.simStep < 4 ? 'Bước tiếp →' : 'Xem bản kế hoạch →'}</button>`
+                      : (allOk
+                          ? `<button onclick="simComplete()" class="px-3 py-1.5 rounded-lg bg-mcTeal text-white text-[11px] font-bold cursor-pointer">${running ? 'Chiến dịch đang chạy ✓' : 'Hoàn thành chiến dịch ✓'}</button>`
+                          : `<button disabled class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-400 text-[11px] font-bold cursor-not-allowed">Hoàn thành chiến dịch ✓</button>`)
+                    }
+                  </div>
+                </div>
+                <aside class="${isMobile ? '' : 'col-span-4'} bg-pink-50/60 border border-pink-200 rounded-xl p-3.5 space-y-1.5">
+                  ${state.simStep < 5
+                    ? `<div class="text-[10px] font-mono font-bold text-mcTeal uppercase">💡 Câu hỏi gợi ý · ${g.name}</div>
+                       <ul class="list-disc pl-4 text-[11px] text-slate-700 space-y-1">${g.prompts.map(q => `<li>${q}</li>`).join('')}</ul>
+                       <p class="text-[10px] text-slate-500 leading-relaxed pt-1">Tối thiểu 20 ký tự cho mỗi nhánh. Nên viết 2–4 câu, bám sát phân khúc ${state.simData.segment} của chiến dịch “Sổ tay học tập Nota”.</p>`
+                    : `<div class="text-[10px] font-mono font-bold text-mcTeal uppercase">💡 Trước khi hoàn thành</div>
+                       <ul class="text-[11px] text-slate-700 space-y-1">${P_KEYS.map(k => `<li>${simBranchOk(k) ? '✅' : '⬜'} ${P_GUIDES[k].name}: ${simBranchOk(k) ? 'đã đủ nội dung' : 'còn thiếu (tối thiểu 20 ký tự)'}</li>`).join('')}</ul>
+                       <p class="text-[10px] text-slate-500 pt-1 leading-relaxed">Chiến dịch <b>Sổ tay học tập Nota</b> nhắm phân khúc ${state.simData.segment} (18–24 tuổi, thu nhập dưới 5 triệu/tháng). Khi đủ 4 nhánh, nhấn hoàn thành để chuyển trạng thái sang <b>Đang chạy</b>.</p>`
+                  }
+                </aside>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 6. student-journey.html
+      if (screenId === 'student-journey') {
+        const stages = state.journeyStages;
+        const totalTouches = stages.reduce((a, st) => a + st.touches.length, 0);
+        const covered = stages.filter(st => st.touches.length).length;
+        const emotionCount = new Set(stages.flatMap(st => st.touches.map(t => t.emotion))).size;
+        const curIdx = state.journeyStage;
+        const curStage = stages[curIdx];
+        const f = state.journeyForm;
+        const err = state.journeyError;
+        return `
+          ${miniNav(isMobile, 'Sinh viên')}
+          <div class="p-4 space-y-3.5">
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcTeal">Customer Journey · Cách truyền đạt 2</span>
+              <h2 class="text-base font-extrabold text-mcNavy">Bản đồ hành trình khách hàng</h2>
+              <p class="text-[11px] text-slate-500 max-w-xl">Theo dõi khách hàng qua 5 giai đoạn. Với mỗi điểm chạm, ghi lại cảm xúc của khách hàng và nhiệm vụ marketing tương ứng.</p>
+            </div>
+            <div class="bg-white border border-mcBorder rounded-xl p-3 flex flex-wrap items-center gap-2">
+              <label class="text-xs font-bold text-mcNavy">🎯 Chọn chiến dịch</label>
+              <select class="px-2.5 py-1.5 rounded-lg border border-mcBorder bg-white text-xs font-semibold text-mcNavy"><option>📒 Sổ tay học tập Nota — Nota Studio</option></select>
+              <div class="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-600 font-semibold">
+                <span><b class="text-mcNavy">${totalTouches}</b> điểm chạm</span><span>·</span>
+                <span><b class="text-mcNavy">${covered}/5</b> giai đoạn có dữ liệu</span><span>·</span>
+                <span><b class="text-mcNavy">${emotionCount}</b> loại cảm xúc</span>
+              </div>
+              <button onclick="selectMockupScreen('student-campaign-sim')" class="ml-auto px-2.5 py-1 rounded-lg bg-pink-50 border border-pink-200 text-[10px] font-bold text-mcNavy cursor-pointer">← Studio 4P</button>
+            </div>
+            <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-5'} gap-2">
+              ${stages.map((st, i) => `
+                <div class="bg-white border rounded-xl ${curIdx === i ? 'border-mcNavy ring-2 ring-mcNavy/15' : 'border-mcBorder'}" style="border-top: 3px solid ${st.color};">
+                  <button onclick="journeySelectStage(${i})" class="w-full text-left px-2.5 py-2 flex items-center justify-between gap-1 cursor-pointer">
+                    <span class="text-[10px] font-extrabold text-mcNavy leading-tight">${i + 1}. ${st.icon} ${st.name}</span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 text-slate-600">${st.touches.length}</span>
+                  </button>
+                  <div class="px-2.5 pb-2.5 space-y-2">
+                    ${st.touches.length ? st.touches.map((t, ti) => `
+                      <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-2 space-y-1">
+                        <div class="flex items-start justify-between gap-1">
+                          <div class="text-[10px] font-bold text-mcNavy leading-snug">${t.touchpoint}</div>
+                          <div class="flex gap-0.5 shrink-0">
+                            <button onclick="journeyStartEdit(${i}, ${ti})" class="w-5 h-5 rounded border border-slate-200 bg-white text-[9px] cursor-pointer" title="Sửa điểm chạm">✎</button>
+                            <button onclick="journeyDelete(${i}, ${ti})" class="w-5 h-5 rounded border border-rose-200 bg-white text-rose-500 text-[9px] cursor-pointer" title="Xoá điểm chạm">✕</button>
+                          </div>
+                        </div>
+                        <span class="inline-block px-1.5 py-0.5 rounded-full bg-pink-50 text-mcTeal text-[9px] font-bold">${EMOJI[t.emotion] || '📍'} ${t.emotion}</span>
+                        <p class="text-[10px] text-slate-600 leading-snug"><b>Nhiệm vụ:</b> ${t.task}</p>
+                      </div>
+                    `).join('') : `<p class="text-[10px] text-slate-400 italic leading-snug">Chưa có điểm chạm nào. Hãy thêm trải nghiệm đầu tiên của khách hàng ở giai đoạn này.</p>`}
+                    <button onclick="journeyStartAdd(${i})" class="w-full px-2 py-1 rounded-lg border border-dashed border-pink-300 text-[10px] font-bold text-mcTeal hover:bg-pink-50 cursor-pointer">+ Thêm điểm chạm</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="bg-white border ${err ? 'border-rose-300' : 'border-mcBorder'} rounded-xl p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-extrabold text-mcNavy">${state.journeyEditing !== null ? '✎ Sửa điểm chạm' : '＋ Thêm điểm chạm'} — ${curStage.icon} ${curStage.name}</div>
+                <span class="text-[10px] text-slate-500">Trong app thật, biểu mẫu này nằm trong hộp thoại &lt;dialog&gt; (Esc để đóng)</span>
+              </div>
+              <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-3'} gap-2.5">
+                <div>
+                  <label class="text-[10px] font-bold text-slate-500 block mb-0.5">Điểm chạm *</label>
+                  <input type="text" value="${attr(f.touchpoint)}" oninput="journeyInput('touchpoint', this)" placeholder="vd: Fanpage Facebook, Cửa hàng gần trường…" class="w-full px-2.5 py-1.5 rounded-lg border border-mcBorder bg-white text-xs text-mcNavy" />
+                </div>
+                <div>
+                  <label class="text-[10px] font-bold text-slate-500 block mb-0.5">Cảm xúc của khách hàng *</label>
+                  <select onchange="journeyInput('emotion', this)" class="w-full px-2.5 py-1.5 rounded-lg border border-mcBorder bg-white text-xs text-mcNavy">
+                    ${EMOTIONS.map(em => `<option value="${em}" ${f.emotion === em ? 'selected' : ''}>${EMOJI[em]} ${em}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[10px] font-bold text-slate-500 block mb-0.5">Nhiệm vụ marketing *</label>
+                  <input type="text" value="${attr(f.task)}" oninput="journeyInput('task', this)" placeholder="vd: Chạy video ngắn giới thiệu sản phẩm…" class="w-full px-2.5 py-1.5 rounded-lg border border-mcBorder bg-white text-xs text-mcNavy" />
+                </div>
+              </div>
+              ${err ? `<div class="text-[11px] text-rose-600 font-semibold">${err}</div>` : ''}
+              <div class="flex flex-wrap gap-2">
+                <button onclick="journeySave(${curIdx})" class="px-3 py-1.5 rounded-lg bg-mcNavy text-white text-xs font-bold cursor-pointer">${state.journeyEditing !== null ? 'Lưu thay đổi' : 'Lưu điểm chạm'}</button>
+                ${state.journeyEditing !== null ? `<button onclick="journeySelectStage(${curIdx})" class="px-3 py-1.5 rounded-lg border border-mcBorder bg-white text-xs font-bold text-mcNavy cursor-pointer">Huỷ</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 7. student-segment.html
+      if (screenId === 'student-segment') {
+        const seg = SEGMENTS.find(x => x.id === state.selectedSegmentId) || SEGMENTS[0];
+        return `
+          ${miniNav(isMobile, 'Sinh viên')}
+          <div class="p-4 space-y-3.5">
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcTeal">Phân khúc khách hàng · Cách truyền đạt 4</span>
+              <h2 class="text-base font-extrabold text-mcNavy">Bản đồ phân khúc khách hàng</h2>
+              <p class="text-[11px] text-slate-500 max-w-xl">Mỗi bong bóng là một nhóm khách hàng với thị phần, độ tuổi và thu nhập riêng. Nhấn vào bong bóng (hoặc Tab + Enter) để xem chân dung chi tiết.</p>
+            </div>
+            <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-12'} gap-3 items-start">
+              <div class="${isMobile ? '' : 'col-span-7'} bg-white border border-mcBorder rounded-xl p-3 space-y-2">
+                <div class="text-xs font-extrabold text-mcNavy">🗺️ Bản đồ định vị phân khúc</div>
+                <p class="text-[10px] text-slate-500">Kích thước bong bóng = thị phần. Chọn một bong bóng để xem chân dung khách hàng.</p>
+                <svg viewBox="0 0 100 100" class="w-full h-60 bg-slate-50 rounded-lg border border-slate-200" role="group" aria-label="Bản đồ phân khúc khách hàng theo khả năng chi trả và phong cách sống">
+                  ${[28, 48, 68].map(v => `<line x1="8" y1="${v}" x2="92" y2="${v}" stroke="#E2E8F0" stroke-width="0.4"/><line x1="${v + 6}" y1="6" x2="${v + 6}" y2="88" stroke="#E2E8F0" stroke-width="0.4"/>`).join('')}
+                  <line x1="8" y1="6" x2="8" y2="88" stroke="#94A3B8" stroke-width="0.6"/>
+                  <line x1="8" y1="88" x2="94" y2="88" stroke="#94A3B8" stroke-width="0.6"/>
+                  <text x="3.6" y="47" text-anchor="middle" font-size="2.5" fill="#64748B" font-weight="700" transform="rotate(-90 3.6 47)">Khả năng chi trả ↑</text>
+                  <text x="51" y="96" text-anchor="middle" font-size="2.5" fill="#64748B" font-weight="700">Phong cách sống năng động →</text>
+                  ${SEGMENTS.map(sg => {
+                    const sel = sg.id === state.selectedSegmentId;
+                    const cx = 8 + sg.x * 84;
+                    const cy = 88 - sg.y * 80;
+                    const r = sg.share / 2.6;
+                    return `
+                      <g class="cursor-pointer" onclick="state.selectedSegmentId=${sg.id}; renderActiveMockup()">
+                        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${sg.color}" opacity="${sel ? 0.95 : 0.72}" stroke="${sel ? '#0F172A' : '#FFFFFF'}" stroke-width="${sel ? 1.1 : 0.5}"/>
+                        <text x="${cx.toFixed(1)}" y="${(cy - 0.5).toFixed(1)}" text-anchor="middle" font-size="2.5" fill="#FFFFFF" font-weight="800">${sg.short}</text>
+                        <text x="${cx.toFixed(1)}" y="${(cy + 2.5).toFixed(1)}" text-anchor="middle" font-size="2.5" fill="#FFFFFF" font-weight="700">${sg.share}%</text>
+                      </g>
+                    `;
+                  }).join('')}
+                </svg>
+                <div class="flex flex-wrap gap-1.5">
+                  ${SEGMENTS.map(sg => `
+                    <button onclick="state.selectedSegmentId=${sg.id}; renderActiveMockup()" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full ${sg.id === state.selectedSegmentId ? 'bg-pink-50 border border-pink-300 text-mcNavy' : 'bg-slate-50 border border-slate-200 text-slate-600'} text-[9px] font-semibold cursor-pointer">
+                      <span class="w-1.5 h-1.5 rounded-full" style="background:${sg.color};"></span>${sg.name} ${sg.share}%
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="${isMobile ? '' : 'col-span-5'} bg-white border border-mcBorder rounded-xl p-3.5 space-y-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0" style="background:${seg.color}22;">${seg.emoji}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-mcNavy">${seg.name}</div>
+                    <div class="text-[10px] text-slate-500">${seg.age} tuổi · ${seg.share}% thị phần</div>
+                  </div>
+                </div>
+                <p class="text-[11px] italic text-slate-600 border-l-2 pl-2 leading-snug" style="border-color:${seg.color};">“${seg.quote}”</p>
+                <div class="grid grid-cols-3 gap-1.5 text-center">
+                  <div class="rounded-lg bg-slate-50 border border-slate-200 p-1.5"><div class="text-[11px] font-extrabold text-mcNavy">${seg.age}</div><div class="text-[9px] text-slate-500">Độ tuổi</div></div>
+                  <div class="rounded-lg bg-slate-50 border border-slate-200 p-1.5"><div class="text-[11px] font-extrabold text-mcNavy">${seg.share}%</div><div class="text-[9px] text-slate-500">Thị phần</div></div>
+                  <div class="rounded-lg bg-slate-50 border border-slate-200 p-1.5 flex flex-col justify-center"><div class="text-[9px] font-extrabold text-mcNavy leading-tight">${seg.income}</div><div class="text-[9px] text-slate-500">Thu nhập</div></div>
+                </div>
+                <div class="space-y-1.5 text-[11px] text-slate-600 leading-relaxed">
+                  <p><span class="font-bold text-mcNavy">Nhu cầu chính:</span> ${seg.need}</p>
+                  <p><span class="font-bold text-mcNavy">Nỗi đau &amp; rào cản:</span> ${seg.pain}</p>
+                  <p><span class="font-bold text-mcNavy">Hành vi:</span> ${seg.behavior}</p>
+                  <p><span class="font-bold text-mcNavy">Kênh tiếp cận ưu tiên:</span> ${seg.channels}</p>
+                  <p><span class="font-bold text-mcNavy">Case study nhắm tới phân khúc này:</span> <span class="text-mcTeal font-semibold">${seg.cases}</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 8. student-exercise.html
+      if (screenId === 'student-exercise') {
+        const filters = [['all', 'Tất cả'], ['todo', 'Chưa làm'], ['pending', 'Đang chờ chấm'], ['graded', 'Đã chấm'], ['rejected', 'Bị từ chối']];
+        const listAll = EXERCISES.map(ex => ({ ex, meta: exStatusMeta(ex.id) }));
+        const filtered = state.exFilter === 'all' ? listAll : listAll.filter(it => it.meta.filter === state.exFilter);
+        const ex = exGet(state.exSelectedId) || EXERCISES[0];
+        const meta = exStatusMeta(ex.id);
+        const st = meta.filter;
+        const camp = CASE_STUDIES.find(c => c.id === ex.caseId);
+        const campSeg = SEGMENTS.find(sg => sg.id === camp.segmentId);
+        const brand = EX_BRAND[ex.caseId];
+        const ans = exAnswersOf(ex.id);
+        const errs = state.exErrors || {};
+        const hints = {
+          product: `Khách hàng mua gì? Danh mục, bao bì, lợi ích nổi bật của ${brand}?`,
+          price: `Mức giá, chiến lược giá và ưu đãi của ${brand}?`,
+          place: `Kênh bán và điểm tiếp cận khách hàng của ${brand}?`,
+          promotion: `Hoạt động quảng bá, xúc tiến và thông điệp của ${brand}?`
+        };
+        const answerViews = `
+          <div class="text-[11px] font-extrabold text-mcNavy pt-1">📝 Bài làm đã nộp</div>
+          <div class="space-y-1.5">
+            ${P_KEYS.map(k => {
+              const g = P_GUIDES[k];
+              return `<div class="rounded-lg border border-slate-200 p-2"><div class="text-[10px] font-bold text-mcNavy">${g.icon} ${g.name} <span class="text-slate-400 font-mono uppercase">${g.en}</span></div><p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">${ans[k] || '—'}</p></div>`;
+            }).join('')}
+          </div>`;
+        const formHTML = `
+          <form onsubmit="return false" class="space-y-2.5">
+            ${P_KEYS.map(k => {
+              const g = P_GUIDES[k];
+              const val = String(ans[k] || '');
+              const len = val.trim().length;
+              return `
+                <div class="rounded-lg border ${errs[k] ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200'} p-2.5 space-y-1" style="border-left: 3px solid ${g.color};">
+                  <div class="flex items-center gap-1.5"><span>${g.icon}</span><span class="text-[11px] font-extrabold text-mcNavy">${g.name}</span><span class="font-mono text-[9px] text-slate-400 uppercase">${g.en}</span></div>
+                  <p class="text-[10px] text-slate-500">${hints[k]}</p>
+                  <textarea id="ex-ans-${ex.id}-${k}" rows="${isMobile ? 3 : 2}" oninput="exInput(${ex.id}, '${k}', this)" placeholder="${g.placeholder}" class="w-full px-2.5 py-1.5 rounded-lg border border-mcBorder bg-white text-[11px] text-mcNavy leading-relaxed">${attr(val)}</textarea>
+                  ${errs[k] ? `<p class="text-[10px] text-rose-600 font-semibold">${errs[k]}</p>` : ''}
+                  <div class="flex justify-between gap-2 text-[10px] text-slate-500">
+                    <span>Nêu rõ quyết định marketing và lý do phù hợp với phân khúc mục tiêu.</span>
+                    <span id="ex-count-${ex.id}-${k}" class="${len >= 30 ? 'text-emerald-600 font-bold' : ''}">${len} ký tự · tối thiểu 30</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200">
+              <p class="text-[10px] text-slate-500 max-w-md">Mỗi nhánh cần tối thiểu 30 ký tự. Sau khi nộp, bài làm chuyển sang trạng thái Đang chờ chấm và bạn chưa thể sửa cho đến khi có kết quả.</p>
+              <button onclick="exSubmit(${ex.id})" class="px-3 py-1.5 rounded-lg bg-mcNavy text-white text-xs font-bold cursor-pointer">${st === 'rejected' ? 'Nộp lại bài ✓' : 'Nộp bài ✓'}</button>
+            </div>
+          </form>`;
+        const caseMix = camp.mix;
+        return `
+          ${miniNav(isMobile, 'Sinh viên')}
+          <div class="p-4 space-y-3.5">
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcTeal">Bài tập thực hành</span>
+              <h2 class="text-base font-extrabold text-mcNavy">Bài tập phân tích 4P</h2>
+              <p class="text-[11px] text-slate-500 max-w-xl">Chọn một bài tập, viết phân tích cho từng nhánh Sản phẩm → Giá → Phân phối → Truyền thông rồi nộp bài.</p>
+            </div>
+            <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-12'} gap-3 items-start">
+              <aside class="${isMobile ? '' : 'col-span-4'} bg-white border border-mcBorder rounded-xl p-3 space-y-2">
+                <div class="flex flex-wrap gap-1">
+                  ${filters.map(([key, label]) => {
+                    const count = key === 'all' ? listAll.length : listAll.filter(it => it.meta.filter === key).length;
+                    return `<button onclick="exSetFilter('${key}')" class="px-2 py-1 rounded-full text-[10px] font-bold cursor-pointer ${state.exFilter === key ? 'bg-mcNavy text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${label} (${count})</button>`;
+                  }).join('')}
+                </div>
+                <div class="flex items-center justify-between text-[10px] font-semibold text-slate-500">
+                  <span>Danh sách bài tập</span><span>Hiển thị ${filtered.length}/5</span>
+                </div>
+                <div class="space-y-1.5">
+                  ${filtered.length ? filtered.map(it => `
+                    <button onclick="exSelect(${it.ex.id})" class="w-full text-left rounded-lg border p-2 space-y-1 cursor-pointer ${it.ex.id === ex.id ? 'border-mcNavy bg-pink-50/50' : 'border-mcBorder bg-white hover:border-slate-300'}">
+                      <div class="text-[11px] font-bold text-mcNavy leading-snug">${it.ex.title}</div>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="px-1.5 py-0.5 rounded-full border text-[9px] font-bold ${it.meta.cls}">${it.meta.full}</span>
+                        <span class="text-[9px] text-slate-500">Hạn ${it.ex.due}</span>
+                      </div>
+                    </button>
+                  `).join('') : `<p class="text-[10px] text-slate-400 italic">Không có bài tập nào ở trạng thái này.</p>`}
+                </div>
+              </aside>
+              <div class="${isMobile ? '' : 'col-span-8'} bg-white border border-mcBorder rounded-xl p-3.5 space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${meta.cls}">${meta.full}</span>
+                </div>
+                <div>
+                  <h3 class="text-sm font-extrabold text-mcNavy">${ex.title}</h3>
+                  <div class="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-slate-500 mt-1">
+                    <span>📚 ${ex.topic}</span>
+                    <span>⏰ Hạn nộp: ${ex.due}</span>
+                    <span>🎯 Case study: ${camp.icon} ${camp.name}</span>
+                    <span>🧩 Phân khúc: ${campSeg.emoji} ${campSeg.name}</span>
+                    <span>🏆 Tối đa 10 điểm</span>
+                  </div>
+                </div>
+                <div class="rounded-lg bg-slate-50 border border-slate-200 p-2.5 text-[11px] text-slate-700 leading-relaxed">${ex.prompt}</div>
+                ${st === 'graded' ? `
+                  <div class="rounded-xl bg-gradient-to-r from-mcNavy via-mcOrange to-mcTeal text-white p-3 flex items-center gap-3">
+                    <div class="text-2xl font-extrabold">${fmt(ex.score)}<small class="text-xs font-semibold">/10</small></div>
+                    <div>
+                      <div class="text-xs font-extrabold">Bài làm đã được chấm · ${ex.gradedAt}</div>
+                      <p class="text-[10px] text-slate-100/90">Nộp lúc ${ex.submittedAt}. Xem điểm từng nhánh và nhận xét của giảng viên bên dưới.</p>
+                    </div>
+                  </div>
+                  <div class="rounded-xl border border-mcBorder p-3 space-y-2">
+                    <div class="text-xs font-extrabold text-mcNavy">Điểm từng nhánh 4P</div>
+                    ${P_KEYS.map(k => {
+                      const g = P_GUIDES[k];
+                      const val = ex.pScores[k];
+                      return `
+                        <div class="flex items-center gap-2 text-[11px]">
+                          <span class="w-24 font-semibold text-slate-700 shrink-0">${g.icon} ${g.name}</span>
+                          <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${val * 10}%;background:${g.color};"></div></div>
+                          <span class="w-8 text-right font-mono font-bold text-mcNavy">${fmt(val)}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                  <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-[11px] text-emerald-900 leading-relaxed"><b>Nhận xét của giảng viên</b><br>${ex.feedback}</div>
+                  ${answerViews}
+                  <details class="rounded-lg border border-slate-200 p-2 text-[11px] text-slate-600">
+                    <summary class="font-bold text-mcNavy cursor-pointer">📖 Đáp án tham khảo từ case study ${camp.name}</summary>
+                    <p class="italic mt-1">Đây là mô tả 4P gốc của case study, dùng để đối chiếu với bài làm — không phải đáp án duy nhất.</p>
+                    <div class="mt-1.5 space-y-1 leading-relaxed">${P_KEYS.map(k => `<p><b>${P_GUIDES[k].name}:</b> ${caseMix[k]}</p>`).join('')}</div>
+                  </details>
+                ` : ''}
+                ${st === 'pending' ? `
+                  <div class="rounded-xl bg-sky-50 border border-sky-200 p-3 text-[11px] text-sky-900 leading-relaxed">⏳ <b>Bài làm đã được nộp</b> lúc ${ex.submittedAt} và đang chờ giảng viên chấm. Bạn sẽ thấy điểm và nhận xét tại đây khi có kết quả.</div>
+                  ${answerViews}
+                ` : ''}
+                ${st === 'rejected' ? `
+                  <div class="rounded-xl bg-rose-50 border border-rose-200 p-3 text-[11px] text-rose-900 leading-relaxed">
+                    <p><b>Bài nộp trước chưa đạt yêu cầu.</b> ${ex.feedback}</p>
+                    <p class="mt-1">Hãy bổ sung theo nhận xét trên rồi nộp lại bên dưới.</p>
+                  </div>
+                  ${formHTML}
+                ` : ''}
+                ${st === 'todo' ? formHTML : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function renderActiveMockup() {
+      const s = SCREENS.find(x => x.id === state.activeScreenId);
+      document.getElementById('active-screen-badge').textContent = s.num;
+      document.getElementById('active-screen-title').textContent = s.title;
+      document.getElementById('active-screen-file').textContent = s.file;
+      document.getElementById('desktop-url-bar').textContent = `https://marcompass.tlu.edu.vn/${s.file}`;
+      document.getElementById('obs-note-body').textContent = s.note;
+
+      const dWrap = document.getElementById('desktop-frame-wrap');
+      const mWrap = document.getElementById('mobile-frame-wrap');
+      dWrap.classList.toggle('hidden', state.viewMode === 'mobile');
+      mWrap.classList.toggle('hidden', state.viewMode === 'desktop');
+
+      document.getElementById('desktop-screen-content').innerHTML = buildScreenHTML(s.id, false);
+      document.getElementById('mobile-screen-content').innerHTML = buildScreenHTML(s.id, true);
+    }
+
+    /* ================================================================
+       8. TAB 5: SLIDE OUTLINE + DOD CHECKLIST
+       ================================================================ */
+    function renderCanvaTab() {
+      document.getElementById('figma-link-code').textContent = FIGMA_LINK_TEMPLATE;
+
+      const slides = [
+        { n: 'Slide 01', t: 'Bìa: MarCompass — SV1 · Nhóm 13', d: 'Tên đề tài, nhóm thực hiện, 8 màn hình phụ trách' },
+        { n: 'Slide 02', t: 'Sơ đồ & Kiểm kê', d: 'Sitemap + User Flow A/B + bảng 8 màn hình' },
+        { n: 'Slide 03', t: 'Design System & Trạng thái', d: 'Bảng màu, chữ, Loading/Empty/Error, trạng thái nghiệp vụ' },
+        ...SCREENS.map((s, i) => ({
+          n: `Slide ${String(i + 4).padStart(2, '0')}`,
+          t: `${s.title}`,
+          d: `Desktop + Mobile + Lý do thiết kế (${s.file})`
+        }))
+      ];
+      document.getElementById('slide-outline-grid').innerHTML = slides.map(sl => `
+        <div class="aspect-video rounded-xl border border-mcBorder bg-gradient-to-br from-slate-50 to-white p-3.5 flex flex-col justify-between shadow-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-mcNavy text-white">${sl.n}</span>
+            <span class="font-mono text-[9px] text-slate-400">16:9</span>
+          </div>
+          <div>
+            <div class="text-xs font-extrabold text-mcNavy">${sl.t}</div>
+            <p class="text-[10px] text-slate-500 mt-0.5 leading-snug">${sl.d}</p>
+          </div>
+        </div>
+      `).join('');
+
+      renderDoD();
+    }
+
+    function renderDoD() {
+      const done = DOD_ITEMS.filter((_, i) => state.dodChecked[i]).length;
+      document.getElementById('dod-counter').textContent = `${done} / ${DOD_ITEMS.length} hoàn thành`;
+      document.getElementById('dod-list').innerHTML = DOD_ITEMS.map((item, i) => `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl border ${state.dodChecked[i] ? 'bg-pink-50/60 border-pink-200' : 'bg-slate-50/60 border-mcBorder'} cursor-pointer transition">
+          <input type="checkbox" class="mt-0.5 accent-mcTeal" ${state.dodChecked[i] ? 'checked' : ''} onchange="state.dodChecked[${i}]=this.checked; renderDoD()" />
+          <span class="text-xs font-medium ${state.dodChecked[i] ? 'line-through text-slate-500' : 'text-mcNavy'}">${item}</span>
+        </label>
+      `).join('');
+    }
+
+    /* ================================================================
+       9. KHỞI TẠO SỰ KIỆN
+       ================================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Tab click handlers
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Inventory filter handlers
+      document.querySelectorAll('.inv-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.invFilter = btn.dataset.filter;
+          document.querySelectorAll('.inv-filter-btn').forEach(b => {
+            const on = b.dataset.filter === state.invFilter;
+            b.className = on
+              ? 'inv-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-mcNavy text-white cursor-pointer'
+              : 'inv-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 cursor-pointer';
+          });
+          renderInventory();
+        });
+      });
+
+      // View mode switcher (Song song / Desktop / Mobile)
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.viewMode = btn.dataset.view;
+          document.querySelectorAll('.view-btn').forEach(b => {
+            const on = b.dataset.view === state.viewMode;
+            b.className = on
+              ? 'view-btn px-2.5 py-1 rounded-lg bg-white text-mcNavy shadow-sm cursor-pointer'
+              : 'view-btn px-2.5 py-1 rounded-lg text-slate-600 cursor-pointer';
+          });
+          renderActiveMockup();
+        });
+      });
+
+      // Render tất cả module
+      renderInventory();
+      renderColorSwatches();
+      renderWireframes();
+      renderMockupSidebar();
+      renderActiveMockup();
+      renderCanvaTab();
+
+      // Mặc định mở Tab 01
+      switchTab('tab-overview');
+    });
+  </script>
+</body>
+</html>

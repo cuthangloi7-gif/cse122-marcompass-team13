@@ -106,7 +106,8 @@ Sau khi đăng nhập, `js/main.js` tự đưa người dùng về trang chủ c
 │                                  # team-defect-report, trello-board.csv, ai-usage-report,
 │                                  # sv2-*, sv3-*, mockup-outline*
 └── design/
-    ├── figma-link.txt             # Link Figma/Canva + video demo — SV1 cập nhật
+    ├── figma-link.txt             # Link Figma/Canva + video demo + tên 8 file OBS — SV1 cập nhật
+    ├── mockup-board.html          # Bảng thiết kế Canva/Figma tương tác, đồng bộ theo app thật (SV1) — xuất PDF để đưa vào Canva
     ├── mockup-outline.md          # Đề cương bố cục 9 màn hình của SV1
     ├── mockup-outline-sv3.md      # Đề cương bố cục khu quản trị của SV3
     ├── mockups/                   # 23 ảnh mockup PNG (sơ đồ, desktop 1440, mobile 375, thành phần)
@@ -196,9 +197,10 @@ Chi tiết chức năng và dữ liệu của từng màn hình xem tại [docs/
 - [docs/sv2-README.md](docs/sv2-README.md) · [docs/sv3-README.md](docs/sv3-README.md) — thuyết minh riêng của từng khu vực.
 - [docs/sv3-obs-video-outline.md](docs/sv3-obs-video-outline.md) — kịch bản video OBS theo 7 yếu tố bắt buộc của đề bài.
 - [design/mockup-outline.md](design/mockup-outline.md) · [design/mockup-outline-sv3.md](design/mockup-outline-sv3.md) — đề cương bố cục, màu sắc, chữ và trạng thái cho từng frame mockup.
+- [design/mockup-board.html](design/mockup-board.html) — bảng thiết kế Canva/Figma tương tác của SV1, đồng bộ màu/nội dung theo app thật: tab Tổng quan (8 màn hình), Hệ thống (16 màu, chữ, nút, trạng thái), Wireframe, Mockup (desktop + mobile, bật Loading/Empty/Error) và Canva (mẫu link Figma); mở bằng Chrome bấm "In / Xuất PDF" để đưa slide vào Canva.
 - [design/mockups/](design/mockups/) — bộ 23 ảnh mockup PNG xuất sẵn từ giao diện (sơ đồ luồng, 9 màn desktop 1440px + 6 dialog, 5 màn mobile 375px, bảng thành phần) — kéo thả vào Figma/Canva.
 - [design/screenshots/](design/screenshots/) — ảnh chụp giao diện thật của khu quản trị, khu tài khoản và chế độ tối trên màn hình của SV1.
-- [design/figma-link.txt](design/figma-link.txt) — nơi cập nhật link Figma/Canva và video demo.
+- [design/figma-link.txt](design/figma-link.txt) — nơi cập nhật link Figma/Canva, video demo và tên 8 file video OBS (`SV1-01-index.mp4` … `SV1-08-student-exercise.mp4`).
 
 ## 9. Việc còn lại của nhóm
 
@@ -210,7 +212,8 @@ Chi tiết chức năng và dữ liệu của từng màn hình xem tại [docs/
 
 **SV1**
 
-- Kéo 23 ảnh trong `design/mockups/` vào file Figma/Canva (theo bảng trong `design/figma-link.txt`), lấy link và điền vào `design/figma-link.txt`.
+- File Canva của SV1 đã có link trong `design/figma-link.txt`; cập nhật thêm ảnh/PDF nếu bảng thiết kế thay đổi.
+- Quay 8 video demo (OBS) theo tên file trong `design/figma-link.txt`, upload và dán link vào `design/figma-link.txt`.
 - Rà responsive toàn dự án sau khi khu giảng viên đã nạp `css/style.css`.
 
 **SV2**

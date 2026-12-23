@@ -15,6 +15,7 @@ Ngày cập nhật: 22/12/2026 · Người thực hiện: Nguyễn Nam Khánh (S
 4. "Bootstrap 6 CDN và CSS thuần để làm gì?"
 5. "Làm và push nhiệm vụ của tôi lên repo trên GitHub tôi mới tham gia."
 6. "Hãy soạn cho tôi" (đề cương mockup) và "làm hộ tôi" (nhờ AI xuất sẵn bộ ảnh mockup từ giao diện đã làm để đưa vào Figma).
+7. "Kết hợp: đồng bộ file theo app thật" (nhờ AI sửa bảng thiết kế HTML mẫu `design/mockup-board.html` cho khớp màu, dữ liệu và chức năng của app).
 
 ## 3. Phần AI sinh và phần sinh viên tự chỉnh
 
@@ -25,6 +26,7 @@ Ngày cập nhật: 22/12/2026 · Người thực hiện: Nguyễn Nam Khánh (S
 | HTML/CSS/JS 8 màn hình khách + sinh viên, đăng nhập, mock API | AI sinh mã, sinh viên rà soát và duyệt kết quả | Kiến trúc và yêu cầu chức năng do sinh viên quyết định từ đề bài |
 | Tài liệu (`README.md`, `docs/screen-list.md`) | AI soạn thảo | Sinh viên kiểm tra lại trước khi nộp |
 | Ảnh mockup (`design/mockups/`, 23 PNG) | AI viết script chụp màn hình giao diện bằng Chrome headless và vẽ 2 bảng sơ đồ luồng + thành phần | Không dùng AI tạo ảnh; sinh viên đưa ảnh vào file Figma/Canva, lấy link và tự quay video OBS |
+| Bảng thiết kế tương tác (`design/mockup-board.html`) | Khung HTML mẫu do sinh viên cung cấp; AI đồng bộ bảng màu 16 token, chữ, dữ liệu mẫu (6 case study, 5 phân khúc, 5 bài tập), trạng thái Loading/Empty/Error theo đúng app hiện có, bỏ các mục không có trong app (AI-1/AI-3, trắc nghiệm, đường cong cảm xúc, menu đáy), và viết script kiểm thử Chrome headless | Chỉ là công cụ trình bày để xuất PDF/đối chiếu khi dựng slide Canva; sinh viên tự kiểm tra nội dung, tự tạo link Figma/Canva và quay video OBS |
 | File Figma/Canva, link thiết kế, video demo OBS | Không dùng AI | Sinh viên tự thực hiện |
 
 Phần sinh viên tự điều chỉnh sau khi chạy thử: chọn lại màu/nút trong header do xung đột lớp CSS của Bootstrap 6 với CSS tự viết, chỉnh font hiển thị emoji, sắp xếp lại nhãn bong bóng bị chồng ở bản đồ phân khúc, sửa bố cục nút tài khoản demo trên màn hình 375px.
@@ -42,6 +44,7 @@ Phần sinh viên tự điều chỉnh sau khi chạy thử: chọn lại màu/n
   - 90 kiểm tra ở kích thước desktop 1280×900 (luồng đăng nhập, lọc/tìm kiếm, tạo–sửa–xoá dữ liệu, validate form, nộp bài, chặn truy cập khi chưa đăng nhập, không có lỗi console).
   - 20 kiểm tra ở kích thước di động 375×812 (không tràn ngang, menu mobile, hộp thoại vừa màn hình, không lỗi runtime).
 - Sinh viên tự mở từng màn hình, thao tác lại các luồng chính và đối chiếu với yêu cầu trong đề trước khi tạo Pull Request.
+- Riêng bảng thiết kế `design/mockup-board.html`: chạy 57 kiểm tra tự động bằng Chrome headless (đủ 8 màn hình ở cả desktop lẫn mobile, không tràn ngang, không lỗi runtime; thao tác thử lật thẻ/lọc case study, đổi chiến dịch xem trước, từng bước Studio 4P + validate, thêm/sửa/xoá điểm chạm Journey, chọn bong bóng phân khúc, nộp bài/làm lại Bài tập, 3 trạng thái Loading/Empty/Error) — đạt 57/57.
 - Pull Request được gửi để thành viên khác trong nhóm review trước khi merge vào `dev`.
 
 ## 6. Điều học được

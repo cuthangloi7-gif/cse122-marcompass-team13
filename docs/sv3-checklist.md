@@ -17,7 +17,7 @@
 | Accessibility cơ bản | ✅ | `aria-live="polite"`, tiêu đề panel, icon có `aria-hidden` |
 | Mockup Figma/Canva | ⬜ | **Cần làm** — cập nhật link vào `design/figma-link.txt` |
 | Video OBS `SV3-01-admin-dashboard.mp4` | ⬜ | **Cần làm** — đủ 7 yếu tố bắt buộc |
-| PR được review và merge vào `dev` | ⬜ | Mở PR sau khi push nhánh |
+| PR được review và merge vào `dev` | 🟡 | Nhánh SV3 không mở PR riêng vì công việc đã nằm trên `dev` qua các commit tích hợp; bù lại review chéo của SV3 cho PR #4 (SV2) và PR #5 (SV1) được ghi đầy đủ trong message của merge commit `bd9ee71` và `7e5821b`, cả hai PR đã **Merged** ngày 23/12 |
 
 ### `admin-user.html` — Quản lý người dùng
 
@@ -68,7 +68,7 @@
 | Cập nhật `docs/screen-list.md` | ✅ | Thêm mục 4 với 5 màn hình và bảng tích hợp |
 | Khai báo sử dụng AI | ✅ | `docs/sv3-ai-usage-report.md` |
 | Rà soát responsive 375–1440px trên cả 5 màn hình | ✅ | Chụp ảnh thật ở 1440px và 390px (`design/screenshots/`). Đã sửa 2 lỗi phát hiện qua ảnh: cột biểu đồ không hiển thị (`display: block`) và `visually-hidden` làm tràn trang — sau khi sửa đo `scrollWidth = 375` tại viewport 390px, bảng cuộn ngang trong wrapper của nó |
-| Đảm nhiệm phát hành `dev` → `main` | ⬜ | Sau khi cả 3 nhánh SV được merge |
+| Đảm nhiệm phát hành `dev` → `main` | ✅ | Merge `dev` → `main` ngày 23/12 ngay sau khi PR #4 và #5 merge; đóng gói lại `dist/` và phát hành lại link demo công khai cùng ngày |
 
 ## 3. Theo trọng số chấm điểm
 

@@ -23,11 +23,59 @@ const questionsFor = (brand) => [
 
 export const SEED = {
   users: [
-    { id: 1, name: "Nguyễn Nam Khánh", role: "student", email: "khanh.nam@e.tlu.edu.vn", password: "123456", studentCode: "2551271167", className: "67CNTT1" },
-    { id: 2, name: "Trần Thị Bình", role: "student", email: "binh.tran@e.tlu.edu.vn", password: "123456", studentCode: "2551272002", className: "67CNTT1" },
-    { id: 3, name: "Lê Hoàng Cường", role: "student", email: "cuong.le@e.tlu.edu.vn", password: "123456", studentCode: "2551272003", className: "67CNTT2" },
-    { id: 4, name: "TS. Phạm Minh Dũng", role: "teacher", email: "dung.pham@e.tlu.edu.vn", password: "123456", title: "Giảng viên" },
-    { id: 5, name: "Quản trị viên", role: "admin", email: "admin@e.tlu.edu.vn", password: "123456", title: "Quản trị hệ thống" }
+    {
+      id: 1,
+      name: "Nguyễn Nam Khánh",
+      role: "student",
+      email: "khanh.nam@e.tlu.edu.vn",
+      password: "123456",
+      studentCode: "2551271167",
+      className: "67CNTT1",
+      status: "active",
+      createdAt: "2026-09-01T08:00:00.000Z"
+    },
+    {
+      id: 2,
+      name: "Trần Thị Bình",
+      role: "student",
+      email: "binh.tran@e.tlu.edu.vn",
+      password: "123456",
+      studentCode: "2551272002",
+      className: "67CNTT1",
+      status: "active",
+      createdAt: "2026-09-01T08:00:00.000Z"
+    },
+    {
+      id: 3,
+      name: "Lê Hoàng Cường",
+      role: "student",
+      email: "cuong.le@e.tlu.edu.vn",
+      password: "123456",
+      studentCode: "2551272003",
+      className: "67CNTT2",
+      status: "active",
+      createdAt: "2026-09-02T08:00:00.000Z"
+    },
+    {
+      id: 4,
+      name: "TS. Phạm Minh Dũng",
+      role: "teacher",
+      email: "dung.pham@e.tlu.edu.vn",
+      password: "123456",
+      title: "Giảng viên",
+      status: "active",
+      createdAt: "2026-08-20T08:00:00.000Z"
+    },
+    {
+      id: 5,
+      name: "Quản trị viên",
+      role: "admin",
+      email: "admin@e.tlu.edu.vn",
+      password: "123456",
+      title: "Quản trị hệ thống",
+      status: "active",
+      createdAt: "2026-08-15T08:00:00.000Z"
+    }
   ],
 
   courses: [
@@ -39,7 +87,9 @@ export const SEED = {
         "Học phần giới thiệu tư duy marketing hiện đại: phân tích môi trường, phân khúc – định vị, chiến lược 4P và hành trình khách hàng.",
       lecturerId: 4,
       credits: 3,
-      semester: "Học kỳ 1 - 2026-2027"
+      semester: "Học kỳ 1 - 2026-2027",
+      status: "active",
+      createdAt: "2026-08-25T08:00:00.000Z"
     }
   ],
 
@@ -50,8 +100,12 @@ export const SEED = {
       order: 1,
       title: "Chương 1: Tổng quan Marketing",
       summary: "Khái niệm, vai trò của marketing và quy trình marketing hiện đại: từ nghiên cứu thị trường đến tạo giá trị cho khách hàng.",
+      example: "Vinamilk định vị sữa tươi sạch 100% đáp ứng nhu cầu dinh dưỡng hằng ngày của gia đình Việt.",
       lessons: 5,
-      icon: "🧭"
+      durationMinutes: 45,
+      icon: "🧭",
+      status: "published",
+      updatedAt: "2026-09-05T08:00:00.000Z"
     },
     {
       id: 2,
@@ -59,8 +113,12 @@ export const SEED = {
       order: 2,
       title: "Chương 2: Phân khúc & Định vị (STP)",
       summary: "Chia thị trường thành các phân khúc, lựa chọn phân khúc mục tiêu và định vị thương hiệu trong tâm trí khách hàng.",
+      example: "Highlands Coffee nhắm đến sinh viên và dân văn phòng thành thị muốn không gian làm việc thoải mái.",
       lessons: 6,
-      icon: "🎯"
+      durationMinutes: 60,
+      icon: "🎯",
+      status: "published",
+      updatedAt: "2026-09-10T08:00:00.000Z"
     },
     {
       id: 3,
@@ -68,8 +126,12 @@ export const SEED = {
       order: 3,
       title: "Chương 3: Chiến lược 4P",
       summary: "Phối thức marketing: Sản phẩm (Product), Giá (Price), Phân phối (Place) và Truyền thông (Promotion).",
+      example: "Ecom Coffee kết hợp cà phê hạt rang xay (Product), giá sinh viên (Price), bán tại trường & online (Place) và voucher mạng xã hội (Promotion).",
       lessons: 8,
-      icon: "🧩"
+      durationMinutes: 90,
+      icon: "🧩",
+      status: "published",
+      updatedAt: "2026-09-15T08:00:00.000Z"
     },
     {
       id: 4,
@@ -77,8 +139,12 @@ export const SEED = {
       order: 4,
       title: "Chương 4: Customer Journey & Đo lường",
       summary: "Hành trình khách hàng qua 5 giai đoạn, điểm chạm cảm xúc và các chỉ số đo lường hiệu quả marketing.",
+      example: "Shopee tối ưu hành trình từ quảng cáo flash sale đến trải nghiệm freeship và nhắc mua lại qua app.",
       lessons: 5,
-      icon: "🗺️"
+      durationMinutes: 55,
+      icon: "🗺️",
+      status: "published",
+      updatedAt: "2026-09-20T08:00:00.000Z"
     },
     {
       id: 5,
@@ -86,8 +152,12 @@ export const SEED = {
       order: 5,
       title: "Chương 5: Thương hiệu & Truyền thông tích hợp",
       summary: "Xây dựng thương hiệu và phối hợp các kênh truyền thông (IMC) để tạo trải nghiệm nhất quán cho khách hàng.",
+      example: "Coolmate đồng bộ thông điệp thương hiệu trên website D2C, sàn TMĐT và chuỗi video ngắn TikTok.",
       lessons: 4,
-      icon: "📣"
+      durationMinutes: 50,
+      icon: "📣",
+      status: "published",
+      updatedAt: "2026-09-25T08:00:00.000Z"
     }
   ],
 
@@ -183,6 +253,7 @@ export const SEED = {
       icon: "☕",
       color: "amber",
       segmentId: 1,
+      budget: 50000000,
       status: "running",
       isPublic: true,
       createdBy: 4,
@@ -198,6 +269,7 @@ export const SEED = {
       icon: "🌿",
       color: "emerald",
       segmentId: 2,
+      budget: 80000000,
       status: "running",
       isPublic: true,
       createdBy: 4,
@@ -213,6 +285,7 @@ export const SEED = {
       icon: "👟",
       color: "indigo",
       segmentId: 5,
+      budget: 250000000,
       status: "running",
       isPublic: true,
       createdBy: 4,
@@ -228,6 +301,7 @@ export const SEED = {
       icon: "🎧",
       color: "violet",
       segmentId: 1,
+      budget: 180000000,
       status: "completed",
       isPublic: true,
       createdBy: 4,
@@ -243,6 +317,7 @@ export const SEED = {
       icon: "🌸",
       color: "rose",
       segmentId: 4,
+      budget: 120000000,
       status: "completed",
       isPublic: true,
       createdBy: 4,
@@ -258,6 +333,7 @@ export const SEED = {
       icon: "🌾",
       color: "orange",
       segmentId: 4,
+      budget: 150000000,
       status: "completed",
       isPublic: true,
       createdBy: 4,
@@ -273,6 +349,7 @@ export const SEED = {
       icon: "📒",
       color: "sky",
       segmentId: 1,
+      budget: 20000000,
       status: "draft",
       isPublic: false,
       createdBy: 1,
@@ -289,7 +366,7 @@ export const SEED = {
       product:
         "Cà phê hạt Arabica – Robusta rang xay nguyên chất, đóng gói túi giấy kraft 250g và 500g, có lựa chọn hạt xay sẵn theo phong cách pha (phin, máy, cold brew).",
       price:
-        "Giá lẻ 85.000đ/250g và 160.000đ/500g; combo 2 túi 150.000đ; sinh viên giảm 10% khi đưa thẻ sinh viên.",
+        "Giá lẻ 85.000đ/250g và 160.000đ/500g; combo 2 túi 250g 150.000đ; sinh viên giảm 10% khi đưa thẻ sinh viên.",
       place:
         "Cửa hàng tại khuôn viên trường, kênh online (website, Shopee, Facebook/Zalo) và phối hợp với 3 quán cà phê trong khu vực.",
       promotion:
@@ -360,8 +437,7 @@ export const SEED = {
       campaignId: 7,
       product:
         "Sổ tay học tập bìa cứng 200 trang giấy kraft, kèm sticker đánh dấu và lịch học tuần.",
-      price:
-        "79.000đ/cuốn; combo 2 cuốn 140.000đ.",
+      price: "79.000đ/cuốn; combo 2 cuốn 140.000đ.",
       place: "",
       promotion: ""
     }
@@ -369,40 +445,40 @@ export const SEED = {
 
   journeys: [
     { id: 1, campaignId: 1, stage: "Nhận biết", touchpoint: "Fanpage Facebook & TikTok Ecom Coffee", emotion: "Tò mò", marketingTask: "Đăng video rang cà phê và câu chuyện hạt cà phê Việt.", order: 1 },
-    { id: 2, campaignId: 1, stage: "Cân nhắc", touchpoint: "Website và bài review trong group sinh viên", emotion: "Phân vân", marketingTask: "Cung cấp bảng so sánh hạt Arabica – Robusta và ưu đãi dùng thử.", order: 1 },
-    { id: 3, campaignId: 1, stage: "Mua", touchpoint: "Gian hàng trong khuôn viên trường & Shopee", emotion: "Hào hứng", marketingTask: "Ưu đãi sinh viên 10%, tư vấn chọn hạt xay tại quầy.", order: 1 },
-    { id: 4, campaignId: 1, stage: "Dùng", touchpoint: "Bao bì có hướng dẫn pha phin/máy", emotion: "Hài lòng", marketingTask: "Gửi tin nhắn hướng dẫn pha kèm video ngắn sau khi mua.", order: 1 },
-    { id: 5, campaignId: 1, stage: "Trung thành", touchpoint: "Nhóm Zalo 'Cộng đồng yêu cà phê Ecom'", emotion: "Trung thành", marketingTask: "Thẻ tích điểm, thông báo hạt mới và mời workshop pha chế.", order: 1 },
+    { id: 2, campaignId: 1, stage: "Cân nhắc", touchpoint: "Website và bài review trong group sinh viên", emotion: "Phân vân", marketingTask: "Cung cấp bảng so sánh hạt Arabica – Robusta và ưu đãi dùng thử.", order: 2 },
+    { id: 3, campaignId: 1, stage: "Mua", touchpoint: "Gian hàng trong khuôn viên trường & Shopee", emotion: "Hào hứng", marketingTask: "Ưu đãi sinh viên 10%, tư vấn chọn hạt xay tại quầy.", order: 3 },
+    { id: 4, campaignId: 1, stage: "Dùng", touchpoint: "Bao bì có hướng dẫn pha phin/máy", emotion: "Hài lòng", marketingTask: "Gửi tin nhắn hướng dẫn pha kèm video ngắn sau khi mua.", order: 4 },
+    { id: 5, campaignId: 1, stage: "Trung thành", touchpoint: "Nhóm Zalo 'Cộng đồng yêu cà phê Ecom'", emotion: "Trung thành", marketingTask: "Thẻ tích điểm, thông báo hạt mới và mời workshop pha chế.", order: 5 },
 
     { id: 6, campaignId: 2, stage: "Nhận biết", touchpoint: "Video TikTok 'Trà lài ủ lạnh'", emotion: "Tò mò", marketingTask: "Hợp tác KOL học đường review đồ uống mùa hè.", order: 1 },
-    { id: 7, campaignId: 2, stage: "Cân nhắc", touchpoint: "Fanpage và menu online", emotion: "Hào hứng", marketingTask: "Bảng vị trà dễ chọn và combo 2 ly tiết kiệm.", order: 1 },
-    { id: 8, campaignId: 2, stage: "Mua", touchpoint: "Cửa hàng gần trường & ứng dụng giao hàng", emotion: "Phân vân", marketingTask: "Đặt nhóm trước 15 phút, mã giảm 20% cho đơn đầu.", order: 1 },
-    { id: 9, campaignId: 2, stage: "Dùng", touchpoint: "Ly giấy có mã QR tích điểm", emotion: "Hài lòng", marketingTask: "Hướng dẫn tích điểm và giới thiệu bạn bè nhận thêm topping.", order: 1 },
-    { id: 10, campaignId: 2, stage: "Trung thành", touchpoint: "Nhóm Zalo nhận ưu đãi thành viên", emotion: "Trung thành", marketingTask: "Mua 5 tặng 1, mời thử vị trà mới sớm hơn.", order: 1 },
+    { id: 7, campaignId: 2, stage: "Cân nhắc", touchpoint: "Fanpage và menu online", emotion: "Hào hứng", marketingTask: "Bảng vị trà dễ chọn và combo 2 ly tiết kiệm.", order: 2 },
+    { id: 8, campaignId: 2, stage: "Mua", touchpoint: "Cửa hàng gần trường & ứng dụng giao hàng", emotion: "Phân vân", marketingTask: "Đặt nhóm trước 15 phút, mã giảm 20% cho đơn đầu.", order: 3 },
+    { id: 9, campaignId: 2, stage: "Dùng", touchpoint: "Ly giấy có mã QR tích điểm", emotion: "Hài lòng", marketingTask: "Hướng dẫn tích điểm và giới thiệu bạn bè nhận thêm topping.", order: 4 },
+    { id: 10, campaignId: 2, stage: "Trung thành", touchpoint: "Nhóm Zalo nhận ưu đãi thành viên", emotion: "Trung thành", marketingTask: "Mua 5 tặng 1, mời thử vị trà mới sớm hơn.", order: 5 },
 
     { id: 11, campaignId: 3, stage: "Nhận biết", touchpoint: "TikTok và giải chạy sinh viên", emotion: "Hào hứng", marketingTask: "Tài trợ giải chạy và video thử thách 'Chạy 30 ngày đổi dáng'.", order: 1 },
-    { id: 12, campaignId: 3, stage: "Cân nhắc", touchpoint: "Website so sánh đệm giày & review", emotion: "Phân vân", marketingTask: "Tổ chức buổi chạy thử miễn phí tại công viên cuối tuần.", order: 1 },
-    { id: 13, campaignId: 3, stage: "Mua", touchpoint: "Website, sàn TMĐT và phòng thử giày", emotion: "Hào hứng", marketingTask: "Ưu đãi 100 đơn đầu và trả góp 0%.", order: 1 },
-    { id: 14, campaignId: 3, stage: "Dùng", touchpoint: "Hộp giày kèm tất & lịch chạy", emotion: "Hài lòng", marketingTask: "Hướng dẫn bảo quản, mời vào cộng đồng Strava VeloRun.", order: 1 },
-    { id: 15, campaignId: 3, stage: "Trung thành", touchpoint: "CLB chạy VeloRun hàng tuần", emotion: "Trung thành", marketingTask: "Thử thách nâng cấp giày, quà cho thành viên chạy đủ 100km.", order: 1 },
+    { id: 12, campaignId: 3, stage: "Cân nhắc", touchpoint: "Website so sánh đệm giày & review", emotion: "Phân vân", marketingTask: "Tổ chức buổi chạy thử miễn phí tại công viên cuối tuần.", order: 2 },
+    { id: 13, campaignId: 3, stage: "Mua", touchpoint: "Website, sàn TMĐT và phòng thử giày", emotion: "Hào hứng", marketingTask: "Ưu đãi 100 đơn đầu và trả góp 0%.", order: 3 },
+    { id: 14, campaignId: 3, stage: "Dùng", touchpoint: "Hộp giày kèm tất & lịch chạy", emotion: "Hài lòng", marketingTask: "Hướng dẫn bảo quản, mời vào cộng đồng Strava VeloRun.", order: 4 },
+    { id: 15, campaignId: 3, stage: "Trung thành", touchpoint: "CLB chạy VeloRun hàng tuần", emotion: "Trung thành", marketingTask: "Thử thách nâng cấp giày, quà cho thành viên chạy đủ 100km.", order: 5 },
 
     { id: 16, campaignId: 4, stage: "Nhận biết", touchpoint: "Quảng cáo TikTok '30 ngày nói tiếng Anh'", emotion: "Tò mò", marketingTask: "Tổ chức cuộc thi thử thách nói tiếng Anh 30 ngày.", order: 1 },
-    { id: 17, campaignId: 4, stage: "Cân nhắc", touchpoint: "App Store/Google Play và lớp học thử", emotion: "Phân vân", marketingTask: "Dùng thử 7 ngày Premium, mã giới thiệu tặng 1 tháng.", order: 1 },
-    { id: 18, campaignId: 4, stage: "Mua", touchpoint: "Trang thanh toán trong ứng dụng", emotion: "Hào hứng", marketingTask: "Gói năm 799.000đ, ưu đãi nhóm cho câu lạc bộ.", order: 1 },
-    { id: 19, campaignId: 4, stage: "Dùng", touchpoint: "Thông báo nhắc học hằng ngày", emotion: "Hài lòng", marketingTask: "Lộ trình cá nhân hóa và thử thách mỗi tuần.", order: 1 },
-    { id: 20, campaignId: 4, stage: "Trung thành", touchpoint: "Cộng đồng học viên trên Discord/Facebook", emotion: "Trung thành", marketingTask: "Kèm cặp gia hạn gói và mời bạn bè nhận quà.", order: 1 },
+    { id: 17, campaignId: 4, stage: "Cân nhắc", touchpoint: "App Store/Google Play và lớp học thử", emotion: "Phân vân", marketingTask: "Dùng thử 7 ngày Premium, mã giới thiệu tặng 1 tháng.", order: 2 },
+    { id: 18, campaignId: 4, stage: "Mua", touchpoint: "Trang thanh toán trong ứng dụng", emotion: "Hào hứng", marketingTask: "Gói năm 799.000đ, ưu đãi nhóm cho câu lạc bộ.", order: 3 },
+    { id: 19, campaignId: 4, stage: "Dùng", touchpoint: "Thông báo nhắc học hằng ngày", emotion: "Hài lòng", marketingTask: "Lộ trình cá nhân hóa và thử thách mỗi tuần.", order: 4 },
+    { id: 20, campaignId: 4, stage: "Trung thành", touchpoint: "Cộng đồng học viên trên Discord/Facebook", emotion: "Trung thành", marketingTask: "Kèm cặp gia hạn gói và mời bạn bè nhận quà.", order: 5 },
 
     { id: 21, campaignId: 5, stage: "Nhận biết", touchpoint: "Livestream 'Làn da thuần chay'", emotion: "Tò mò", marketingTask: "Livestream mỗi tuần, kể câu chuyện nguyên liệu Việt.", order: 1 },
-    { id: 22, campaignId: 5, stage: "Cân nhắc", touchpoint: "Fanpage và nhóm review mỹ phẩm", emotion: "Phân vân", marketingTask: "Gửi mẫu thử và chia sẻ câu chuyện khách hàng thật.", order: 1 },
-    { id: 23, campaignId: 5, stage: "Mua", touchpoint: "TikTok Shop & cửa hàng online", emotion: "Hào hứng", marketingTask: "Set đủ bộ 380.000đ, miễn phí giao hàng đơn đầu.", order: 1 },
-    { id: 24, campaignId: 5, stage: "Dùng", touchpoint: "Thẻ hướng dẫn quy trình 3 bước", emotion: "Hài lòng", marketingTask: "Hướng dẫn sử dụng kèm mã QR và chăm sóc trực tuyến.", order: 1 },
-    { id: 25, campaignId: 5, stage: "Trung thành", touchpoint: "Nhóm thành viên Mộc An", emotion: "Trung thành", marketingTask: "Ưu đãi thành viên, ưu tiên trải nghiệm sản phẩm mới.", order: 1 },
+    { id: 22, campaignId: 5, stage: "Cân nhắc", touchpoint: "Fanpage và nhóm review mỹ phẩm", emotion: "Phân vân", marketingTask: "Gửi mẫu thử và chia sẻ câu chuyện khách hàng thật.", order: 2 },
+    { id: 23, campaignId: 5, stage: "Mua", touchpoint: "TikTok Shop & cửa hàng online", emotion: "Hào hứng", marketingTask: "Set đủ bộ 380.000đ, miễn phí giao hàng đơn đầu.", order: 3 },
+    { id: 24, campaignId: 5, stage: "Dùng", touchpoint: "Thẻ hướng dẫn quy trình 3 bước", emotion: "Hài lòng", marketingTask: "Hướng dẫn sử dụng kèm mã QR và chăm sóc trực tuyến.", order: 4 },
+    { id: 25, campaignId: 5, stage: "Trung thành", touchpoint: "Nhóm thành viên Mộc An", emotion: "Trung thành", marketingTask: "Ưu đãi thành viên, ưu tiên trải nghiệm sản phẩm mới.", order: 5 },
 
     { id: 26, campaignId: 6, stage: "Nhận biết", touchpoint: "Quảng cáo trên hội nhóm gia đình", emotion: "Tò mò", marketingTask: "Chia sẻ câu chuyện nông dân trồng lúa ST25.", order: 1 },
-    { id: 27, campaignId: 6, stage: "Cân nhắc", touchpoint: "Siêu thị mini & trang shop online", emotion: "Phân vân", marketingTask: "Cho thử gạo nấu sẵn tại quầy, giới thiệu mã truy xuất nguồn gốc.", order: 1 },
-    { id: 28, campaignId: 6, stage: "Mua", touchpoint: "Kênh online, siêu thị, trạm gạo tự động", emotion: "Hào hứng", marketingTask: "Mua 2 túi giảm 10%, giao miễn phí nội thành.", order: 1 },
-    { id: 29, campaignId: 6, stage: "Dùng", touchpoint: "Túi gạo 5kg có mã QR truy xuất", emotion: "Hài lòng", marketingTask: "Gợi ý thực đơn cơm nhà qua email và Zalo OA.", order: 1 },
-    { id: 30, campaignId: 6, stage: "Trung thành", touchpoint: "Chương trình khách hàng thân thiết Hương Việt", emotion: "Trung thành", marketingTask: "Mã giảm giá định kỳ, mời tham quan cánh đồng.", order: 1 },
+    { id: 27, campaignId: 6, stage: "Cân nhắc", touchpoint: "Siêu thị mini & trang shop online", emotion: "Phân vân", marketingTask: "Cho thử gạo nấu sẵn tại quầy, giới thiệu mã truy xuất nguồn gốc.", order: 2 },
+    { id: 28, campaignId: 6, stage: "Mua", touchpoint: "Kênh online, siêu thị, trạm gạo tự động", emotion: "Hào hứng", marketingTask: "Mua 2 túi giảm 10%, giao miễn phí nội thành.", order: 3 },
+    { id: 29, campaignId: 6, stage: "Dùng", touchpoint: "Túi gạo 5kg có mã QR truy xuất", emotion: "Hài lòng", marketingTask: "Gợi ý thực đơn cơm nhà qua email và Zalo OA.", order: 4 },
+    { id: 30, campaignId: 6, stage: "Trung thành", touchpoint: "Chương trình khách hàng thân thiết Hương Việt", emotion: "Trung thành", marketingTask: "Mã giảm giá định kỳ, mời tham quan cánh đồng.", order: 5 },
 
     { id: 31, campaignId: 7, stage: "Nhận biết", touchpoint: "Fanpage CLB học tập của trường", emotion: "Tò mò", marketingTask: "Bài giới thiệu sổ tay Nota mùa tựu trường.", order: 1 }
   ],
@@ -417,6 +493,8 @@ export const SEED = {
         "Đọc phần mô tả chiến dịch Cà phê sạch Ecom và phân tích từng nhánh 4P (Sản phẩm, Giá, Phân phối, Truyền thông). Mỗi nhánh cần nêu rõ quyết định marketing và lý do phù hợp với phân khúc mục tiêu.",
       dueDate: "2026-12-08T17:00:00.000Z",
       maxScore: 10,
+      status: "open",
+      createdAt: "2026-11-24T08:00:00.000Z",
       questions: questionsFor("Ecom Coffee")
     },
     {
@@ -428,6 +506,8 @@ export const SEED = {
         "Phân tích 4 nhánh P của chiến dịch Trà sữa Nhà Lá và chỉ ra cách phối thức marketing gắn với phân khúc Gen Z sống ảo.",
       dueDate: "2026-12-15T17:00:00.000Z",
       maxScore: 10,
+      status: "open",
+      createdAt: "2026-12-01T08:00:00.000Z",
       questions: questionsFor("Nhà Lá Tea")
     },
     {
@@ -439,6 +519,8 @@ export const SEED = {
         "Phân tích từng nhánh 4P trong chiến dịch Giày chạy VeloRun. Lưu ý làm rõ cách nhánh Truyền thông hỗ trợ cộng đồng chạy bộ sinh viên.",
       dueDate: "2026-12-22T17:00:00.000Z",
       maxScore: 10,
+      status: "open",
+      createdAt: "2026-12-08T08:00:00.000Z",
       questions: questionsFor("VeloRun")
     },
     {
@@ -450,6 +532,8 @@ export const SEED = {
         "Phân tích 4P của chiến dịch Mỹ phẩm Mộc An và liên hệ với từng giai đoạn trong hành trình khách hàng (Nhận biết → Trung thành).",
       dueDate: "2026-12-29T17:00:00.000Z",
       maxScore: 10,
+      status: "open",
+      createdAt: "2026-12-15T08:00:00.000Z",
       questions: questionsFor("Mộc An")
     },
     {
@@ -461,6 +545,8 @@ export const SEED = {
         "Phân tích 4 nhánh P của chiến dịch Gạo thơm Hương Việt, đặc biệt chú ý cách thương hiệu xây dựng niềm tin với phân khúc gia đình.",
       dueDate: "2027-01-05T17:00:00.000Z",
       maxScore: 10,
+      status: "open",
+      createdAt: "2026-12-20T08:00:00.000Z",
       questions: questionsFor("Hương Việt")
     }
   ],
@@ -474,7 +560,7 @@ export const SEED = {
         product:
           "Ecom bán cà phê hạt rang xay nguyên chất với hai quy cách 250g và 500g, bao bì giấy kraft, có xay sẵn theo phong cách pha. Sản phẩm nhấn mạnh nguồn gốc hạt Việt và sự tiện lợi cho sinh viên tự pha tại nhà.",
         price:
-          "Giá 85.000đ/250g và 160.000đ/500g, combo 2 túi 150.000đ, sinh viên giảm 10%. Đây là mức giá dễ tiếp cận với sinh viên, combo và ưu đãi giúp tăng giá trị đơn hàng.",
+          "Giá 85.000đ/250g và 160.000đ/500g, combo 2 túi 250g 150.000đ, sinh viên giảm 10%. Đây là mức giá dễ tiếp cận với sinh viên, combo và ưu đãi giúp tăng giá trị đơn hàng.",
         place:
           "Cửa hàng trong khuôn viên trường giúp sinh viên tiếp cận trực tiếp, kết hợp kênh online (website, Shopee, Facebook/Zalo) và 3 quán cà phê trong khu vực để phủ rộng điểm bán.",
         promotion:
@@ -530,7 +616,9 @@ export const SEED = {
       status: "pending",
       score: null,
       pScores: null,
-      feedback: null
+      feedback: null,
+      gradedAt: null,
+      gradedBy: null
     },
     {
       id: 4,
@@ -546,12 +634,14 @@ export const SEED = {
         promotion:
           "Chiến dịch 'Bữa cơm nhà Việt' quảng cáo trên hội nhóm gia đình và gửi mã giảm giá cho lần mua đầu."
       },
-      submittedAt: "2026-12-10T10:30:00.000Z",
+      submittedAt: "2026-12-21T10:30:00.000Z",
       status: "rejected",
       score: null,
       pScores: null,
       feedback:
-        "Bài làm còn thiếu dẫn chứng ở nhánh Phân phối và chưa liên hệ với phân khúc mục tiêu (Mẹ nội trợ hiện đại). Hãy bổ sung vai trò của từng kênh và nộp lại."
+        "Bài làm còn thiếu dẫn chứng ở nhánh Phân phối và chưa liên hệ với phân khúc mục tiêu (Mẹ nội trợ hiện đại). Hãy bổ sung vai trò của từng kênh và nộp lại.",
+      gradedAt: null,
+      gradedBy: null
     },
     {
       id: 5,
@@ -561,7 +651,7 @@ export const SEED = {
         product:
           "Ecom cung cấp cà phê hạt rang xay đóng túi giấy kraft 250g/500g, xay sẵn theo phong cách pha. Sản phẩm phù hợp sinh viên thích tự pha cà phê tại phòng trọ.",
         price:
-          "Giá 85.000đ/250g, 160.000đ/500g, combo 2 túi 150.000đ, sinh viên giảm 10%. Chính sách giá linh hoạt theo quy cách và đối tượng.",
+          "Giá 85.000đ/250g, 160.000đ/500g, combo 2 túi 250g 150.000đ, sinh viên giảm 10%. Chính sách giá linh hoạt theo quy cách và đối tượng.",
         place:
           "Cửa hàng trong trường, website, Shopee, Facebook/Zalo và hợp tác quán cà phê trong khu vực tạo mạng lưới điểm bán đa dạng.",
         promotion:

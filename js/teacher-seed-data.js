@@ -1,4 +1,4 @@
-﻿// Du lieu mau dong bo tu db.json de chay duoc ca khi mo truc tiep file HTML
+// Du lieu mau dong bo tu db.json de chay duoc ca khi mo truc tiep file HTML
 window.SEED_DATA = {
   "users": [
     { "id": 1, "name": "Nguyễn Minh Anh", "role": "student", "email": "minhanh@tlus.edu.vn", "className": "65MKT1", "status": "active", "createdAt": "2026-09-01" },

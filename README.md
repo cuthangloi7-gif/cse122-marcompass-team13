@@ -195,6 +195,7 @@ Chi tiết chức năng và dữ liệu của từng màn hình xem tại [docs/
 - [docs/ai-usage-report.md](docs/ai-usage-report.md) — khai báo minh bạch việc sử dụng AI (bản của SV1); bản của SV2 và SV3 ở `docs/sv2-ai-usage-report.md` và `docs/sv3-ai-usage-report.md`.
 - [docs/sv2-README.md](docs/sv2-README.md) · [docs/sv3-README.md](docs/sv3-README.md) — thuyết minh riêng của từng khu vực.
 - [docs/sv3-obs-video-outline.md](docs/sv3-obs-video-outline.md) — kịch bản video OBS theo 7 yếu tố bắt buộc của đề bài.
+- [docs/sv2-obs-video-outline.md](docs/sv2-obs-video-outline.md) — kịch bản 5 video OBS khu giảng viên (`SV2-01…05`), kèm câu hỏi hội đồng hay hỏi.
 - [design/mockup-outline.md](design/mockup-outline.md) · [design/mockup-outline-sv3.md](design/mockup-outline-sv3.md) — đề cương bố cục, màu sắc, chữ và trạng thái cho từng frame mockup.
 - [design/mockups/](design/mockups/) — bộ 23 ảnh mockup PNG xuất sẵn từ giao diện (sơ đồ luồng, 9 màn desktop 1440px + 6 dialog, 5 màn mobile 375px, bảng thành phần) — kéo thả vào Figma/Canva.
 - [design/screenshots/](design/screenshots/) — ảnh chụp giao diện thật của khu quản trị, khu tài khoản và chế độ tối trên màn hình của SV1.

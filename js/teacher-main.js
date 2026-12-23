@@ -15,6 +15,13 @@
     { href: "teacher-analysis.html", label: "Phân tích lớp", key: "analysis" }
   ];
 
+  // Lien ket man hinh chung de khu giang vien den duoc duoc 24 man yeu cau
+  const COMMON_LINKS = [
+    { href: "profile.html", label: "Hồ sơ cá nhân" },
+    { href: "notifications.html", label: "Thông báo" },
+    { href: "settings.html", label: "Cài đặt & Giao diện" }
+  ];
+
   // Khoi tao khung trang (Sidebar + Topbar) cho tung man hinh
   function initLayout(activeKey, pageTitle, pageSubtitle) {
     const sidebar = document.getElementById("sidebar");
@@ -32,6 +39,16 @@
         `
       ).join("");
 
+      const commonLinksHtml = COMMON_LINKS.map(
+        (item) => `
+          <li>
+            <a class="nav-link" href="${item.href}">
+              <span>${escapeHtml(item.label)}</span>
+            </a>
+          </li>
+        `
+      ).join("");
+
       const teacher = window.MC_TEACHER_USER || { name: "Giảng viên" };
 
       sidebar.innerHTML = `
@@ -43,6 +60,8 @@
           </div>
         </div>
         <ul class="nav-list">${linksHtml}</ul>
+        <div class="nav-section-title" style="padding:10px 16px 4px;font-size:12px;text-transform:uppercase;opacity:0.65;">Tài khoản chung</div>
+        <ul class="nav-list">${commonLinksHtml}</ul>
         <div class="sidebar-footer">
           <span class="data-source-pill" id="dataSourcePill">${escapeHtml(API.getModeLabel())}</span>
           <button type="button" class="btn btn-outline btn-sm" id="resetDemoBtn" style="color:#fff;background:transparent;border-color:rgba(255,255,255,0.25);">

@@ -52,7 +52,17 @@ async function loadAnalysis() {
 
     // Tinh diem TB cho tung khau trong 4P
     const pStats = P_GROUPS.map((group) => {
-      const exIds = exercises.filter((e) => e.focusP === group.key).map((e) => Number(e.id));
+      // Khu Sinh viên ghi pScores theo khóa viết thường (product/price/...)
+      const pKey = group.key.toLowerCase();
+      // Ưu tiên điểm từng nhánh P của bài nộp chuẩn hoá (khu Sinh viên ghi pScores)
+      const withP = graded.filter((s) => s.pScores && s.pScores[pKey] != null);
+      if (withP.length) {
+        const avgP = withP.reduce((sum, s) => sum + Number(s.pScores[pKey]), 0) / withP.length;
+        return { ...group, count: withP.length, avg: Number(avgP.toFixed(1)) };
+      }
+      const exIds = exercises
+        .filter((e) => e.focusP && String(e.focusP).toLowerCase() === pKey)
+        .map((e) => Number(e.id));
       const matched = graded.filter((s) => exIds.includes(Number(s.exerciseId)));
       const avg = matched.length
         ? matched.reduce((sum, s) => sum + Number(s.score), 0) / matched.length

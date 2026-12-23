@@ -10,7 +10,7 @@ MarCompass là nền tảng web mô phỏng quá trình học Marketing thực h
 |---|---|
 | Giao diện | HTML5, CSS thuần (design system `mc-*` trong `css/style.css`, `css/responsive.css`), Bootstrap 6.0.0-alpha.2 (CDN) cho khu khách – sinh viên – quản trị – tài khoản, Google Fonts *Be Vietnam Pro* dùng chung cho cả dự án. Khu giảng viên dùng `css/teacher.css` + `css/teacher-responsive.css` và **không** nạp Bootstrap: `.modal { display:none }` và `.toast { opacity:0 }` của Bootstrap làm hỏng modal/toast tự viết mà `teacher.css` không định nghĩa lại |
 | Logic | JavaScript ES Modules (không dùng framework, không cần build) cho khu khách – sinh viên – quản trị; khu giảng viên dùng script cổ điển IIFE (`js/teacher-api.js`, `js/teacher-main.js`) và cổng đăng nhập `js/teacher-auth.js` |
-| Dữ liệu | Mock API trong `js/api.js` — lưu bằng `localStorage` (`marcompass_db_v1`, `marcompass_session_v1`), dữ liệu mẫu trong `assets/data/seed.js`. Khu giảng viên có tầng riêng `js/teacher-api.js` + `js/teacher-seed-data.js` với khoá `marcompass_sv2_db_v1`, nhưng **dùng chung phiên đăng nhập** `marcompass_session_v1` (xem việc còn lại ở mục 9) |
+| Dữ liệu | Mock API trong `js/api.js` — lưu bằng `localStorage` (`marcompass_db_v1`, `marcompass_session_v1`, `marcompass_prefs_v1`), dữ liệu mẫu trong `assets/data/seed.js`. `js/teacher-api.js` là adapter dùng **chung kho `marcompass_db_v1`**: lần đầu vào khu giảng viên sẽ nạp `js/teacher-seed-data.js` vào kho chung (id offset +20, marker `sv2MergedV1`), khi đọc chuẩn hoá về dạng khu giảng viên cần, khi ghi điền thêm trường chia sẻ (`questions[]`, `segmentId`, `gradedAt/By`…) để khu Sinh viên / Quản trị đọc được ngay |
 | Biểu mẫu / hộp thoại | Native `<dialog>` + form validation tự viết, toast thông báo |
 
 ## 2. Chạy thử dự án
@@ -106,7 +106,8 @@ Sau khi đăng nhập, `js/main.js` tự đưa người dùng về trang chủ c
 │                                  # team-defect-report, trello-board.csv, ai-usage-report,
 │                                  # sv2-*, sv3-*, mockup-outline*
 └── design/
-    ├── figma-link.txt             # Link Figma/Canva + video demo — SV1 cập nhật
+    ├── figma-link.txt             # Link Figma/Canva + video demo + tên 8 file OBS — SV1 cập nhật
+    ├── mockup-board.html          # Bảng thiết kế Canva/Figma tương tác, đồng bộ theo app thật (SV1) — xuất PDF để đưa vào Canva
     ├── mockup-outline.md          # Đề cương bố cục 9 màn hình của SV1
     ├── mockup-outline-sv3.md      # Đề cương bố cục khu quản trị của SV3
     ├── mockups/                   # 23 ảnh mockup PNG (sơ đồ, desktop 1440, mobile 375, thành phần)
@@ -195,10 +196,12 @@ Chi tiết chức năng và dữ liệu của từng màn hình xem tại [docs/
 - [docs/ai-usage-report.md](docs/ai-usage-report.md) — khai báo minh bạch việc sử dụng AI (bản của SV1); bản của SV2 và SV3 ở `docs/sv2-ai-usage-report.md` và `docs/sv3-ai-usage-report.md`.
 - [docs/sv2-README.md](docs/sv2-README.md) · [docs/sv3-README.md](docs/sv3-README.md) — thuyết minh riêng của từng khu vực.
 - [docs/sv3-obs-video-outline.md](docs/sv3-obs-video-outline.md) — kịch bản video OBS theo 7 yếu tố bắt buộc của đề bài.
+- [docs/sv2-obs-video-outline.md](docs/sv2-obs-video-outline.md) — kịch bản 5 video OBS khu giảng viên (`SV2-01…05`), kèm câu hỏi hội đồng hay hỏi.
 - [design/mockup-outline.md](design/mockup-outline.md) · [design/mockup-outline-sv3.md](design/mockup-outline-sv3.md) — đề cương bố cục, màu sắc, chữ và trạng thái cho từng frame mockup.
+- [design/mockup-board.html](design/mockup-board.html) — bảng thiết kế Canva/Figma tương tác của SV1, đồng bộ màu/nội dung theo app thật: tab Tổng quan (8 màn hình), Hệ thống (16 màu, chữ, nút, trạng thái), Wireframe, Mockup (desktop + mobile, bật Loading/Empty/Error) và Canva (mẫu link Figma); mở bằng Chrome bấm "In / Xuất PDF" để đưa slide vào Canva.
 - [design/mockups/](design/mockups/) — bộ 23 ảnh mockup PNG xuất sẵn từ giao diện (sơ đồ luồng, 9 màn desktop 1440px + 6 dialog, 5 màn mobile 375px, bảng thành phần) — kéo thả vào Figma/Canva.
 - [design/screenshots/](design/screenshots/) — ảnh chụp giao diện thật của khu quản trị, khu tài khoản và chế độ tối trên màn hình của SV1.
-- [design/figma-link.txt](design/figma-link.txt) — nơi cập nhật link Figma/Canva và video demo.
+- [design/figma-link.txt](design/figma-link.txt) — nơi cập nhật link Figma/Canva, video demo và tên 8 file video OBS (`SV1-01-index.mp4` … `SV1-08-student-exercise.mp4`).
 
 ## 9. Việc còn lại của nhóm
 
@@ -210,14 +213,15 @@ Chi tiết chức năng và dữ liệu của từng màn hình xem tại [docs/
 
 **SV1**
 
-- Kéo 23 ảnh trong `design/mockups/` vào file Figma/Canva (theo bảng trong `design/figma-link.txt`), lấy link và điền vào `design/figma-link.txt`.
+- File Canva của SV1 đã có link trong `design/figma-link.txt`; cập nhật thêm ảnh/PDF nếu bảng thiết kế thay đổi.
+- Quay 8 video demo (OBS) theo tên file trong `design/figma-link.txt`, upload và dán link vào `design/figma-link.txt`.
 - Rà responsive toàn dự án sau khi khu giảng viên đã nạp `css/style.css`.
 
 **SV2**
 
-- Gộp tầng dữ liệu: chuyển `marcompass_sv2_db_v1` về dùng chung `marcompass_db_v1` của `js/api.js`. Chưa làm được vì hai mô hình dữ liệu khác nhau về trường (`submissions` của SV1 dùng `answers`/`pScores`, của SV2 dùng `content`/`studentName`; `exercises` của SV1 dùng `questions[]`, của SV2 dùng `focusP`) và `users` trùng id nhưng khác tên, khác đuôi email (`@tlus.edu.vn` so với `@e.tlu.edu.vn`). Cần chủ nhánh SV2 viết lại 5 module. Chi tiết ở lỗi B3 của `docs/team-defect-report.md`.
+- ~~Gộp tầng dữ liệu~~ **Đã làm**: `js/teacher-api.js` viết lại theo hướng adapter trên kho chung `marcompass_db_v1` (hết lỗi B3). Luồng SV nộp → GV chấm → SV xem điểm → Admin thống kê đã chạy xuyên suốt; sidebar khu giảng viên đã thêm liên kết Hồ sơ / Thông báo / Cài đặt (hết lỗi B9).
 - Kiểm thử đa trình duyệt (Chrome, Edge, Cốc Cốc) ở 375px và 1440px. SV3 đã đo trước cả 24 trang ở 375px trên Chrome: 23 trang không tràn ngang, riêng `pages/teacher-dashboard.html` tràn 378px và đã vá trong `css/teacher-responsive.css` (lỗi B10 của `docs/team-defect-report.md`); phần còn lại cần SV2 chạy trên Edge và Cốc Cốc.
-- Cho khu giảng viên theo chế độ tối: 5 trang giảng viên hiện vẫn sáng khi người dùng chọn "Tối" ở trang Cài đặt, vì không nạp `js/main.js` và `css/teacher.css` có hệ token `--surface: #ffffff` riêng (lỗi B11 của `docs/team-defect-report.md`). SV3 không tự đổi hệ token màu của khu giảng viên.
+- ~~Chế độ tối cho khu giảng viên~~ **Đã làm**: `js/teacher-auth.js` đọc `marcompass_prefs_v1` và áp `data-mc-theme` ngay trong `<head>`; `css/teacher.css` bổ sung bộ token tối (hết lỗi B11).
 
 **SV3**
 

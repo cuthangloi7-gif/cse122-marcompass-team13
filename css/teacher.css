@@ -671,3 +671,25 @@ tr:last-child td {
   color: var(--primary);
   margin-bottom: 4px;
 }
+
+/* ============================================================
+   Chế độ tối cho khu Giảng viên (lỗi B11).
+   teacher-auth.js đọc marcompass_prefs_v1 và đặt data-mc-theme
+   trên <html>; các token bên dưới đổi theo, không đụng bản sáng.
+   ============================================================ */
+:root[data-mc-theme="dark"] {
+  --bg: #0a0f1a;
+  --surface: #111827;
+  --surface-alt: #0f172a;
+  --text: #e5e9f2;
+  --text-muted: #94a3b8;
+  --border: #1f2937;
+
+  --primary-soft: #172554;
+  --success-soft: #052e1b;
+  --warning-soft: #3a2a05;
+  --danger-soft: #450a0a;
+  --gray-soft: #1e293b;
+
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}

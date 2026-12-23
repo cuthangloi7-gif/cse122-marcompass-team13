@@ -18,9 +18,8 @@ if (!user) throw new Error("redirect");
 document.querySelector("[data-mc-subnav]").innerHTML = accountSubnav("settings");
 
 const STORAGE_KEYS = {
-  marcompass_db_v1: "Kho dữ liệu nghiệp vụ (SV1)",
-  marcompass_session_v1: "Phiên đăng nhập hiện tại (SV1)",
-  marcompass_sv2_db_v1: "Kho dữ liệu khu giảng viên (SV2)",
+  marcompass_db_v1: "Kho dữ liệu nghiệp vụ dùng chung (SV1 + khu giảng viên)",
+  marcompass_session_v1: "Phiên đăng nhập hiện tại",
   marcompass_prefs_v1: "Tuỳ chọn giao diện (SV3)"
 };
 

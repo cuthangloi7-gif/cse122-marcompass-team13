@@ -28,3 +28,8 @@ Theo yêu cầu Mục 14 & Mục 21 của đề tài **BTL-13 — MarCompass**.
 - Cách tách tầng dữ liệu (`js/api.js`) khỏi giao diện (`js/modules/*.js`) để cả nhóm dùng chung.
 - Cách xử lý đủ trạng thái UI: đang tải, rỗng, lỗi, thành công, lưu trữ, chờ chấm, đã chấm.
 - Cách tính điểm trung bình theo từng khâu 4P từ mảng `exercises` và `submissions`.
+
+## 6. Bổ sung 23/12 — đợt tích hợp dữ liệu (khai báo AI tiếp theo)
+- **Công cụ**: Qoder Desktop (agent AI) hỗ trợ viết lại `js/teacher-api.js` thành adapter dùng chung kho `marcompass_db_v1`, bổ sung chế độ tối (`js/teacher-auth.js` + `css/teacher.css`), sửa `js/modules/teacher-analysis.js` (khớp khoá `pScores` viết thường) và liên kết "Tài khoản chung" ở sidebar giảng viên.
+- **Phạm vi AI tạo**: mã nguồn + ghi chú kỹ thuật; toàn bộ được kiểm thử thủ công trên trình duyệt theo luồng SV nộp → GV chấm → SV xem điểm → Admin thống kê trước khi commit.
+- **Sinh viên tự kiểm chứng**: đọc lại từng hàm `normalize`/`decorateCreate`/`decorateUpdate` để giải thích được khi bảo vệ; cập nhật checkbox mục 3 sau khi chạy thử.

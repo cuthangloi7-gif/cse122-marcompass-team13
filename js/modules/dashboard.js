@@ -55,7 +55,7 @@ function renderDashboard({ topics, exercises, submissions, campaigns, mixes, cou
   const graded = latestList.filter((s) => s.status === "graded" && s.pScores);
   const pendingCount = latestList.filter((s) => s.status === "pending").length;
   const rejectedCount = latestList.filter((s) => s.status === "rejected").length;
-  const submittedCount = latestList.filter((s) => s.status === "graded" || s.status === "pending").length;
+  const submittedCount = latestList.filter((s) => ["graded", "pending", "rejected"].includes(s.status)).length;
 
   const avgScore = graded.length
     ? graded.reduce((sum, s) => sum + Number(s.score || 0), 0) / graded.length
@@ -176,10 +176,14 @@ function renderDashboard({ topics, exercises, submissions, campaigns, mixes, cou
     return { key, avg, pct: avg == null ? 0 : Math.round(avg * 10) };
   });
   const withScore = mastery.filter((m) => m.avg != null);
-  let weakest = null;
-  withScore.forEach((m) => {
-    if (!weakest || m.avg < weakest.avg) weakest = m;
-  });
+  let weakest = [];
+  if (withScore.length) {
+    const minAvg = Math.min(...withScore.map((m) => m.avg));
+    weakest = withScore.filter((m) => Math.abs(m.avg - minAvg) < 1e-9);
+  }
+
+  const joinNames = (names) =>
+    names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} và ${names[names.length - 1]}`;
 
   const masteryHtml = mastery
     .map((m) => {
@@ -195,17 +199,18 @@ function renderDashboard({ topics, exercises, submissions, campaigns, mixes, cou
     .join("");
 
   let recoHtml = `<div class="mc-inline-empty">Chưa có bài đã chấm để phân tích điểm mạnh – điểm yếu của 4 nhánh.</div>`;
-  if (weakest) {
-    const g = P_GUIDES[weakest.key];
+  if (weakest.length) {
+    const names = joinNames(weakest.map((m) => P_GUIDES[m.key].name));
+    const lead = weakest[0];
     const weakestSub = graded.reduce(
-      (best, s) => (!best || Number(s.pScores[weakest.key]) < Number(best.pScores[weakest.key]) ? s : best),
+      (best, s) => (!best || Number(s.pScores[lead.key]) < Number(best.pScores[lead.key]) ? s : best),
       null
     );
     recoHtml = `<div class="mc-reco">
       <span aria-hidden="true">🎯</span>
-      <div>Nhánh yếu nhất hiện tại là <b>${g.name} (${weakest.pct}%)</b>.
+      <div>${weakest.length > 1 ? "Các nhánh yếu nhất hiện tại là" : "Nhánh yếu nhất hiện tại là"} <b>${names} (${lead.pct}%)</b>.
         <a href="${pageUrl("student-exercise.html")}?id=${weakestSub.exerciseId}">Xem lại bài đã chấm</a>
-        và thử viết lại nhánh này trong <a href="${pageUrl("student-campaign-sim.html")}">Studio 4P</a>.
+        và thử viết lại ${weakest.length > 1 ? "các nhánh này" : "nhánh này"} trong <a href="${pageUrl("student-campaign-sim.html")}">Studio 4P</a>.
       </div>
     </div>`;
   }

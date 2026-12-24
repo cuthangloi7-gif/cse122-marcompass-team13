@@ -64,19 +64,19 @@
       <form id="campaignForm" novalidate>
         <div class="form-group mc-mb-3">
           <label class="form-label" for="cName">Tên chiến dịch <span aria-hidden="true">*</span></label>
-          <input type="text" class="form-control" id="cName" name="name" maxlength="80" placeholder="vd: Trà sữa Nhà Lá mùa hè" autocomplete="off" required>
+          <input type="text" class="form-control" id="cName" name="name" maxlength="80" placeholder="vd: Trà sữa Nhà Lá mùa hè" autocomplete="off" required aria-describedby="cNameError">
           <p class="mc-error" id="cNameError" hidden></p>
         </div>
 
         <div class="mc-form-row mc-mb-3">
           <div class="form-group">
             <label class="form-label" for="cBrand">Thương hiệu <span aria-hidden="true">*</span></label>
-            <input type="text" class="form-control" id="cBrand" name="brand" maxlength="50" placeholder="vd: Nhà Lá Tea" autocomplete="off" required>
+            <input type="text" class="form-control" id="cBrand" name="brand" maxlength="50" placeholder="vd: Nhà Lá Tea" autocomplete="off" required aria-describedby="cBrandError">
             <p class="mc-error" id="cBrandError" hidden></p>
           </div>
           <div class="form-group">
             <label class="form-label" for="cIndustry">Ngành hàng <span aria-hidden="true">*</span></label>
-            <select class="form-control" id="cIndustry" name="industry" required>
+            <select class="form-control" id="cIndustry" name="industry" required aria-describedby="cIndustryError">
               <option value="">Chọn ngành hàng…</option>
               <option value="F&amp;B">F&amp;B – Ẩm thực 🍽️</option>
               <option value="Thể thao">Thể thao 👟</option>
@@ -92,15 +92,15 @@
 
         <div class="form-group mc-mb-3">
           <label class="form-label" for="cSegment">Phân khúc mục tiêu <span aria-hidden="true">*</span></label>
-          <select class="form-control" id="cSegment" name="segmentId" required>
+          <select class="form-control" id="cSegment" name="segmentId" required aria-describedby="cSegmentError">
             <option value="">Đang tải phân khúc…</option>
           </select>
           <p class="mc-error" id="cSegmentError" hidden></p>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="cSummary">Mô tả ngắn <span style="font-weight:500;color:var(--mc-muted)">(không bắt buộc)</span></label>
-          <textarea class="form-control" id="cSummary" name="summary" rows="3" maxlength="240" placeholder="Tóm tắt ý tưởng chiến dịch trong 1–2 câu…" style="resize: vertical; line-height: 1.55;"></textarea>
+          <label class="form-label" for="cSummary">Mô tả ngắn <span class="mc-label-opt">(không bắt buộc)</span></label>
+          <textarea class="form-control" id="cSummary" name="summary" rows="3" maxlength="240" placeholder="Tóm tắt ý tưởng chiến dịch trong 1–2 câu…" aria-describedby="cSummaryError"></textarea>
           <p class="mc-error" id="cSummaryError" hidden></p>
         </div>
       </form>

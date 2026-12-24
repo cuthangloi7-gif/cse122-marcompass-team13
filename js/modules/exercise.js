@@ -207,14 +207,14 @@ function detailMarkup(ex, sub) {
       </div>
     </div>`;
     return `${head}${notice}
-      <h3 style="font-size: 1rem; font-weight: 800; margin: 1.4rem 0 0;">📝 Bài làm đã nộp</h3>
+      <h3 class="mc-ex-subhead">📝 Bài làm đã nộp</h3>
       ${answerViewsMarkup(sub.answers)}`;
   }
 
   // graded
   return `${head}
     ${gradedExtrasMarkup(ex, sub)}
-    <h3 style="font-size: 1rem; font-weight: 800; margin: 1.4rem 0 0;">📝 Bài làm của bạn</h3>
+    <h3 class="mc-ex-subhead">📝 Bài làm của bạn</h3>
     ${answerViewsMarkup(sub.answers)}
     ${referenceMarkup(ex)}`;
 }
@@ -258,7 +258,7 @@ function renderAll() {
       <div class="mc-ex-side-head"><span>Danh sách bài tập</span><span>Hiển thị ${filtered.length}/${state.exercises.length}</span></div>
       <div class="mc-ex-list" id="exList">${listHtml}</div>
     </aside>
-    <div id="exDetail" class="mc-ex-detail">${detailMarkup(selectedEx, selectedSub)}</div>
+    <div id="exDetail" class="mc-ex-detail" aria-live="polite">${detailMarkup(selectedEx, selectedSub)}</div>
   </div>`;
 }
 
@@ -420,6 +420,7 @@ function renderFatalError() {
 }
 
 async function loadExercise() {
+  if (!user) return;
   try {
     const [topics, exercises, submissions, campaigns, mixes, segments] = await Promise.all([
       list("topics"),

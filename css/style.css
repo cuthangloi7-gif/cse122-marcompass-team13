@@ -16,6 +16,33 @@
   --mc-surface: #ffffff;
   --mc-surface-soft: #f8fafc;
   --mc-bg: #f5f7fb;
+  /* Token ngữ nghĩa – đổi giá trị ở khối nền tối bên dưới */
+  --mc-track: #eef2f7;
+  --mc-neutral-soft: #f1f5f9;
+  --mc-neutral-ink: #94a3b8;
+  --mc-ok-soft: #ecfdf5;
+  --mc-ok-soft-2: #d1fae5;
+  --mc-ok-line: #a7f3d0;
+  --mc-ok-ink: #047857;
+  --mc-ok-ink-mid: #059669;
+  --mc-ok-ink-strong: #065f46;
+  --mc-warn-soft: #fffbeb;
+  --mc-warn-line: #fde68a;
+  --mc-warn-ink: #92400e;
+  --mc-warn-ink-strong: #78350f;
+  --mc-info-soft: #eff6ff;
+  --mc-info-line: #bfdbfe;
+  --mc-info-ink: #1e40af;
+  --mc-danger-soft: #fff1f2;
+  --mc-danger-line: #fecdd3;
+  --mc-danger-ink: #9f1239;
+  --mc-dashed-line: #cbd5e1;
+  --mc-guide-bg: linear-gradient(160deg, #eef2ff 0%, #faf5ff 100%);
+  --mc-guide-line: #e0e7ff;
+  --mc-guide-tip-line: #c7d2fe;
+  --mc-map-bg: radial-gradient(circle at 18% 12%, #eef2ff 0%, #ffffff 46%, #fff7fb 100%);
+  --mc-skel-a: #eef2f7;
+  --mc-skel-b: #f8fafc;
   --mc-radius-sm: 10px;
   --mc-radius: 16px;
   --mc-radius-lg: 22px;
@@ -97,6 +124,32 @@
   --mc-surface: #131a28;
   --mc-surface-soft: #0e1420;
   --mc-bg: #0a0f1a;
+  --mc-track: #1e293b;
+  --mc-neutral-soft: #1c2536;
+  --mc-neutral-ink: #7f8ea3;
+  --mc-ok-soft: #0f2a22;
+  --mc-ok-soft-2: #143329;
+  --mc-ok-line: #1f5a49;
+  --mc-ok-ink: #34d399;
+  --mc-ok-ink-mid: #34d399;
+  --mc-ok-ink-strong: #6ee7b7;
+  --mc-warn-soft: #2a2210;
+  --mc-warn-line: #6b5518;
+  --mc-warn-ink: #fcd34d;
+  --mc-warn-ink-strong: #fde68a;
+  --mc-info-soft: #12233d;
+  --mc-info-line: #1e3a5f;
+  --mc-info-ink: #93c5fd;
+  --mc-danger-soft: #2a1219;
+  --mc-danger-line: #6b1d33;
+  --mc-danger-ink: #fda4af;
+  --mc-dashed-line: #3a465c;
+  --mc-guide-bg: linear-gradient(160deg, #18223a 0%, #1a1830 100%);
+  --mc-guide-line: #2b3547;
+  --mc-guide-tip-line: #3b4a7a;
+  --mc-map-bg: radial-gradient(circle at 18% 12%, #16203a 0%, #101725 46%, #1b1426 100%);
+  --mc-skel-a: #1a2335;
+  --mc-skel-b: #131a28;
   --mc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
   --mc-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.75);
   color-scheme: dark;
@@ -111,11 +164,100 @@
     --mc-surface: #131a28;
     --mc-surface-soft: #0e1420;
     --mc-bg: #0a0f1a;
+    --mc-track: #1e293b;
+    --mc-neutral-soft: #1c2536;
+    --mc-neutral-ink: #7f8ea3;
+    --mc-ok-soft: #0f2a22;
+    --mc-ok-soft-2: #143329;
+    --mc-ok-line: #1f5a49;
+    --mc-ok-ink: #34d399;
+    --mc-ok-ink-mid: #34d399;
+    --mc-ok-ink-strong: #6ee7b7;
+    --mc-warn-soft: #2a2210;
+    --mc-warn-line: #6b5518;
+    --mc-warn-ink: #fcd34d;
+    --mc-warn-ink-strong: #fde68a;
+    --mc-info-soft: #12233d;
+    --mc-info-line: #1e3a5f;
+    --mc-info-ink: #93c5fd;
+    --mc-danger-soft: #2a1219;
+    --mc-danger-line: #6b1d33;
+    --mc-danger-ink: #fda4af;
+    --mc-dashed-line: #3a465c;
+    --mc-guide-bg: linear-gradient(160deg, #18223a 0%, #1a1830 100%);
+    --mc-guide-line: #2b3547;
+    --mc-guide-tip-line: #3b4a7a;
+    --mc-map-bg: radial-gradient(circle at 18% 12%, #16203a 0%, #101725 46%, #1b1426 100%);
+    --mc-skel-a: #1a2335;
+    --mc-skel-b: #131a28;
     --mc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
     --mc-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.75);
     color-scheme: dark;
   }
 }
+
+/* Nền tối: các thành phần trang Khách & Sinh viên không nằm trong bảng màu chung.
+   Dùng specificity cao hơn (0,3,0+) để thắng các rule sáng trong file này và style tiêm từ account-shared.js. */
+:root[data-mc-theme="dark"] .mc-chip:hover {
+  border-color: #4f46e5;
+  background: #1e293b;
+  color: #e0e7ff;
+}
+
+:root[data-mc-theme="dark"] .mc-chip.is-active,
+:root[data-mc-theme="dark"] .mc-chip.is-active:hover {
+  background: var(--mc-primary);
+  border-color: var(--mc-primary);
+  color: #fff;
+}
+
+:root[data-mc-theme="dark"] .mc-step.is-active {
+  background: color-mix(in srgb, var(--mc-primary) 30%, var(--mc-surface));
+  color: #e0e7ff;
+}
+
+:root[data-mc-theme="dark"] .mc-tag {
+  background: color-mix(in srgb, var(--mc-primary) 30%, var(--mc-surface));
+  color: #e0e7ff;
+}
+
+:root[data-mc-theme="dark"] .mc-tag-neutral {
+  background: var(--mc-neutral-soft);
+  color: var(--mc-ink-soft);
+}
+
+:root[data-mc-theme="dark"] .mc-add-inline:hover {
+  background: color-mix(in srgb, var(--mc-primary) 24%, var(--mc-surface));
+  border-color: var(--mc-primary);
+  color: #e0e7ff;
+}
+
+:root[data-mc-theme="dark"] .mc-linked-item:hover {
+  border-color: #4f46e5;
+  background: color-mix(in srgb, var(--mc-primary) 22%, var(--mc-surface));
+  color: #e0e7ff;
+}
+
+:root[data-mc-theme="dark"] .mc-link-more,
+:root[data-mc-theme="dark"] .mc-details summary,
+:root[data-mc-theme="dark"] .mc-table a.mc-table-title,
+:root[data-mc-theme="dark"] .mc-topic-pct {
+  color: #a5b4fc;
+}
+
+:root[data-mc-theme="dark"] .mc-link-more:hover {
+  color: #c7d2fe;
+}
+
+:root[data-mc-theme="dark"] .mc-notice.mc-notice-info { background: var(--mc-info-soft); border-color: var(--mc-info-line); color: var(--mc-info-ink); }
+:root[data-mc-theme="dark"] .mc-notice.mc-notice-success { background: var(--mc-ok-soft); border-color: var(--mc-ok-line); color: var(--mc-ok-ink-strong); }
+:root[data-mc-theme="dark"] .mc-notice.mc-notice-danger { background: var(--mc-danger-soft); border-color: var(--mc-danger-line); color: var(--mc-danger-ink); }
+:root[data-mc-theme="dark"] .mc-notice-icon { background: rgba(255, 255, 255, 0.1); }
+
+:root[data-mc-theme="dark"] .mc-p-product { --mc-p-bg: #1c2444; --mc-p-border: #33407a; --mc-p-fg: #a5b4fc; }
+:root[data-mc-theme="dark"] .mc-p-price { --mc-p-bg: #0f2a22; --mc-p-border: #1f5a49; --mc-p-fg: #34d399; }
+:root[data-mc-theme="dark"] .mc-p-place { --mc-p-bg: #2a2210; --mc-p-border: #6b5518; --mc-p-fg: #fcd34d; }
+:root[data-mc-theme="dark"] .mc-p-promotion { --mc-p-bg: #2a1219; --mc-p-border: #6b1d33; --mc-p-fg: #fda4af; }
 
 /* ---------- Base ---------- */
 body {
@@ -168,6 +310,7 @@ a:hover {
 .mc-mt-3 { margin-top: 1.25rem; }
 .mc-mt-4 { margin-top: 1.75rem; }
 .mc-mt-5 { margin-top: 2.5rem; }
+.mc-mb-0 { margin-bottom: 0; }
 .mc-mb-1 { margin-bottom: 0.5rem; }
 .mc-mb-2 { margin-bottom: 0.85rem; }
 .mc-mb-3 { margin-bottom: 1.25rem; }
@@ -269,6 +412,17 @@ a:hover {
 .mc-btn-danger-soft:hover {
   background: #ffe4e6;
   color: #9f1239;
+}
+
+.mc-btn-danger {
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(225, 29, 72, 0.6);
+}
+
+.mc-btn-danger:hover {
+  color: #fff;
+  box-shadow: 0 14px 30px -10px rgba(225, 29, 72, 0.78);
 }
 
 .mc-btn-sm {
@@ -460,6 +614,43 @@ a:hover {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Chuông thông báo trên thanh điều hướng (đồng bộ với account.css) */
+.mc-bell {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--mc-line);
+  background: var(--mc-surface);
+  color: var(--mc-ink-soft);
+  text-decoration: none;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.mc-bell-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--mc-accent);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.mc-bell-count[hidden],
+.mc-bell-count:empty {
+  display: none;
 }
 
 .mc-nav-toggle {
@@ -1519,7 +1710,7 @@ a:hover {
   text-align: center;
   padding: 3rem 1.5rem;
   background: var(--mc-surface);
-  border: 1px dashed #cbd5e1;
+  border: 1px dashed var(--mc-dashed-line);
   border-radius: 20px;
 }
 
@@ -1572,7 +1763,7 @@ a:hover {
 }
 
 .mc-skeleton {
-  background: linear-gradient(90deg, #eef2f7 25%, #f8fafc 37%, #eef2f7 63%);
+  background: linear-gradient(90deg, var(--mc-skel-a) 25%, var(--mc-skel-b) 37%, var(--mc-skel-a) 63%);
   background-size: 400% 100%;
   animation: mc-shimmer 1.4s ease infinite;
   border-radius: 14px;
@@ -1600,9 +1791,9 @@ a:hover {
   gap: 0.85rem;
   padding: 1rem 1.15rem;
   border-radius: 16px;
-  border: 1px solid #fde68a;
-  background: #fffbeb;
-  color: #92400e;
+  border: 1px solid var(--mc-warn-line);
+  background: var(--mc-warn-soft);
+  color: var(--mc-warn-ink);
   font-size: 0.92rem;
 }
 
@@ -1636,21 +1827,21 @@ a:hover {
 }
 
 .mc-notice-info {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  color: #1e40af;
+  background: var(--mc-info-soft);
+  border-color: var(--mc-info-line);
+  color: var(--mc-info-ink);
 }
 
 .mc-notice-success {
-  background: #ecfdf5;
-  border-color: #a7f3d0;
-  color: #065f46;
+  background: var(--mc-ok-soft);
+  border-color: var(--mc-ok-line);
+  color: var(--mc-ok-ink-strong);
 }
 
 .mc-notice-danger {
-  background: #fff1f2;
-  border-color: #fecdd3;
-  color: #9f1239;
+  background: var(--mc-danger-soft);
+  border-color: var(--mc-danger-line);
+  color: var(--mc-danger-ink);
 }
 
 /* ---------- Preview page ---------- */
@@ -1898,8 +2089,8 @@ a:hover {
   align-self: flex-start;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--mc-neutral-soft);
+  color: var(--mc-ink-soft);
   font-size: 0.77rem;
   font-weight: 700;
   white-space: nowrap;
@@ -2296,7 +2487,7 @@ a:hover {
 .mc-topic-track {
   height: 8px;
   border-radius: 999px;
-  background: #eef2f7;
+  background: var(--mc-track);
   overflow: hidden;
   margin-top: 0.4rem;
 }
@@ -2340,7 +2531,7 @@ a:hover {
 .mc-mastery-track {
   height: 9px;
   border-radius: 999px;
-  background: #eef2f7;
+  background: var(--mc-track);
   overflow: hidden;
 }
 
@@ -2365,9 +2556,9 @@ a:hover {
   margin-top: 1.2rem;
   padding: 0.85rem 1rem;
   border-radius: 14px;
-  background: #fffbeb;
-  border: 1px solid #fde68a;
-  color: #92400e;
+  background: var(--mc-warn-soft);
+  border: 1px solid var(--mc-warn-line);
+  color: var(--mc-warn-ink);
   font-size: 0.86rem;
 }
 
@@ -2396,7 +2587,7 @@ a:hover {
 
 .mc-table td {
   padding: 0.8rem 0.75rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--mc-neutral-soft);
   vertical-align: middle;
 }
 
@@ -2423,7 +2614,7 @@ a:hover {
   align-items: center;
   gap: 0.8rem;
   padding: 0.75rem 0;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--mc-neutral-soft);
 }
 
 .mc-saved-row:last-child {
@@ -2538,8 +2729,8 @@ a:hover {
   gap: 0.1rem;
   padding: 0.4rem 0.2rem;
   border-radius: 10px;
-  background: #f1f5f9;
-  color: #94a3b8;
+  background: var(--mc-neutral-soft);
+  color: var(--mc-neutral-ink);
   font-size: 0.7rem;
   font-weight: 700;
   text-align: center;
@@ -2558,8 +2749,8 @@ a:hover {
 }
 
 .mc-mini-p.is-done {
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--mc-ok-soft);
+  color: var(--mc-ok-ink);
 }
 
 .mc-mine-card:not(.is-selected) {
@@ -2577,13 +2768,13 @@ a:hover {
 }
 
 .mc-reco a {
-  color: #92400e;
+  color: var(--mc-warn-ink);
   font-weight: 700;
   text-decoration: underline;
 }
 
 .mc-reco a:hover {
-  color: #78350f;
+  color: var(--mc-warn-ink-strong);
 }
 
 .mc-mine-actions {
@@ -2664,7 +2855,7 @@ a:hover {
   width: 30px;
   height: 30px;
   border-radius: 10px;
-  background: #f1f5f9;
+  background: var(--mc-neutral-soft);
   color: var(--mc-muted);
   display: grid;
   place-items: center;
@@ -2685,8 +2876,8 @@ a:hover {
 }
 
 .mc-step.is-done .mc-step-num {
-  background: #d1fae5;
-  color: #047857;
+  background: var(--mc-ok-soft-2);
+  color: var(--mc-ok-ink);
 }
 
 .mc-step-name {
@@ -2719,7 +2910,7 @@ a:hover {
   height: 54px;
   border-radius: 16px;
   background: var(--mc-p-bg, var(--mc-primary-soft));
-  border: 1px solid var(--mc-p-border, #e0e7ff);
+  border: 1px solid var(--mc-p-border, var(--mc-line));
   display: grid;
   place-items: center;
   font-size: 1.5rem;
@@ -2773,7 +2964,7 @@ a:hover {
 }
 
 .mc-char-count.is-ok {
-  color: #047857;
+  color: var(--mc-ok-ink);
 }
 
 .mc-error {
@@ -2793,8 +2984,8 @@ a:hover {
 .mc-guide-card {
   position: sticky;
   top: 94px;
-  background: linear-gradient(160deg, #eef2ff 0%, #faf5ff 100%);
-  border: 1px solid #e0e7ff;
+  background: var(--mc-guide-bg);
+  border: 1px solid var(--mc-guide-line);
   border-radius: 22px;
   padding: 1.4rem;
 }
@@ -2836,7 +3027,7 @@ a:hover {
 .mc-guide-tip {
   margin: 1rem 0 0;
   padding-top: 0.9rem;
-  border-top: 1px dashed #c7d2fe;
+  border-top: 1px dashed var(--mc-guide-tip-line);
   font-size: 0.8rem;
   color: var(--mc-muted);
 }
@@ -2930,14 +3121,14 @@ a:hover {
   place-items: center;
   font-size: 0.72rem;
   font-weight: 800;
-  background: #f1f5f9;
-  color: #94a3b8;
+  background: var(--mc-neutral-soft);
+  color: var(--mc-neutral-ink);
   flex-shrink: 0;
 }
 
 .mc-check-list li.is-done .mc-check-mark {
-  background: #d1fae5;
-  color: #047857;
+  background: var(--mc-ok-soft-2);
+  color: var(--mc-ok-ink);
 }
 
 /* ---------- Journey board ---------- */
@@ -3004,6 +3195,7 @@ a:hover {
   font-size: 0.9rem;
   font-weight: 800;
   line-height: 1.3;
+  margin: 0;
   color: var(--mc-ink);
 }
 
@@ -3021,7 +3213,7 @@ a:hover {
   font-weight: 700;
   padding: 0.12rem 0.5rem;
   border-radius: 999px;
-  background: #f1f5f9;
+  background: var(--mc-neutral-soft);
   color: var(--mc-muted);
   flex-shrink: 0;
 }
@@ -3101,7 +3293,7 @@ a:hover {
   width: 100%;
   margin-top: auto;
   padding: 0.5rem;
-  border: 1.5px dashed #cbd5e1;
+  border: 1.5px dashed var(--mc-dashed-line);
   border-radius: 11px;
   background: transparent;
   color: var(--mc-muted);
@@ -3162,7 +3354,7 @@ a:hover {
 }
 
 .mc-map-card {
-  background: radial-gradient(circle at 18% 12%, #eef2ff 0%, #ffffff 46%, #fff7fb 100%);
+  background: var(--mc-map-bg);
   border: 1px solid var(--mc-line);
   border-radius: 24px;
   padding: 1.25rem 1.25rem 1rem;
@@ -3202,18 +3394,18 @@ a:hover {
 }
 
 .mc-seg-axis {
-  stroke: #cbd5e1;
+  stroke: var(--mc-dashed-line);
   stroke-width: 1.5;
 }
 
 .mc-seg-grid {
-  stroke: #e2e8f0;
+  stroke: var(--mc-line);
   stroke-width: 1;
   stroke-dasharray: 4 6;
 }
 
 .mc-seg-axis-label {
-  fill: #64748b;
+  fill: var(--mc-muted);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -3229,7 +3421,7 @@ a:hover {
 }
 
 .mc-bubble circle {
-  stroke: #fff;
+  stroke: var(--mc-surface);
   stroke-width: 3;
   transition: stroke 0.2s ease, stroke-width 0.2s ease;
   filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.18));
@@ -3241,12 +3433,12 @@ a:hover {
 }
 
 .mc-bubble:focus-visible circle {
-  stroke: #0f172a;
+  stroke: var(--mc-ink);
   stroke-width: 3;
 }
 
 .mc-bubble.is-active circle {
-  stroke: #0f172a;
+  stroke: var(--mc-ink);
   stroke-width: 3.5;
 }
 
@@ -3267,7 +3459,7 @@ a:hover {
 }
 
 .mc-bubble-name {
-  fill: #334155;
+  fill: var(--mc-ink-soft);
   font-size: 11.5px;
   font-weight: 700;
   text-anchor: middle;
@@ -3442,8 +3634,8 @@ a:hover {
 }
 
 .mc-tag-neutral {
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--mc-neutral-soft);
+  color: var(--mc-ink-soft);
 }
 
 .mc-linked-list {
@@ -3691,22 +3883,22 @@ a:hover {
   margin-top: 1.25rem;
   padding: 1.2rem 1.35rem;
   border-radius: 18px;
-  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
-  border: 1px solid #a7f3d0;
+  background: linear-gradient(135deg, var(--mc-ok-soft) 0%, var(--mc-ok-soft) 100%);
+  border: 1px solid var(--mc-ok-line);
 }
 
 .mc-score-big {
   font-size: 2.3rem;
   font-weight: 800;
   line-height: 1;
-  color: #047857;
+  color: var(--mc-ok-ink);
   letter-spacing: -0.03em;
 }
 
 .mc-score-big small {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #059669;
+  color: var(--mc-ok-ink-mid);
 }
 
 .mc-score-info {
@@ -3718,12 +3910,12 @@ a:hover {
   font-size: 0.95rem;
   font-weight: 800;
   margin: 0 0 0.2rem;
-  color: #065f46;
+  color: var(--mc-ok-ink-strong);
 }
 
 .mc-score-info p {
   font-size: 0.83rem;
-  color: #047857;
+  color: var(--mc-ok-ink);
   margin: 0;
 }
 
@@ -3766,7 +3958,7 @@ a:hover {
 .mc-score-track {
   height: 8px;
   border-radius: 999px;
-  background: #eef2f7;
+  background: var(--mc-track);
   overflow: hidden;
 }
 
@@ -3883,6 +4075,50 @@ a:hover {
   font-size: 0.8rem;
   color: var(--mc-muted);
   margin: 0 0 0.75rem;
+}
+
+/* ---------- Tiện ích bổ sung ---------- */
+.mc-linked-brand {
+  margin-left: auto;
+  color: var(--mc-muted);
+  font-weight: 500;
+}
+
+.mc-persona-stat b.mc-persona-income {
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.mc-ex-subhead {
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 1.4rem 0 0;
+}
+
+.mc-studio-heading {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.mc-label-opt {
+  font-weight: 500;
+  color: var(--mc-muted);
+}
+
+.mc-picker-hint {
+  font-size: 0.82rem;
+  color: var(--mc-muted);
+  font-weight: 600;
+}
+
+.mc-gallery-note {
+  font-size: 0.84rem;
+  color: var(--mc-muted);
+}
+
+.mc-dialog textarea.form-control {
+  resize: vertical;
+  line-height: 1.55;
 }
 
 /* ---------- Toast ---------- */

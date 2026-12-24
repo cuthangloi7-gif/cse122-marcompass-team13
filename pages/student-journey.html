@@ -60,7 +60,7 @@
       <form id="touchForm" novalidate>
         <div class="form-group mc-mb-3">
           <label class="form-label" for="tStage">Giai đoạn <span aria-hidden="true">*</span></label>
-          <select class="form-control" id="tStage" name="stage" required>
+          <select class="form-control" id="tStage" name="stage" required aria-describedby="tStageError">
             <option value="0">1. 👀 Nhận biết</option>
             <option value="1">2. 🤔 Cân nhắc</option>
             <option value="2">3. 🛒 Mua</option>
@@ -72,13 +72,13 @@
 
         <div class="form-group mc-mb-3">
           <label class="form-label" for="tTouchpoint">Điểm chạm <span aria-hidden="true">*</span></label>
-          <input type="text" class="form-control" id="tTouchpoint" name="touchpoint" maxlength="80" placeholder="vd: Fanpage Facebook, Cửa hàng, Email nhắc lại…" autocomplete="off" required>
+          <input type="text" class="form-control" id="tTouchpoint" name="touchpoint" maxlength="80" placeholder="vd: Fanpage Facebook, Cửa hàng, Email nhắc lại…" autocomplete="off" required aria-describedby="tTouchpointError">
           <p class="mc-error" id="tTouchpointError" hidden></p>
         </div>
 
         <div class="form-group mc-mb-3">
           <label class="form-label" for="tEmotion">Cảm xúc của khách hàng <span aria-hidden="true">*</span></label>
-          <select class="form-control" id="tEmotion" name="emotion" required>
+          <select class="form-control" id="tEmotion" name="emotion" required aria-describedby="tEmotionError">
             <option value="Tò mò">🤔 Tò mò</option>
             <option value="Hào hứng">😄 Hào hứng</option>
             <option value="Phân vân">😕 Phân vân</option>
@@ -92,7 +92,7 @@
 
         <div class="form-group">
           <label class="form-label" for="tTask">Nhiệm vụ marketing <span aria-hidden="true">*</span></label>
-          <textarea class="form-control" id="tTask" name="marketingTask" rows="3" maxlength="200" placeholder="vd: Chạy quảng cáo video ngắn giới thiệu sản phẩm để thu hút sự chú ý…" style="resize: vertical; line-height: 1.55;"></textarea>
+          <textarea class="form-control" id="tTask" name="marketingTask" rows="3" maxlength="200" placeholder="vd: Chạy quảng cáo video ngắn giới thiệu sản phẩm để thu hút sự chú ý…" aria-describedby="tTaskError"></textarea>
           <p class="mc-error" id="tTaskError" hidden></p>
         </div>
       </form>
@@ -113,7 +113,7 @@
     </div>
     <div class="dialog-footer">
       <button type="button" class="mc-btn mc-btn-outline" data-dialog-close>Giữ lại</button>
-      <button type="button" class="mc-btn mc-btn-primary" id="deleteConfirmBtn">Xoá điểm chạm</button>
+      <button type="button" class="mc-btn mc-btn-danger" id="deleteConfirmBtn">Xoá điểm chạm</button>
     </div>
   </dialog>
 

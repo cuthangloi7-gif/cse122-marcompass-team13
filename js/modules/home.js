@@ -1,8 +1,40 @@
 import { list } from "../api.js";
-import { initLayout, showToast, escapeHtml, pageUrl } from "../main.js";
+import { initLayout, showToast, escapeHtml, pageUrl, ROLE_HOME, roleLabel } from "../main.js";
 import { CAMPAIGN_STATUS } from "../constants.js";
 
-initLayout({ active: "home" });
+const user = initLayout({ active: "home" });
+
+const DASHBOARD_LABELS = {
+  student: "Vào Dashboard sinh viên",
+  teacher: "Vào Dashboard giảng viên",
+  admin: "Vào trang quản trị"
+};
+
+function applyLoggedInCtas(sessionUser) {
+  if (!sessionUser) return;
+  const roleHome = pageUrl(ROLE_HOME[sessionUser.role] || ROLE_HOME.student);
+  const label = DASHBOARD_LABELS[sessionUser.role] || DASHBOARD_LABELS.student;
+
+  const heroCta = document.querySelector("[data-home-hero-cta]");
+  if (heroCta) {
+    heroCta.href = roleHome;
+    heroCta.textContent = label;
+  }
+
+  const ctaTitle = document.querySelector("[data-home-cta-title]");
+  if (ctaTitle) ctaTitle.textContent = `Chào ${sessionUser.name}, tiếp tục hành trình của bạn!`;
+  const ctaText = document.querySelector("[data-home-cta-text]");
+  if (ctaText) {
+    ctaText.textContent = `Bạn đang đăng nhập với vai trò ${roleLabel(sessionUser.role)}. Mở lại Dashboard để xem tiến độ, hoặc ghé bộ case study để ôn nhanh 4P.`;
+  }
+  const ctaActions = document.querySelector("[data-home-cta-actions]");
+  if (ctaActions) {
+    ctaActions.innerHTML = `<a class="mc-btn mc-btn-light mc-btn-lg" href="${roleHome}">${escapeHtml(label)}</a>
+      <a class="mc-btn mc-btn-ghost mc-btn-lg" href="${pageUrl("visitor-campaign-gallery.html")}">Xem bộ case study</a>`;
+  }
+}
+
+applyLoggedInCtas(user);
 
 const params = new URLSearchParams(location.search);
 if (params.get("logout")) {

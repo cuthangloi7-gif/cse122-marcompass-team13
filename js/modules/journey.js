@@ -70,7 +70,7 @@ function stageMarkup(stage, idx, listTouches) {
     <div class="mc-stage-head">
       <span class="mc-stage-dot" aria-hidden="true">${stage.icon}</span>
       <div>
-        <div class="mc-stage-name">${idx + 1}. ${stage.name}</div>
+        <h2 class="mc-stage-name">${idx + 1}. ${stage.name}</h2>
         <div class="mc-stage-desc">${stage.desc}</div>
       </div>
       <span class="mc-stage-count" title="Số điểm chạm">${items.length}</span>
@@ -84,7 +84,7 @@ function touchMarkup(t) {
   const title = escapeHtml(t.touchpoint);
   return `<article class="mc-touch" data-touch-id="${t.id}">
     <div class="mc-touch-top">
-      <h4 class="mc-touch-title">${title}</h4>
+      <h3 class="mc-touch-title">${title}</h3>
       <div class="mc-touch-actions">
         <button type="button" class="mc-icon-btn" data-edit-touch="${t.id}" aria-label="Sửa điểm chạm ${title}" title="Sửa điểm chạm">${icon("edit", 14)}</button>
         <button type="button" class="mc-icon-btn is-danger" data-delete-touch="${t.id}" aria-label="Xoá điểm chạm ${title}" title="Xoá điểm chạm">${icon("trash", 14)}</button>
@@ -134,6 +134,10 @@ function renderAll() {
       </div>
       <a class="mc-btn mc-btn-soft mc-btn-sm" href="${pageUrl("student-campaign-sim.html")}?campaign=${c.id}">← Studio 4P</a>
     </div>
+    ${c.createdBy !== user.id ? `<div class="mc-notice mc-notice-info mc-mb-3">
+      <span class="mc-notice-icon" aria-hidden="true">ℹ️</span>
+      <div class="mc-notice-body"><p><strong>Case study của giảng viên.</strong> Bạn có thể thêm, sửa, xoá điểm chạm để luyện tập; thay đổi chỉ lưu trên trình duyệt của bạn.</p></div>
+    </div>` : ""}
     <div class="mc-journey-board" id="journeyBoard">
       ${STAGES.map((s, idx) => stageMarkup(s, idx, listTouches)).join("")}
     </div>
@@ -367,6 +371,7 @@ function renderFatalError() {
 }
 
 async function loadJourney() {
+  if (!user) return;
   try {
     const [campaigns, journeys] = await Promise.all([list("campaigns"), list("journeys")]);
     state.campaigns = campaigns

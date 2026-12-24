@@ -135,6 +135,17 @@ function cardMarkup(c) {
     </div>`;
   }).join("");
 
+  const doneNames = P_KEYS.filter((key) => isBranchDone(mix[key])).map((key) => P_GUIDES[key].name);
+  const todoNames = P_KEYS.filter((key) => !isBranchDone(mix[key])).map((key) => P_GUIDES[key].name);
+  let progressLabel;
+  if (!doneNames.length) {
+    progressLabel = `Tiến độ 4 nhánh 4P của ${c.name}: chưa điền nhánh nào (${todoNames.join(", ")})`;
+  } else if (!todoNames.length) {
+    progressLabel = `Tiến độ 4 nhánh 4P của ${c.name}: đã điền đủ 4/4 nhánh (${doneNames.join(", ")})`;
+  } else {
+    progressLabel = `Tiến độ 4 nhánh 4P của ${c.name}: đã điền ${doneNames.length}/4 nhánh (${doneNames.join(", ")}); chưa điền ${todoNames.join(", ")}`;
+  }
+
   return `<article class="mc-mine-card${selected ? " is-selected" : ""}" data-campaign-id="${c.id}">
     <div class="mc-mine-head">
       <span class="mc-mine-emoji mc-cover-${escapeHtml(c.color || "indigo")}" aria-hidden="true">${escapeHtml(c.icon || "🚀")}</span>
@@ -144,9 +155,9 @@ function cardMarkup(c) {
       </div>
       <span class="badge badge-subtle theme-${st.theme}">${st.label}</span>
     </div>
-    <div class="mc-mini-progress" role="img" aria-label="Tiến độ 4 nhánh 4P của ${escapeHtml(c.name)}">${progress}</div>
+    <div class="mc-mini-progress" role="img" aria-label="${escapeHtml(progressLabel)}">${progress}</div>
     <div class="mc-mine-actions">
-      <button type="button" class="mc-btn mc-btn-primary mc-btn-sm" data-select="${c.id}">${selected ? "Đang mở" : "Mở chiến dịch"}</button>
+      <button type="button" class="mc-btn mc-btn-primary mc-btn-sm" data-select="${c.id}" aria-pressed="${selected}">${selected ? "Đang mở" : "Mở chiến dịch"}</button>
       <button type="button" class="mc-btn mc-btn-outline mc-btn-sm" data-edit="${c.id}">Sửa thông tin</button>
       <a class="mc-btn mc-btn-soft mc-btn-sm" href="${pageUrl("student-journey.html")}?campaign=${c.id}">Journey →</a>
     </div>
@@ -335,7 +346,7 @@ function renderAll() {
   content.innerHTML = `
     <div class="mc-studio-top">
       <div>
-        <h2 class="mc-section-title" style="font-size: 1.2rem; margin: 0;">Chiến dịch của tôi <span class="badge badge-subtle theme-primary">${mine.length}</span></h2>
+        <h2 class="mc-section-title mc-studio-heading">Chiến dịch của tôi <span class="badge badge-subtle theme-primary">${mine.length}</span></h2>
         <p class="mc-panel-sub">Chọn một chiến dịch bên dưới để tiếp tục xây dựng 4 nhánh.</p>
       </div>
     </div>
@@ -781,6 +792,7 @@ function renderFatalError() {
 }
 
 async function loadSim() {
+  if (!user) return;
   try {
     const [campaigns, mixes, segments] = await Promise.all([list("campaigns"), list("mktMixes"), list("segments")]);
     state.campaigns = campaigns;

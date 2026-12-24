@@ -813,7 +813,7 @@
         file: 'student-dashboard.html',
         video: 'SV1-04-student-dashboard.mp4',
         m11: 'Theo dõi mức thành thạo 4P',
-        note: `Lời chào “Xin chào, Nam Khánh!” kèm Lớp 67CNTT1 · MSSV 2551271167. 4 thẻ KPI tính trực tiếp từ dữ liệu: Bài đã nộp 3/5 (2 đã chấm · 1 chờ chấm · 1 cần nộp lại), Điểm trung bình 7,8/10, Chương hoàn thành 2/5, Chiến dịch của tôi 1. Bảng “Tiến độ theo chương” quy ước Đã chấm = 100%, Đang chờ chấm = 60%, Bị từ chối = 30%. Biểu đồ “Thành thạo 4P” (Sản phẩm 83%, Giá 75%, Phân phối 78%, Truyền thông 75%) tự chỉ ra nhánh yếu nhất là Giá (75%) kèm lối tắt ôn lại. Thẻ chiến dịch “Sổ tay học tập Nota” — Nota Studio · 2/4 nhánh 4P đã điền · Bản nháp.`
+        note: `Lời chào “Xin chào, Nam Khánh!” kèm Lớp 67CNTT1 · MSSV 2551271167. 4 thẻ KPI tính trực tiếp từ dữ liệu: Bài đã nộp 4/5 (2 đã chấm · 1 chờ chấm · 1 cần nộp lại), Điểm trung bình 7,8/10, Chương hoàn thành 2/5, Chiến dịch của tôi 1. Bảng “Tiến độ theo chương” quy ước Đã chấm = 100%, Đang chờ chấm = 60%, Bị từ chối = 30%. Biểu đồ “Thành thạo 4P” (Sản phẩm 83%, Giá 75%, Phân phối 78%, Truyền thông 75%) tự chỉ ra các nhánh yếu nhất là Giá và Truyền thông (75%) kèm lối tắt ôn lại. Thẻ chiến dịch “Sổ tay học tập Nota” — Nota Studio · 2/4 nhánh 4P đã điền · Bản nháp.`
       },
       {
         id: 'student-campaign-sim', num: '05', role: 'Sinh viên', crud: 'C/R/U',
@@ -1049,7 +1049,7 @@
         need: 'Sản phẩm tiện lợi, giá sinh viên, ưu đãi theo nhóm; thông tin nhanh, dễ hiểu trên mạng xã hội.',
         pain: 'Ngân sách hạn chế, ít thời gian, sợ mua phải hàng kém chất lượng không rõ nguồn gốc.',
         behavior: 'Mua theo trải nghiệm bạn bè giới thiệu, thích thử sản phẩm mới và chia sẻ trong nhóm học tập.',
-        channels: 'Facebook, TikTok, Zalo, cửa hàng gần trường.',
+        channels: 'Facebook, TikTok, Zalo, Cửa hàng gần trường',
         cases: 'Cà phê sạch Ecom · Ứng dụng FluentGo'
       },
       {
@@ -1099,7 +1099,7 @@
         prompt: 'Đọc phần mô tả chiến dịch Cà phê sạch Ecom và phân tích từng nhánh 4P (Sản phẩm, Giá, Phân phối, Truyền thông). Mỗi nhánh cần nêu rõ quyết định marketing và lý do phù hợp với phân khúc mục tiêu.',
         score: 8.5, pScores: { product: 9, price: 8, place: 8.5, promotion: 8.5 },
         submittedAt: '04/12/2026', gradedAt: '06/12/2026',
-        feedback: 'Phân tích tốt nhánh Sản phẩm và Giá, dẫn chứng cụ thể từ mô tả chiến dịch. Nhánh Phân phối cần làm rõ hơn vai trò của kênh online so với cửa hàng trong trường.',
+        feedback: 'Phân tích tốt nhánh Sản phẩm, dẫn chứng cụ thể từ mô tả chiến dịch. Nhánh Giá cần làm rõ hơn cơ sở định giá và mức ưu đãi dành cho sinh viên; nhánh Phân phối nên tách bạch vai trò của kênh online với cửa hàng trong trường.',
         answers: {
           product: 'Ecom Coffee bán cà phê hạt Arabica – Robusta rang xay nguyên chất trong túi giấy kraft 250g và 500g, có tuỳ chọn xay sẵn theo phong cách pha (phin, máy, cold brew). Bao bì kraft gợi cảm giác mộc mạc, dễ tái chế, phù hợp với hình ảnh “cà phê sạch” và túi 250g có giá vừa túi tiền sinh viên.',
           price: 'Giá lẻ 85.000đ/250g và 160.000đ/500g, combo 2 túi 150.000đ giúp khách mua nhiều hơn, sinh viên được giảm 10% khi đưa thẻ sinh viên. Đây là chiến lược giá theo phân khúc: giá dễ tiếp cận với sinh viên nhưng vẫn giữ được biên lợi nhuận nhờ bán theo túi và combo.',
@@ -2022,7 +2022,7 @@ https://drive.google.com/drive/folders/xxxxxxxxxxxxxxxx`;
           { id: 1, title: 'Phân tích 4P chiến dịch Cà phê sạch Ecom', st: 'Đã chấm', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', score: '8,5/10', date: '04/12/2026' }
         ];
         const kpis = [
-          { icon: '📝', tone: 'bg-indigo-50 text-mcNavy', label: 'Bài đã nộp', val: '3<small class="text-xs font-bold text-slate-400">/5</small>', note: '2 đã chấm · 1 chờ chấm · 1 cần nộp lại' },
+          { icon: '📝', tone: 'bg-indigo-50 text-mcNavy', label: 'Bài đã nộp', val: '4<small class="text-xs font-bold text-slate-400">/5</small>', note: '2 đã chấm · 1 chờ chấm · 1 cần nộp lại' },
           { icon: '🏅', tone: 'bg-emerald-50 text-emerald-700', label: 'Điểm trung bình', val: '7,8<small class="text-xs font-bold text-slate-400">/10</small>', note: 'Tính từ 2 bài đã chấm' },
           { icon: '📚', tone: 'bg-amber-50 text-amber-700', label: 'Chương hoàn thành', val: '2<small class="text-xs font-bold text-slate-400">/5</small>', note: 'Chương 1 và Chương 2 đạt 100%' },
           { icon: '🚀', tone: 'bg-rose-50 text-rose-700', label: 'Chiến dịch của tôi', val: '1', note: 'Sổ tay học tập Nota · Bản nháp' }
@@ -2104,8 +2104,8 @@ https://drive.google.com/drive/folders/xxxxxxxxxxxxxxxx`;
                     </div>
                   `).join('')}
                   <div class="rounded-lg bg-amber-50 border border-amber-200 p-2.5 text-[10px] text-amber-900 leading-snug">
-                    🎯 <b>Nhánh yếu nhất hiện tại là Giá (75%)</b> —<br>
-                    <button onclick="state.exSelectedId=3; selectMockupScreen('student-exercise')" class="font-bold text-mcNavy underline cursor-pointer">ôn lại qua bài tập Giày chạy VeloRun →</button>
+                    🎯 <b>Các nhánh yếu nhất hiện tại là Giá và Truyền thông (75%)</b> —<br>
+                    <button onclick="state.exSelectedId=2; selectMockupScreen('student-exercise')" class="font-bold text-mcNavy underline cursor-pointer">ôn lại qua bài tập Trà sữa Nhà Lá →</button>
                   </div>
                 </div>
                 <div class="bg-white border border-mcBorder rounded-xl p-3.5 space-y-2">

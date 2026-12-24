@@ -12,12 +12,13 @@ const PLOT = { left: 60, right: 560, top: 30, bottom: 350 };
 const state = {
   segments: [],
   campaigns: [],
+  geo: new Map(),
   selectedId: null,
   loaded: false
 };
 
 /* ---------- Toạ độ bong bóng ---------- */
-function bubbleGeo(seg) {
+function rawBubbleGeo(seg) {
   return {
     cx: PLOT.left + seg.x * (PLOT.right - PLOT.left),
     cy: PLOT.bottom - seg.y * (PLOT.bottom - PLOT.top),
@@ -25,10 +26,50 @@ function bubbleGeo(seg) {
   };
 }
 
+/* Đẩy nhẹ các bong bóng sát/chồng nhau ra xa để viền không dính vào nhau */
+const BUBBLE_GAP = 4;
+
+function resolveBubbleGeo(segments) {
+  const list = segments.map((seg) => rawBubbleGeo(seg));
+  for (let pass = 0; pass < 8; pass += 1) {
+    let moved = false;
+    for (let i = 0; i < list.length; i += 1) {
+      for (let j = i + 1; j < list.length; j += 1) {
+        const a = list[i];
+        const b = list[j];
+        const dx = b.cx - a.cx;
+        const dy = b.cy - a.cy;
+        const dist = Math.hypot(dx, dy) || 0.01;
+        const min = a.r + b.r + BUBBLE_GAP;
+        if (dist < min) {
+          const push = (min - dist) / 2;
+          const ux = dx / dist;
+          const uy = dy / dist;
+          a.cx -= ux * push;
+          a.cy -= uy * push;
+          b.cx += ux * push;
+          b.cy += uy * push;
+          moved = true;
+        }
+      }
+    }
+    if (!moved) break;
+  }
+  list.forEach((g) => {
+    g.cx = Math.min(VB_W - g.r - 8, Math.max(g.r + 8, g.cx));
+    g.cy = Math.min(PLOT.bottom - 6, Math.max(g.r + 8, g.cy));
+  });
+  return new Map(segments.map((seg, idx) => [seg.id, list[idx]]));
+}
+
+function bubbleGeo(seg) {
+  return state.geo.get(seg.id) || rawBubbleGeo(seg);
+}
+
 function splitName(name) {
   const words = String(name || "").trim().split(/\s+/).filter(Boolean);
   if (words.length <= 1) return [name];
-  const mid = Math.ceil(words.length / 2);
+  const mid = Math.max(1, Math.floor(words.length / 2));
   return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
 }
 
@@ -98,9 +139,9 @@ function bubbleMarkup(seg, lab) {
     .join("");
   const label = `${seg.name}: ${seg.share}% thị phần, ${seg.age} tuổi, thu nhập ${seg.income}`;
   return `<g class="mc-bubble${active ? " is-active" : ""}" data-seg-id="${seg.id}" tabindex="0" role="button" aria-pressed="${active}" aria-label="${escapeHtml(label)}">
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="${escapeHtml(seg.color)}"></circle>
-    <text class="mc-bubble-emoji" x="${cx}" y="${cy - 9}" aria-hidden="true">${escapeHtml(seg.emoji)}</text>
-    <text class="mc-bubble-share" x="${cx}" y="${cy + 15}" aria-hidden="true">${seg.share}%</text>
+    <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${escapeHtml(seg.color)}"></circle>
+    <text class="mc-bubble-emoji" x="${cx.toFixed(1)}" y="${(cy - 9).toFixed(1)}" aria-hidden="true">${escapeHtml(seg.emoji)}</text>
+    <text class="mc-bubble-share" x="${cx.toFixed(1)}" y="${(cy + 15).toFixed(1)}" aria-hidden="true">${seg.share}%</text>
     ${nameLines}
   </g>`;
 }
@@ -143,6 +184,13 @@ function mapMarkup() {
   </div>`;
 }
 
+function cleanChannel(raw) {
+  const text = String(raw || "")
+    .replace(/[.;]+$/g, "")
+    .trim();
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : "";
+}
+
 function personaMarkup(seg) {
   if (!seg) {
     return `<div class="mc-inline-empty">Chọn một phân khúc trên bản đồ để xem chân dung khách hàng.</div>`;
@@ -150,7 +198,7 @@ function personaMarkup(seg) {
   const linked = state.campaigns.filter((c) => c.segmentId === seg.id);
   const channels = String(seg.channels || "")
     .split(/[,;]/)
-    .map((s) => s.trim())
+    .map(cleanChannel)
     .filter(Boolean);
 
   const linkedHtml = linked.length
@@ -159,11 +207,11 @@ function personaMarkup(seg) {
           (c) => `<a class="mc-linked-item" href="${pageUrl("visitor-sim-preview.html")}?campaign=${c.id}">
             <span aria-hidden="true">${escapeHtml(c.icon || "🚀")}</span>
             <span>${escapeHtml(c.name)}</span>
-            <span style="margin-left: auto; color: var(--mc-muted); font-weight: 500;">${escapeHtml(c.brand)}</span>
+            <span class="mc-linked-brand">${escapeHtml(c.brand)}</span>
           </a>`
         )
         .join("")
-    : `<p class="mc-panel-sub" style="margin: 0;">Chưa có case study nào nhắm tới phân khúc này.</p>`;
+    : `<p class="mc-panel-sub mc-mb-0">Chưa có case study nào nhắm tới phân khúc này.</p>`;
 
   return `<div class="mc-persona-head">
       <span class="mc-persona-emoji" aria-hidden="true">${escapeHtml(seg.emoji)}</span>
@@ -176,7 +224,7 @@ function personaMarkup(seg) {
     <div class="mc-persona-stats">
       <div class="mc-persona-stat"><b>${escapeHtml(seg.age)}</b><span>Độ tuổi</span></div>
       <div class="mc-persona-stat"><b>${seg.share}%</b><span>Thị phần</span></div>
-      <div class="mc-persona-stat"><b style="font-size: 0.78rem; line-height: 1.35;">${escapeHtml(seg.income)}</b><span>Thu nhập</span></div>
+      <div class="mc-persona-stat"><b class="mc-persona-income">${escapeHtml(seg.income)}</b><span>Thu nhập</span></div>
     </div>
     <div class="mc-persona-section">
       <p class="mc-persona-label">Nhu cầu chính</p>
@@ -264,7 +312,7 @@ function renderAll() {
 
   content.innerHTML = `<div class="mc-segment-layout">
     ${mapMarkup()}
-    <aside class="mc-persona" id="personaPanel" aria-label="Chân dung khách hàng"${selected ? ` style="--seg-color: ${escapeHtml(selected.color)};"` : ""}>
+    <aside class="mc-persona" id="personaPanel" aria-label="Chân dung khách hàng" aria-live="polite"${selected ? ` style="--seg-color: ${escapeHtml(selected.color)};"` : ""}>
       ${personaMarkup(selected)}
     </aside>
   </div>`;
@@ -287,6 +335,7 @@ async function loadSegments() {
   try {
     const [segments, campaigns] = await Promise.all([list("segments"), list("campaigns")]);
     state.segments = segments.sort((a, b) => a.id - b.id);
+    state.geo = resolveBubbleGeo(state.segments);
     state.campaigns = campaigns.filter((c) => c.isPublic).sort((a, b) => a.id - b.id);
     state.loaded = true;
     if (!state.segments.length) {

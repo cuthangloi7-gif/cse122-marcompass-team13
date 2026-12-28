@@ -260,7 +260,7 @@ Mọi frame đều bắt đầu bằng **Header** và kết thúc bằng **Foote
 ### Frame `SV1-09 · Bài tập thực hành` — 1440×1500 (+ 4 biến thể + dialog)
 
 1. Header sinh viên, mục "Bài tập" active.
-2. Đầu trang: eyebrow "Bài tập thực hành", H1 "Bài tập phân tích 4P", mô tả 1 dòng.
+2. Đầu trang: eyebrow "Bài tập thực hành", H1 "Bài tập phân tích chiến dịch", mô tả 1 dòng (đề có thể hỏi về 4P, hành trình khách hàng, phân khúc thị trường, thương hiệu… — form sinh ra theo danh sách câu hỏi `questions` của từng đề; 5 bài mẫu đều là 4P).
 3. **Bố cục 2 cột**:
    - **Trái 380px — danh sách**:
      - Hàng chip lọc (pill, đang chọn tím): `Tất cả 5` · `Chưa làm 1` · `Đang chờ chấm 1` · `Đã chấm 2` · `Bị từ chối 1`.
@@ -268,14 +268,14 @@ Mọi frame đều bắt đầu bằng **Header** và kết thúc bằng **Foote
      - 5 thẻ bài (thẻ đang chọn viền tím nền tím nhạt): tên bài (đậm, 2 dòng tối đa), hàng dưới: badge trạng thái (+ "· 8,5/10" nếu đã chấm) + "Hạn 20/12/2026".
    - **Phải — chi tiết bài** (thẻ trắng bo 22px):
      - Đầu: badge trạng thái + H2 tên bài + dòng meta (📚 Chủ đề · 📅 Hạn · 🔗 Case study liên quan · 🎯 Phân khúc · Điểm tối đa 10) + đoạn đề bài.
-     - **Biến thể A — Chưa làm (form)**: 4 khối nhánh 4P xếp dọc, mỗi khối: vạch màu trái + ô icon + "📦 Sản phẩm — Product" + dòng gợi ý (hint) + textarea + bộ đếm "82 / 30 ký tự tối thiểu"; khối 2 vẽ trạng thái lỗi viền đỏ để thấy validate; cuối: dòng "Tối thiểu 30 ký tự mỗi nhánh" + nút chính "Nộp bài ✓".
-     - **Biến thể B — Đã chấm**: banner điểm nền xanh lá nhạt bo 18px: số lớn "8,5/10" + "Đề: Phân tích 4P cho Cà phê sạch Ecom" + "Chấm ngày ..."; mục "Điểm từng nhánh 4P": 4 hàng — 📦 Sản phẩm `9,0` (thanh 90%), 💰 Giá `8,0` (80%), 🚚 Phân phối `8,5` (85%), 📣 Truyền thông `8,0` (80%) — thanh màu theo nhánh + số bên phải; hộp nhận xét nền xám nhạt viền trái tím: "**Nhận xét của giảng viên**" + 2–3 câu; mục "Bài làm của bạn": 4 khối 4P tóm tắt; khối gập `<details>` mở sẵn: "📖 Đáp án tham khảo từ case study Cà phê sạch Ecom" + ghi chú + 4 khối 4P.
-     - **Biến thể C — Đang chờ chấm** (vẽ thay thế phần đầu hoặc đặt frame riêng): banner xanh dương nhạt "⏳ Bài đã nộp — đang chờ giảng viên chấm" + thời điểm nộp + mục "📝 Bài làm đã nộp" 4 khối 4P.
-     - **Biến thể D — Bị từ chối**: banner đỏ nhạt "Bài làm bị từ chối" + nhận xét giảng viên + form 4 nhánh điền sẵn + nút "Nộp lại bài ✓".
+     - **Biến thể A — Chưa làm (form)**: mỗi câu hỏi của đề (bài mẫu: 4 nhánh 4P) là một khối xếp dọc, mỗi khối: vạch màu trái + ô icon + "📦 Sản phẩm — Product" + dòng gợi ý (hint) + textarea + bộ đếm "82 / 30 ký tự tối thiểu"; khối 2 vẽ trạng thái lỗi viền đỏ để thấy validate; cuối: dòng "Mỗi câu cần tối thiểu 30 ký tự" + nút chính "Nộp bài ✓". Câu hỏi về hành trình khách hàng / phân khúc thị trường / thương hiệu dùng cùng bố cục, icon 🗺️ / 🎯 / 🏷️.
+     - **Biến thể B — Đã chấm**: banner điểm nền xanh lá nhạt bo 18px: số lớn "8,5/10" + "Đề: Phân tích 4P cho Cà phê sạch Ecom" + "Chấm ngày ..."; mục "Điểm từng phần": 4 hàng — 📦 Sản phẩm `9,0` (thanh 90%), 💰 Giá `8,0` (80%), 🚚 Phân phối `8,5` (85%), 📣 Truyền thông `8,0` (80%) — thanh màu theo phần + số bên phải; hộp nhận xét nền xám nhạt viền trái tím: "**Nhận xét của giảng viên**" + 2–3 câu; mục "Bài làm của bạn": các khối tương ứng từng câu hỏi; khối gập `<details>` mở sẵn: "📖 Đáp án tham khảo từ case study Cà phê sạch Ecom" + ghi chú + từng câu hỏi kèm dữ liệu gốc (4P từ mô tả chiến dịch, hành trình từ Customer Journey, phân khúc từ Bản đồ phân khúc).
+     - **Biến thể C — Đang chờ chấm** (vẽ thay thế phần đầu hoặc đặt frame riêng): banner xanh dương nhạt "⏳ Bài đã nộp — đang chờ giảng viên chấm" + thời điểm nộp + mục "📝 Bài làm đã nộp" các khối câu trả lời.
+     - **Biến thể D — Bị từ chối**: banner đỏ nhạt "Bài làm bị từ chối" + nhận xét giảng viên + form các câu hỏi điền sẵn + nút "Nộp lại bài ✓".
 4. **Frame phụ `SV1-09b · Hộp thoại xác nhận nộp`**: dialog 480px: tiêu đề "Nộp bài tập?", đoạn "Sau khi nộp, bài làm sẽ được gửi tới giảng viên và chuyển sang trạng thái Đang chờ chấm. Bạn có thể xem lại bài làm đã nộp.", chân: "Xem lại bài" (viền) + "Nộp bài" (chính).
 5. Footer.
 
-*Ý nói khi quay OBS:* cột trái lọc theo trạng thái để biết bài nào cần làm; bên phải là 4 trạng thái nghiệp vụ: làm → chờ chấm → đã chấm (kèm điểm từng nhánh + nhận xét + đáp án tham khảo) → bị từ chối thì làm lại.
+*Ý nói khi quay OBS:* cột trái lọc theo trạng thái để biết bài nào cần làm; bên phải là 4 trạng thái nghiệp vụ: làm → chờ chấm → đã chấm (kèm điểm từng phần + nhận xét + đáp án tham khảo) → bị từ chối thì làm lại; form làm bài sinh động theo câu hỏi của đề nên đề về hành trình khách hàng hay phân khúc cũng hiển thị đúng.
 
 ## 4. Trang 02 · Mobile (375×812)
 
@@ -315,7 +315,7 @@ Vẽ 4 frame chính (có thể thêm frame menu mở):
 
 - [ ] Đủ 4 trang: Luồng, Desktop (9 frame chính + các frame phụ dialog/biến thể), Mobile (≥4 frame), Thành phần.
 - [ ] Tên frame đúng: `SV1-01 · Trang chủ` … `SV1-09 · Bài tập`, `SV1-M1` … `SV1-M4`.
-- [ ] Chữ Việt có dấu đầy đủ, không còn chữ tiếng Anh ngoài tên nhánh 4P (Product/Price/Place/Promotion) và nhãn phụ.
+- [ ] Chữ Việt có dấu đầy đủ, không còn chữ tiếng Anh ngoài tên nhánh 4P (Product/Price/Place/Promotion), tên phần bổ sung (Customer Journey/Segmentation/Brand) và nhãn phụ.
 - [ ] Màu dùng đúng bảng màu ở mục 0 (ít nhất: nút chính tím, gradient thương hiệu, nền `#F5F7FB`, footer tối).
 - [ ] Bật chia sẻ **Anyone with the link → Viewer**, dán link vào `design/figma-link.txt` (thay dòng "Chua co -> ...").
 - [ ] (Tuỳ chọn) Xuất PNG từng frame vào `design/mockups/` để minh chứng kép.

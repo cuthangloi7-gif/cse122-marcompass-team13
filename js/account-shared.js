@@ -227,7 +227,7 @@ export async function buildNotifications(user) {
     mine
       .filter((s) => s.status === "graded")
       .forEach((s) =>
-        push(`graded-${s.id}`, "🎯", `Bài “${(exercises.find((e) => e.id === s.exerciseId) || {}).title || s.exerciseId}” đã có điểm`, `Điểm ${s.score}/10 — xem nhận xét chi tiết từng nhánh 4P.`, "success", pageUrl("student-exercise.html"), s.gradedAt || s.updatedAt)
+        push(`graded-${s.id}`, "🎯", `Bài “${(exercises.find((e) => e.id === s.exerciseId) || {}).title || s.exerciseId}” đã có điểm`, `Điểm ${s.score}/10 — xem nhận xét chi tiết từng phần.`, "success", pageUrl("student-exercise.html"), s.gradedAt || s.updatedAt)
       );
     mine
       .filter((s) => s.status === "pending")
@@ -237,7 +237,7 @@ export async function buildNotifications(user) {
     mine
       .filter((s) => s.status === "rejected")
       .forEach((s) =>
-        push(`rejected-${s.id}`, "📝", `Bài cần làm lại`, "Giảng viên từ chối vì thiếu lập luận ở ít nhất một nhánh 4P.", "danger", pageUrl("student-exercise.html"), s.updatedAt)
+        push(`rejected-${s.id}`, "📝", `Bài cần làm lại`, "Giảng viên từ chối vì thiếu lập luận ở ít nhất một phần của bài làm.", "danger", pageUrl("student-exercise.html"), s.updatedAt)
       );
     const own = campaigns.filter((c) => c.ownerId === user.id && c.status === "draft");
     if (own.length) {

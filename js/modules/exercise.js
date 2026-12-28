@@ -1,6 +1,6 @@
 import { list, create } from "../api.js";
 import { initLayout, showToast, escapeHtml, pageUrl, formatDate } from "../main.js";
-import { P_GUIDES, P_KEYS, SUBMISSION_STATUS, MIN_ANSWER_LENGTH } from "../constants.js";
+import { P_GUIDES, P_KEYS, EXTRA_QUESTION_GUIDES, STAGES, SUBMISSION_STATUS, MIN_ANSWER_LENGTH, emotionEmoji } from "../constants.js";
 
 const user = initLayout({ active: "exercise", requireAuth: true });
 
@@ -24,6 +24,7 @@ const state = {
   campaigns: [],
   mixes: [],
   segments: [],
+  journeys: [],
   filter: "all",
   selectedId: null,
   pendingSubmit: null,
@@ -54,6 +55,52 @@ function syncUrl() {
   history.replaceState(null, "", url);
 }
 
+/* ---------- Câu hỏi của đề ---------- */
+function normKey(key) {
+  return String(key || "").trim().toLowerCase();
+}
+
+function questionsOf(ex) {
+  const qs = Array.isArray(ex?.questions)
+    ? ex.questions
+        .filter((q) => q && normKey(q.key))
+        .map((q) => ({
+          key: String(q.key).trim(),
+          label: String(q.label || "").trim(),
+          hint: String(q.hint || "").trim()
+        }))
+    : [];
+  if (qs.length) return qs;
+  return P_KEYS.map((key) => ({
+    key,
+    label: `${P_GUIDES[key].name} (${P_GUIDES[key].en})`,
+    hint: P_GUIDES[key].prompts.join(" ")
+  }));
+}
+
+function guideOf(q) {
+  const known = P_GUIDES[normKey(q.key)] || EXTRA_QUESTION_GUIDES[normKey(q.key)];
+  if (known) return known;
+  const label = q.label || q.key;
+  const m = label.match(/^(.+?)\s*\(([^)]+)\)$/);
+  return {
+    name: (m ? m[1] : label).trim(),
+    en: m ? m[2].trim() : "",
+    icon: "📝",
+    placeholder: `Trả lời cho phần “${label}”: nêu rõ nhận định, lý do và dẫn chứng từ chiến dịch…`
+  };
+}
+
+function answerClass(q) {
+  const key = normKey(q.key);
+  return P_GUIDES[key] || EXTRA_QUESTION_GUIDES[key] ? `mc-p-${key}` : "mc-p-generic";
+}
+
+function stageIndex(stageName) {
+  const idx = STAGES.findIndex((s) => s.name === stageName);
+  return idx < 0 ? STAGES.length : idx;
+}
+
 /* ---------- Markup ---------- */
 function itemMarkup(ex, sub) {
   const st = exStatus(sub);
@@ -68,42 +115,46 @@ function itemMarkup(ex, sub) {
   </button>`;
 }
 
-function answerViewsMarkup(answers) {
-  return P_KEYS.map((key) => {
-    const g = P_GUIDES[key];
-    const text = String(answers?.[key] || "").trim();
-    return `<div class="mc-answer-view mc-p-${key}">
-      <div class="mc-answer-view-head">${g.icon} ${g.name} <small>${g.en}</small></div>
+function answerViewsMarkup(answers, ex) {
+  return questionsOf(ex)
+    .map((q) => {
+      const g = guideOf(q);
+      const text = String(answers?.[q.key] || "").trim();
+      return `<div class="mc-answer-view ${answerClass(q)}">
+      <div class="mc-answer-view-head">${g.icon} ${escapeHtml(g.name)}${g.en ? ` <small>${escapeHtml(g.en)}</small>` : ""}</div>
       <p>${text ? escapeHtml(text) : "—"}</p>
     </div>`;
-  }).join("");
+    })
+    .join("");
 }
 
 function formMarkup(ex, draft, isResubmit) {
-  const qMap = new Map((ex.questions || []).map((q) => [q.key, q]));
-  const blocks = P_KEYS.map((key) => {
-    const g = P_GUIDES[key];
-    const hint = qMap.get(key)?.hint || g.prompts.join(" ");
-    const value = String(draft?.[key] || "");
-    const len = value.trim().length;
-    return `<div class="mc-answer-block mc-p-${key}">
+  const blocks = questionsOf(ex)
+    .map((q) => {
+      const g = guideOf(q);
+      const hint = q.hint || (g.prompts ? g.prompts.join(" ") : g.placeholder);
+      const value = String(draft?.[q.key] || "");
+      const len = value.trim().length;
+      const id = escapeHtml(q.key);
+      return `<div class="mc-answer-block ${answerClass(q)}">
       <div class="mc-answer-head">
         <span class="mc-answer-icon" aria-hidden="true">${g.icon}</span>
-        <h3 class="mc-answer-name">${g.name}<small>${g.en}</small></h3>
+        <h3 class="mc-answer-name">${escapeHtml(g.name)}${g.en ? `<small>${escapeHtml(g.en)}</small>` : ""}</h3>
       </div>
       <p class="mc-answer-hint">${escapeHtml(hint)}</p>
-      <textarea id="ans-${key}" class="form-control mc-textarea" data-answer="${key}" placeholder="${escapeHtml(g.placeholder)}" aria-describedby="ans-${key}-err ans-${key}-count">${escapeHtml(value)}</textarea>
-      <p class="mc-error" id="ans-${key}-err" hidden></p>
+      <textarea id="ans-${id}" class="form-control mc-textarea" data-answer="${id}" placeholder="${escapeHtml(g.placeholder)}" aria-describedby="ans-${id}-err ans-${id}-count">${escapeHtml(value)}</textarea>
+      <p class="mc-error" id="ans-${id}-err" hidden></p>
       <div class="mc-answer-foot">
-        <span>Nêu rõ quyết định marketing và lý do phù hợp với phân khúc mục tiêu.</span>
-        <span class="mc-char-count${len >= MIN_ANSWER_LENGTH ? " is-ok" : ""}" id="ans-${key}-count">${len} ký tự · tối thiểu ${MIN_ANSWER_LENGTH}</span>
+        <span>Trả lời đúng trọng tâm câu hỏi, nêu rõ lý do và dẫn chứng từ chiến dịch.</span>
+        <span class="mc-char-count${len >= MIN_ANSWER_LENGTH ? " is-ok" : ""}" id="ans-${id}-count">${len} ký tự · tối thiểu ${MIN_ANSWER_LENGTH}</span>
       </div>
     </div>`;
-  }).join("");
+    })
+    .join("");
   return `<form class="mc-ex-form" id="answerForm" novalidate>
     ${blocks}
     <div class="mc-ex-form-foot">
-      <p>Mỗi nhánh cần tối thiểu ${MIN_ANSWER_LENGTH} ký tự. Sau khi nộp, bài làm chuyển sang trạng thái Đang chờ chấm và bạn chưa thể sửa cho đến khi có kết quả.</p>
+      <p>Mỗi câu cần tối thiểu ${MIN_ANSWER_LENGTH} ký tự. Sau khi nộp, bài làm chuyển sang trạng thái Đang chờ chấm và bạn chưa thể sửa cho đến khi có kết quả.</p>
       <button type="button" class="mc-btn mc-btn-primary" data-submit-ex>${isResubmit ? "Nộp lại bài ✓" : "Nộp bài ✓"}</button>
     </div>
   </form>`;
@@ -115,23 +166,27 @@ function gradedExtrasMarkup(ex, sub) {
     <div class="mc-score-big">${fmtNum(score)}<small>/${ex.maxScore || 10}</small></div>
     <div class="mc-score-info">
       <h3>Bài làm đã được chấm${sub.gradedAt ? ` · ${formatDate(sub.gradedAt)}` : ""}</h3>
-      <p>Nộp lúc ${formatDate(sub.submittedAt, true)}. Xem điểm từng nhánh và nhận xét của giảng viên bên dưới.</p>
+      <p>Nộp lúc ${formatDate(sub.submittedAt, true)}. Xem điểm từng phần và nhận xét của giảng viên bên dưới.</p>
     </div>
   </div>`;
 
-  const rows = P_KEYS.map((key) => {
-    const g = P_GUIDES[key];
-    const val = Number(sub.pScores?.[key] ?? 0);
-    const pct = Math.max(0, Math.min(100, val * 10));
-    return `<div class="mc-score-row mc-p-${key}">
-      <span class="mc-score-row-label">${g.icon} ${g.name}</span>
-      <div class="mc-score-track" role="progressbar" aria-label="Điểm nhánh ${g.name}" aria-valuenow="${val}" aria-valuemin="0" aria-valuemax="10">
+  const rows = questionsOf(ex)
+    .map((q) => {
+      const g = guideOf(q);
+      const raw = sub.pScores ? sub.pScores[q.key] : null;
+      const has = raw != null && raw !== "" && !Number.isNaN(Number(raw));
+      const val = has ? Number(raw) : null;
+      const pct = val == null ? 0 : Math.max(0, Math.min(100, val * 10));
+      return `<div class="mc-score-row ${answerClass(q)}">
+      <span class="mc-score-row-label">${g.icon} ${escapeHtml(g.name)}</span>
+      <div class="mc-score-track" role="progressbar" aria-label="Điểm phần ${escapeHtml(g.name)}" aria-valuenow="${has ? val : 0}" aria-valuemin="0" aria-valuemax="10">
         <div class="mc-score-fill" style="width: ${pct}%"></div>
       </div>
-      <span class="mc-score-val">${fmtNum(val)}</span>
+      <span class="mc-score-val">${has ? fmtNum(val) : "—"}</span>
     </div>`;
-  }).join("");
-  const pScores = `<div class="mc-p-scores"><h3>Điểm từng nhánh 4P</h3>${rows}</div>`;
+    })
+    .join("");
+  const pScores = `<div class="mc-p-scores"><h3>Điểm từng phần</h3>${rows}</div>`;
 
   const feedback = `<div class="mc-feedback">
     <b>Nhận xét của giảng viên</b>
@@ -141,22 +196,61 @@ function gradedExtrasMarkup(ex, sub) {
   return `${banner}${pScores}${feedback}`;
 }
 
+function journeyReference(campaignId) {
+  const items = state.journeys
+    .filter((j) => j.campaignId === campaignId)
+    .sort((a, b) => stageIndex(a.stage) - stageIndex(b.stage) || (Number(a.order) || 0) - (Number(b.order) || 0) || a.id - b.id);
+  if (!items.length) return "";
+  const lines = items.map((j) => {
+    const stage = STAGES.find((s) => s.name === j.stage);
+    return `${stage ? `${stage.icon} ` : ""}<b>${escapeHtml(j.stage)}</b> — ${escapeHtml(j.touchpoint)} (${emotionEmoji(j.emotion)} ${escapeHtml(j.emotion)}): ${escapeHtml(j.marketingTask)}`;
+  });
+  return `<p>${lines.join("<br>")}</p>`;
+}
+
+function segmentReference(camp) {
+  const seg = camp ? state.segments.find((s) => s.id === camp.segmentId) : null;
+  if (!seg) return "";
+  const parts = [
+    `<b>${escapeHtml(seg.emoji || "🎯")} ${escapeHtml(seg.name)}</b>${seg.quote ? ` — ${escapeHtml(seg.quote)}` : ""}`,
+    seg.age || seg.income
+      ? [seg.age ? `<b>Độ tuổi:</b> ${escapeHtml(seg.age)}` : "", seg.income ? `<b>Thu nhập:</b> ${escapeHtml(seg.income)}` : ""].filter(Boolean).join(" · ")
+      : "",
+    seg.needs ? `<b>Nhu cầu:</b> ${escapeHtml(seg.needs)}` : "",
+    seg.painPoints ? `<b>Nỗi đau:</b> ${escapeHtml(seg.painPoints)}` : "",
+    seg.behavior ? `<b>Hành vi:</b> ${escapeHtml(seg.behavior)}` : "",
+    seg.channels ? `<b>Kênh tiếp cận:</b> ${escapeHtml(seg.channels)}` : ""
+  ].filter(Boolean);
+  return `<p>${parts.join("<br>")}</p>`;
+}
+
 function referenceMarkup(ex) {
   const camp = state.campaigns.find((c) => c.id === ex.campaignId);
   const mix = state.mixes.find((m) => m.campaignId === ex.campaignId);
-  const contentHtml = mix
-    ? P_KEYS.map((key) => {
-        const g = P_GUIDES[key];
-        const text = String(mix[key] || "").trim();
-        return `<div class="mc-answer-view mc-p-${key}">
-          <div class="mc-answer-view-head">${g.icon} ${g.name} <small>${g.en}</small></div>
-          <p>${text ? escapeHtml(text) : "Case study chưa cập nhật nhánh này."}</p>
-        </div>`;
-      }).join("")
-    : `<p class="mc-details-note">Case study chưa có mô tả 4P để đối chiếu.</p>`;
+  const contentHtml = questionsOf(ex)
+    .map((q) => {
+      const g = guideOf(q);
+      const key = normKey(q.key);
+      let body;
+      if (P_GUIDES[key]) {
+        const text = mix ? String(mix[key] || "").trim() : "";
+        body = text ? `<p>${escapeHtml(text)}</p>` : `<p>Case study chưa cập nhật nhánh này.</p>`;
+      } else if (key === "journey") {
+        body = journeyReference(ex.campaignId) || `<p>Case study chưa cập nhật hành trình khách hàng.</p>`;
+      } else if (key === "segment") {
+        body = segmentReference(camp) || `<p>Case study chưa gắn phân khúc khách hàng.</p>`;
+      } else {
+        body = `<p>Case study chưa có đáp án tham khảo riêng cho phần này — hãy đối chiếu với mô tả chiến dịch và ghi chú của giảng viên.</p>`;
+      }
+      return `<div class="mc-answer-view ${answerClass(q)}">
+        <div class="mc-answer-view-head">${g.icon} ${escapeHtml(g.name)}${g.en ? ` <small>${escapeHtml(g.en)}</small>` : ""}</div>
+        ${body}
+      </div>`;
+    })
+    .join("");
   return `<details class="mc-details">
     <summary>📖 Đáp án tham khảo từ case study ${escapeHtml(camp ? camp.name : "")}</summary>
-    <p class="mc-details-note">Đây là mô tả 4P gốc của case study, dùng để đối chiếu với bài làm của bạn — không phải đáp án duy nhất.</p>
+    <p class="mc-details-note">Đây là dữ liệu gốc của case study (4P, hành trình khách hàng, phân khúc), dùng để đối chiếu với bài làm của bạn — không phải đáp án duy nhất.</p>
     ${contentHtml}
   </details>`;
 }
@@ -208,14 +302,14 @@ function detailMarkup(ex, sub) {
     </div>`;
     return `${head}${notice}
       <h3 class="mc-ex-subhead">📝 Bài làm đã nộp</h3>
-      ${answerViewsMarkup(sub.answers)}`;
+      ${answerViewsMarkup(sub.answers, ex)}`;
   }
 
   // graded
   return `${head}
     ${gradedExtrasMarkup(ex, sub)}
     <h3 class="mc-ex-subhead">📝 Bài làm của bạn</h3>
-    ${answerViewsMarkup(sub.answers)}
+    ${answerViewsMarkup(sub.answers, ex)}
     ${referenceMarkup(ex)}`;
 }
 
@@ -277,23 +371,24 @@ function selectExercise(id) {
 function openSubmitDialog() {
   const ex = state.exercises.find((e) => e.id === state.selectedId);
   if (!ex) return;
+  const questions = questionsOf(ex);
   const answers = {};
   let firstInvalid = null;
   let shortCount = 0;
 
-  P_KEYS.forEach((key) => {
-    const g = P_GUIDES[key];
-    const ta = document.getElementById(`ans-${key}`);
-    const errEl = document.getElementById(`ans-${key}-err`);
+  questions.forEach((q) => {
+    const g = guideOf(q);
+    const ta = document.getElementById(`ans-${q.key}`);
+    const errEl = document.getElementById(`ans-${q.key}-err`);
     const value = ta ? ta.value.trim() : "";
-    answers[key] = value;
+    answers[q.key] = value;
     if (!ta) return;
     if (value.length < MIN_ANSWER_LENGTH) {
       shortCount += 1;
       ta.classList.add("is-invalid");
       ta.setAttribute("aria-invalid", "true");
       if (errEl) {
-        errEl.textContent = `Nhánh ${g.name} cần tối thiểu ${MIN_ANSWER_LENGTH} ký tự (hiện có ${value.length}). Hãy nêu thêm quyết định marketing và lý do.`;
+        errEl.textContent = `Phần ${g.name} cần tối thiểu ${MIN_ANSWER_LENGTH} ký tự (hiện có ${value.length}). Hãy trả lời rõ ý và nêu lý do.`;
         errEl.hidden = false;
       }
       if (!firstInvalid) firstInvalid = ta;
@@ -301,7 +396,7 @@ function openSubmitDialog() {
   });
 
   if (firstInvalid) {
-    showToast(`Còn ${shortCount} nhánh chưa đủ ${MIN_ANSWER_LENGTH} ký tự.`, "warning", "Chưa thể nộp bài");
+    showToast(`Còn ${shortCount} phần chưa đủ ${MIN_ANSWER_LENGTH} ký tự.`, "warning", "Chưa thể nộp bài");
     firstInvalid.focus();
     return;
   }
@@ -422,13 +517,14 @@ function renderFatalError() {
 async function loadExercise() {
   if (!user) return;
   try {
-    const [topics, exercises, submissions, campaigns, mixes, segments] = await Promise.all([
+    const [topics, exercises, submissions, campaigns, mixes, segments, journeys] = await Promise.all([
       list("topics"),
       list("exercises"),
       list("submissions", { studentId: user.id }),
       list("campaigns"),
       list("mktMixes"),
-      list("segments")
+      list("segments"),
+      list("journeys")
     ]);
     state.topics = topics;
     state.exercises = exercises.sort((a, b) => a.id - b.id);
@@ -436,6 +532,7 @@ async function loadExercise() {
     state.campaigns = campaigns;
     state.mixes = mixes;
     state.segments = segments;
+    state.journeys = journeys;
     state.loaded = true;
 
     const urlId = Number(new URLSearchParams(location.search).get("id"));

@@ -157,7 +157,7 @@ Chi tiết chức năng và dữ liệu của từng màn hình xem tại [docs/
 - **Studio 4P:** chọn/tạo/sửa chiến dịch (hộp thoại có validate), làm lần lượt 4 nhánh Product – Price – Place – Promotion kèm hướng dẫn lý thuyết, đếm ký tự, lưu nháp, kiểm tra tối thiểu 20 ký tự, tổng kết 4P và nút "Hoàn thành chiến dịch" (chuyển trạng thái *Đang chạy*).
 - **Customer Journey:** 5 giai đoạn (Nhận biết → Trung thành), thêm/sửa/xoá điểm chạm (touchpoint, cảm xúc, nhiệm vụ) qua hộp thoại có validate, thống kê theo chiến dịch.
 - **Bản đồ phân khúc:** 5 bong bóng theo thị phần/độ tuổi/thu nhập, nhãn tự tránh chồng lấn, chọn bằng chuột hoặc bàn phím (Tab + Enter), tooltip, bảng chân dung khách hàng + case study liên quan.
-- **Bài tập:** lọc theo trạng thái (Tất cả / Chưa làm / Đang chờ chấm / Đã chấm / Bị từ chối), làm bài theo danh sách câu hỏi của từng đề (4P, hành trình khách hàng, phân khúc thị trường, thương hiệu…; tối thiểu 30 ký tự/câu), xem điểm từng phần + nhận xét + đáp án tham khảo từ case study, nộp bài có hộp thoại xác nhận, làm lại khi bị từ chối.
+- **Bài tập:** breadcrumb ngữ cảnh Dashboard › Bài tập › Bài #id (quay về Dashboard hoặc danh sách bằng liên kết), lọc theo trạng thái (Tất cả / Chưa làm / Đang chờ chấm / Đã chấm / Bị từ chối), làm bài theo danh sách câu hỏi của từng đề (4P, hành trình khách hàng, phân khúc thị trường, thương hiệu…; tối thiểu 30 ký tự/câu), xem điểm từng phần + nhận xét + đáp án tham khảo từ case study, nộp bài có hộp thoại xác nhận, làm lại khi bị từ chối.
 - **Dùng chung:** header/footer đồng bộ, menu mobile, toast, nút đăng xuất; responsive tới 375px.
 
 **Khu giảng viên (SV2)**

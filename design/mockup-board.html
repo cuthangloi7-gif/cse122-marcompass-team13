@@ -845,7 +845,7 @@
         file: 'student-exercise.html',
         video: 'SV1-08-student-exercise.mp4',
         m11: 'Thực hành phân tích & nộp bài',
-        note: `Danh sách 5 bài tập lọc theo trạng thái (Tất cả, Chưa làm, Đang chờ chấm, Đã chấm, Bị từ chối). Đầu trang là “Bài tập phân tích chiến dịch”; dòng mô tả tự đổi theo bài đang mở (chọn trong danh sách hoặc vào thẳng ?id=4): “Đang mở bài ‘…’ — N câu hỏi…”, không còn câu chữ kiểu màn hình danh sách. Form làm bài sinh ra từ danh sách câu hỏi (questions) của từng đề — 5 bài mẫu đều là 4P nên có 4 ô Sản phẩm → Giá → Phân phối → Truyền thông, đề có câu hỏi về hành trình khách hàng / phân khúc / thương hiệu sẽ tự có ô tương ứng. Mỗi câu có câu hỏi gợi ý và bộ đếm ký tự (tối thiểu 30 ký tự mỗi câu). Nút “Nộp bài ✓” kiểm tra hợp lệ rồi mở hộp thoại xác nhận, sau đó bài chuyển sang “Đang chờ chấm”. Bài đã chấm hiển thị banner điểm (vd 8,5/10), điểm từng phần, nhận xét của giảng viên, bài làm đã nộp và đáp án tham khảo (4P lấy từ mô tả chiến dịch, hành trình lấy từ Customer Journey, phân khúc lấy từ Bản đồ phân khúc); bài bị từ chối có thể sửa và “Nộp lại bài ✓”.`
+        note: `Danh sách 5 bài tập lọc theo trạng thái (Tất cả, Chưa làm, Đang chờ chấm, Đã chấm, Bị từ chối). Đầu trang là breadcrumb ngữ cảnh “Dashboard › Bài tập › Bài #4” (Dashboard và Bài tập là liên kết quay về; mục cuối aria-current đổi theo bài đang mở, bài #4 là ví dụ). Tiêu đề “Bài tập phân tích chiến dịch”; dòng mô tả tự đổi theo bài đang mở (chọn trong danh sách hoặc vào thẳng ?id=4): “Đang mở bài ‘…’ — N câu hỏi…”, không còn câu chữ kiểu màn hình danh sách. Form làm bài sinh ra từ danh sách câu hỏi (questions) của từng đề — 5 bài mẫu đều là 4P nên có 4 ô Sản phẩm → Giá → Phân phối → Truyền thông, đề có câu hỏi về hành trình khách hàng / phân khúc / thương hiệu sẽ tự có ô tương ứng. Mỗi câu có câu hỏi gợi ý và bộ đếm ký tự (tối thiểu 30 ký tự mỗi câu). Nút “Nộp bài ✓” kiểm tra hợp lệ rồi mở hộp thoại xác nhận, sau đó bài chuyển sang “Đang chờ chấm”. Bài đã chấm hiển thị banner điểm (vd 8,5/10), điểm từng phần, nhận xét của giảng viên, bài làm đã nộp và đáp án tham khảo (4P lấy từ mô tả chiến dịch, hành trình lấy từ Customer Journey, phân khúc lấy từ Bản đồ phân khúc); bài bị từ chối có thể sửa và “Nộp lại bài ✓”.`
       }
     ];
 
@@ -2467,6 +2467,15 @@ https://drive.google.com/drive/folders/xxxxxxxxxxxxxxxx`;
           ${miniNav(isMobile, 'Sinh viên')}
           <div class="p-4 space-y-3.5">
             <div>
+              <nav aria-label="Đường dẫn điều hướng" class="mb-1.5">
+                <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] font-semibold text-slate-500">
+                  <li><a href="#" onclick="return false" class="text-slate-600 hover:text-mcNavy underline-offset-2 hover:underline">Dashboard</a></li>
+                  <li aria-hidden="true" class="text-slate-400">›</li>
+                  <li><a href="#" onclick="return false" class="text-slate-600 hover:text-mcNavy underline-offset-2 hover:underline">Bài tập</a></li>
+                  <li aria-hidden="true" class="text-slate-400">›</li>
+                  <li aria-current="page" class="font-extrabold text-mcNavy" title="${ex.title}">Bài #${ex.id}</li>
+                </ol>
+              </nav>
               <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcTeal">Bài tập thực hành</span>
               <h2 class="text-base font-extrabold text-mcNavy">Bài tập phân tích chiến dịch</h2>
               <p class="text-[11px] text-slate-500 max-w-xl">Đang mở bài “${ex.title}” — 4 câu hỏi. Trả lời từng câu hỏi theo yêu cầu của đề rồi nộp bài; khi giảng viên chấm xong, bạn sẽ thấy điểm từng phần, nhận xét và đáp án tham khảo từ case study. (5 bài mẫu đều có 4 câu hỏi 4P.)</p>

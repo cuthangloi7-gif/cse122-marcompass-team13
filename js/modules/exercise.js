@@ -6,6 +6,9 @@ const user = initLayout({ active: "exercise", requireAuth: true });
 
 const content = document.getElementById("exerciseContent");
 const pageDesc = document.getElementById("exercisePageDesc");
+const crumbList = document.getElementById("exerciseCrumbList");
+const crumbItem = document.getElementById("exerciseCrumbItem");
+const crumbCurrent = document.getElementById("exerciseCrumbCurrent");
 const submitDialog = document.getElementById("submitDialog");
 const submitDialogText = document.getElementById("submitDialogText");
 const submitConfirmBtn = document.getElementById("submitConfirmBtn");
@@ -59,14 +62,27 @@ function syncUrl() {
   history.replaceState(null, "", url);
 }
 
-function syncPageDesc() {
-  if (!pageDesc) return;
+function syncPageContext() {
   const ex = state.loaded ? state.exercises.find((e) => e.id === state.selectedId) : null;
-  if (!ex) {
-    pageDesc.textContent = PAGE_DESC_BASE;
-    return;
+  if (pageDesc) {
+    pageDesc.textContent = ex
+      ? `Đang mở bài “${ex.title}” — ${questionsOf(ex).length} câu hỏi. Trả lời từng câu hỏi theo yêu cầu của đề rồi nộp bài; khi giảng viên chấm xong, bạn sẽ thấy điểm từng phần, nhận xét và đáp án tham khảo từ case study.`
+      : PAGE_DESC_BASE;
   }
-  pageDesc.textContent = `Đang mở bài “${ex.title}” — ${questionsOf(ex).length} câu hỏi. Trả lời từng câu hỏi theo yêu cầu của đề rồi nộp bài; khi giảng viên chấm xong, bạn sẽ thấy điểm từng phần, nhận xét và đáp án tham khảo từ case study.`;
+  if (crumbList && crumbItem && crumbCurrent) {
+    crumbItem.hidden = !ex;
+    if (ex) {
+      crumbList.removeAttribute("aria-current");
+      crumbItem.setAttribute("aria-current", "page");
+      crumbCurrent.textContent = `Bài #${ex.id}`;
+      crumbCurrent.title = ex.title;
+    } else {
+      crumbItem.removeAttribute("aria-current");
+      crumbList.setAttribute("aria-current", "page");
+      crumbCurrent.textContent = "Chi tiết bài tập";
+      crumbCurrent.removeAttribute("title");
+    }
+  }
 }
 
 /* ---------- Câu hỏi của đề ---------- */
@@ -331,7 +347,7 @@ function detailMarkup(ex, sub) {
 function renderAll() {
   if (!state.loaded) return;
   if (!state.exercises.length) {
-    syncPageDesc();
+    syncPageContext();
     content.innerHTML = `<div class="mc-state">
       <div class="mc-state-icon" aria-hidden="true">📝</div>
       <h3>Chưa có bài tập nào</h3>
@@ -349,7 +365,7 @@ function renderAll() {
   });
 
   if (!state.exercises.some((e) => e.id === state.selectedId)) state.selectedId = state.exercises[0].id;
-  syncPageDesc();
+  syncPageContext();
   const selectedEx = state.exercises.find((e) => e.id === state.selectedId);
   const selectedSub = subByEx.get(selectedEx.id);
   const filtered = state.exercises.filter((e) => state.filter === "all" || exStatus(subByEx.get(e.id)).key === state.filter);

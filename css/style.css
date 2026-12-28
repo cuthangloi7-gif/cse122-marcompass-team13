@@ -1366,6 +1366,68 @@ a:hover {
   color: var(--mc-primary);
 }
 
+/* ---------- Breadcrumb (điều hướng ngữ cảnh) ---------- */
+.mc-breadcrumb {
+  margin-bottom: 0.95rem;
+}
+
+.mc-breadcrumb ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.3rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--mc-muted);
+}
+
+.mc-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.mc-breadcrumb li[hidden] {
+  display: none;
+}
+
+.mc-breadcrumb li + li::before {
+  content: "›";
+  color: var(--mc-muted);
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.mc-breadcrumb a {
+  color: var(--mc-ink-soft);
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 0.1rem 0.3rem;
+  margin: -0.1rem -0.05rem;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.mc-breadcrumb a:hover {
+  color: var(--mc-primary-strong);
+  background-color: var(--mc-primary-soft);
+  text-decoration: underline;
+}
+
+.mc-breadcrumb li[aria-current="page"] a {
+  color: var(--mc-ink);
+  font-weight: 800;
+}
+
+.mc-breadcrumb li[aria-current="page"] span {
+  color: var(--mc-ink);
+  font-weight: 800;
+  padding: 0.1rem 0.15rem;
+}
+
 /* ---------- Trang con: page head & khối chung ---------- */
 .mc-page-head {
   background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 55%, #fff1f2 100%);

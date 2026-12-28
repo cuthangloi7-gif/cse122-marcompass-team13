@@ -5,9 +5,13 @@ import { P_GUIDES, P_KEYS, EXTRA_QUESTION_GUIDES, STAGES, SUBMISSION_STATUS, MIN
 const user = initLayout({ active: "exercise", requireAuth: true });
 
 const content = document.getElementById("exerciseContent");
+const pageDesc = document.getElementById("exercisePageDesc");
 const submitDialog = document.getElementById("submitDialog");
 const submitDialogText = document.getElementById("submitDialogText");
 const submitConfirmBtn = document.getElementById("submitConfirmBtn");
+
+const PAGE_DESC_BASE =
+  "Làm bài phân tích chiến dịch: trả lời từng câu hỏi theo yêu cầu của đề — 4P, hành trình khách hàng, phân khúc thị trường, thương hiệu… — rồi nộp bài. Khi giảng viên chấm xong, bạn sẽ thấy điểm từng phần, nhận xét và đáp án tham khảo từ case study.";
 
 const FILTERS = [
   { key: "all", label: "Tất cả" },
@@ -53,6 +57,16 @@ function syncUrl() {
   if (state.selectedId) url.searchParams.set("id", String(state.selectedId));
   else url.searchParams.delete("id");
   history.replaceState(null, "", url);
+}
+
+function syncPageDesc() {
+  if (!pageDesc) return;
+  const ex = state.loaded ? state.exercises.find((e) => e.id === state.selectedId) : null;
+  if (!ex) {
+    pageDesc.textContent = PAGE_DESC_BASE;
+    return;
+  }
+  pageDesc.textContent = `Đang mở bài “${ex.title}” — ${questionsOf(ex).length} câu hỏi. Trả lời từng câu hỏi theo yêu cầu của đề rồi nộp bài; khi giảng viên chấm xong, bạn sẽ thấy điểm từng phần, nhận xét và đáp án tham khảo từ case study.`;
 }
 
 /* ---------- Câu hỏi của đề ---------- */
@@ -317,6 +331,7 @@ function detailMarkup(ex, sub) {
 function renderAll() {
   if (!state.loaded) return;
   if (!state.exercises.length) {
+    syncPageDesc();
     content.innerHTML = `<div class="mc-state">
       <div class="mc-state-icon" aria-hidden="true">📝</div>
       <h3>Chưa có bài tập nào</h3>
@@ -334,6 +349,7 @@ function renderAll() {
   });
 
   if (!state.exercises.some((e) => e.id === state.selectedId)) state.selectedId = state.exercises[0].id;
+  syncPageDesc();
   const selectedEx = state.exercises.find((e) => e.id === state.selectedId);
   const selectedSub = subByEx.get(selectedEx.id);
   const filtered = state.exercises.filter((e) => state.filter === "all" || exStatus(subByEx.get(e.id)).key === state.filter);

@@ -260,7 +260,7 @@ Mọi frame đều bắt đầu bằng **Header** và kết thúc bằng **Foote
 ### Frame `SV1-09 · Bài tập thực hành` — 1440×1500 (+ 4 biến thể + dialog)
 
 1. Header sinh viên, mục "Bài tập" active.
-2. Đầu trang: eyebrow "Bài tập thực hành", H1 "Bài tập phân tích chiến dịch", mô tả 1 dòng (đề có thể hỏi về 4P, hành trình khách hàng, phân khúc thị trường, thương hiệu… — form sinh ra theo danh sách câu hỏi `questions` của từng đề; 5 bài mẫu đều là 4P).
+2. Đầu trang: eyebrow "Bài tập thực hành", H1 "Bài tập phân tích chiến dịch", mô tả 1 dòng tự đổi theo bài đang mở: khi mở bài cụ thể (chọn trong danh sách hoặc vào thẳng `?id=`) là "Đang mở bài “…” — N câu hỏi. Trả lời từng câu hỏi theo yêu cầu của đề…"; khi chưa có bài (đang tải / danh sách rỗng) là "Làm bài phân tích chiến dịch: trả lời từng câu hỏi theo yêu cầu của đề…". Đề có thể hỏi về 4P, hành trình khách hàng, phân khúc thị trường, thương hiệu… — form sinh ra theo danh sách câu hỏi `questions` của từng đề; 5 bài mẫu đều là 4P.
 3. **Bố cục 2 cột**:
    - **Trái 380px — danh sách**:
      - Hàng chip lọc (pill, đang chọn tím): `Tất cả 5` · `Chưa làm 1` · `Đang chờ chấm 1` · `Đã chấm 2` · `Bị từ chối 1`.

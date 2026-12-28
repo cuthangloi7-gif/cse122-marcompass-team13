@@ -845,7 +845,7 @@
         file: 'student-exercise.html',
         video: 'SV1-08-student-exercise.mp4',
         m11: 'Thực hành phân tích & nộp bài',
-        note: `Danh sách 5 bài tập lọc theo trạng thái (Tất cả, Chưa làm, Đang chờ chấm, Đã chấm, Bị từ chối). Đầu trang là “Bài tập phân tích chiến dịch”; form làm bài sinh ra từ danh sách câu hỏi (questions) của từng đề — 5 bài mẫu đều là 4P nên có 4 ô Sản phẩm → Giá → Phân phối → Truyền thông, đề có câu hỏi về hành trình khách hàng / phân khúc / thương hiệu sẽ tự có ô tương ứng. Mỗi câu có câu hỏi gợi ý và bộ đếm ký tự (tối thiểu 30 ký tự mỗi câu). Nút “Nộp bài ✓” kiểm tra hợp lệ rồi mở hộp thoại xác nhận, sau đó bài chuyển sang “Đang chờ chấm”. Bài đã chấm hiển thị banner điểm (vd 8,5/10), điểm từng phần, nhận xét của giảng viên, bài làm đã nộp và đáp án tham khảo (4P lấy từ mô tả chiến dịch, hành trình lấy từ Customer Journey, phân khúc lấy từ Bản đồ phân khúc); bài bị từ chối có thể sửa và “Nộp lại bài ✓”.`
+        note: `Danh sách 5 bài tập lọc theo trạng thái (Tất cả, Chưa làm, Đang chờ chấm, Đã chấm, Bị từ chối). Đầu trang là “Bài tập phân tích chiến dịch”; dòng mô tả tự đổi theo bài đang mở (chọn trong danh sách hoặc vào thẳng ?id=4): “Đang mở bài ‘…’ — N câu hỏi…”, không còn câu chữ kiểu màn hình danh sách. Form làm bài sinh ra từ danh sách câu hỏi (questions) của từng đề — 5 bài mẫu đều là 4P nên có 4 ô Sản phẩm → Giá → Phân phối → Truyền thông, đề có câu hỏi về hành trình khách hàng / phân khúc / thương hiệu sẽ tự có ô tương ứng. Mỗi câu có câu hỏi gợi ý và bộ đếm ký tự (tối thiểu 30 ký tự mỗi câu). Nút “Nộp bài ✓” kiểm tra hợp lệ rồi mở hộp thoại xác nhận, sau đó bài chuyển sang “Đang chờ chấm”. Bài đã chấm hiển thị banner điểm (vd 8,5/10), điểm từng phần, nhận xét của giảng viên, bài làm đã nộp và đáp án tham khảo (4P lấy từ mô tả chiến dịch, hành trình lấy từ Customer Journey, phân khúc lấy từ Bản đồ phân khúc); bài bị từ chối có thể sửa và “Nộp lại bài ✓”.`
       }
     ];
 
@@ -2469,7 +2469,7 @@ https://drive.google.com/drive/folders/xxxxxxxxxxxxxxxx`;
             <div>
               <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcTeal">Bài tập thực hành</span>
               <h2 class="text-base font-extrabold text-mcNavy">Bài tập phân tích chiến dịch</h2>
-              <p class="text-[11px] text-slate-500 max-w-xl">Chọn một bài tập, trả lời từng câu hỏi theo yêu cầu của đề (4P, hành trình khách hàng, phân khúc thị trường, thương hiệu…) rồi nộp bài. 5 bài mẫu bên dưới đều có 4 câu hỏi 4P.</p>
+              <p class="text-[11px] text-slate-500 max-w-xl">Đang mở bài “${ex.title}” — 4 câu hỏi. Trả lời từng câu hỏi theo yêu cầu của đề rồi nộp bài; khi giảng viên chấm xong, bạn sẽ thấy điểm từng phần, nhận xét và đáp án tham khảo từ case study. (5 bài mẫu đều có 4 câu hỏi 4P.)</p>
             </div>
             <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-12'} gap-3 items-start">
               <aside class="${isMobile ? '' : 'col-span-4'} bg-white border border-mcBorder rounded-xl p-3 space-y-2">

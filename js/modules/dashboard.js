@@ -202,7 +202,8 @@ function renderDashboard({ topics, exercises, submissions, campaigns, mixes, cou
   if (weakest.length) {
     const names = joinNames(weakest.map((m) => P_GUIDES[m.key].name));
     const lead = weakest[0];
-    const weakestSub = graded.reduce(
+    const scored = graded.filter((s) => Number.isFinite(Number(s.pScores?.[lead.key])));
+    const weakestSub = scored.reduce(
       (best, s) => (!best || Number(s.pScores[lead.key]) < Number(best.pScores[lead.key]) ? s : best),
       null
     );

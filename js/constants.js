@@ -59,6 +59,45 @@ export const P_GUIDES = {
 
 export const P_KEYS = ["product", "price", "place", "promotion"];
 
+export const EXTRA_QUESTION_GUIDES = {
+  journey: {
+    key: "journey",
+    name: "Hành trình khách hàng",
+    en: "Customer Journey",
+    icon: "🗺️",
+    prompts: [
+      "Khách hàng đi qua những giai đoạn và điểm chạm nào?",
+      "Cảm xúc của khách hàng thay đổi ra sao ở từng giai đoạn?",
+      "Hoạt động marketing nào hỗ trợ ở mỗi giai đoạn?"
+    ],
+    placeholder: "Mô tả hành trình khách hàng: giai đoạn, điểm chạm, cảm xúc và hoạt động marketing tương ứng…"
+  },
+  segment: {
+    key: "segment",
+    name: "Phân khúc thị trường",
+    en: "Segmentation",
+    icon: "🎯",
+    prompts: [
+      "Phân khúc mục tiêu gồm những khách hàng nào?",
+      "Họ có nhu cầu, nỗi đau và hành vi mua gì nổi bật?",
+      "Vì sao chiến dịch phù hợp với phân khúc này?"
+    ],
+    placeholder: "Mô tả phân khúc mục tiêu: nhân khẩu, nhu cầu, hành vi, kênh tiếp cận…"
+  },
+  brand: {
+    key: "brand",
+    name: "Thương hiệu",
+    en: "Brand",
+    icon: "🏷️",
+    prompts: [
+      "Thương hiệu muốn chiếm vị trí nào trong tâm trí khách hàng?",
+      "Thông điệp và hình ảnh thương hiệu được thể hiện ra sao?",
+      "Cảm nhận của khách hàng mục tiêu về thương hiệu là gì?"
+    ],
+    placeholder: "Mô tả định vị, thông điệp và cảm nhận của khách hàng về thương hiệu…"
+  }
+};
+
 export const STAGES = [
   { name: "Nhận biết", icon: "👀", color: "#6366f1", desc: "Khách hàng lần đầu biết đến thương hiệu" },
   { name: "Cân nhắc", icon: "🤔", color: "#0ea5e9", desc: "So sánh, tìm hiểu thông tin trước khi quyết định" },

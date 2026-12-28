@@ -356,7 +356,7 @@
             <span class="text-slate-400 font-bold">→</span>
             <div class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold text-emerald-800">Hoàn thành → Đang chạy<br><span class="font-mono text-[10px] text-emerald-700">Bản kế hoạch 4P</span></div>
             <span class="text-slate-400 font-bold">→</span>
-            <div class="px-3 py-2 rounded-xl bg-white border border-pink-200 font-semibold text-mcNavy">Nộp bài tập 4 nhánh<br><span class="font-mono text-[10px] text-slate-500">student-exercise (≥ 30 ký tự)</span></div>
+            <div class="px-3 py-2 rounded-xl bg-white border border-pink-200 font-semibold text-mcNavy">Trả lời câu hỏi &amp; nộp bài<br><span class="font-mono text-[10px] text-slate-500">student-exercise (≥ 30 ký tự/câu)</span></div>
             <span class="text-slate-400 font-bold">→</span>
             <div class="px-3 py-2 rounded-xl bg-mcNavy text-white font-semibold">Xem điểm &amp; phản hồi<br><span class="font-mono text-[10px] text-slate-300">từ giảng viên (SV2)</span></div>
           </div>
@@ -366,7 +366,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
           <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3 text-xs">
             <div class="font-bold text-rose-800">◆ Nhánh lỗi nhập liệu (Validation)</div>
-            <p class="text-rose-700 mt-1">Studio 4P: tối thiểu 20 ký tự mỗi nhánh. Bài tập: tối thiểu 30 ký tự mỗi nhánh. Journey: điểm chạm ≥ 2 ký tự, nhiệm vụ ≥ 5 ký tự → cảnh báo đỏ inline, chặn chuyển bước / nộp.</p>
+            <p class="text-rose-700 mt-1">Studio 4P: tối thiểu 20 ký tự mỗi nhánh. Bài tập: tối thiểu 30 ký tự mỗi câu. Journey: điểm chạm ≥ 2 ký tự, nhiệm vụ ≥ 5 ký tự → cảnh báo đỏ inline, chặn chuyển bước / nộp.</p>
           </div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs">
             <div class="font-bold text-slate-800">◆ Nhánh dữ liệu rỗng (Empty State)</div>
@@ -845,7 +845,7 @@
         file: 'student-exercise.html',
         video: 'SV1-08-student-exercise.mp4',
         m11: 'Thực hành phân tích & nộp bài',
-        note: `Danh sách 5 bài tập lọc theo trạng thái (Tất cả, Chưa làm, Đang chờ chấm, Đã chấm, Bị từ chối). Mỗi bài có 4 ô phân tích Sản phẩm → Giá → Phân phối → Truyền thông kèm câu hỏi gợi ý và bộ đếm ký tự (tối thiểu 30 ký tự mỗi nhánh). Nút “Nộp bài ✓” kiểm tra hợp lệ rồi mở hộp thoại xác nhận, sau đó bài chuyển sang “Đang chờ chấm”. Bài đã chấm hiển thị banner điểm (vd 8,5/10), điểm từng nhánh, nhận xét của giảng viên, bài làm đã nộp và đáp án tham khảo; bài bị từ chối có thể sửa và “Nộp lại bài ✓”.`
+        note: `Danh sách 5 bài tập lọc theo trạng thái (Tất cả, Chưa làm, Đang chờ chấm, Đã chấm, Bị từ chối). Đầu trang là breadcrumb ngữ cảnh “Dashboard › Bài tập › Bài #4” (Dashboard và Bài tập là liên kết quay về; mục cuối aria-current đổi theo bài đang mở, bài #4 là ví dụ). Tiêu đề “Bài tập phân tích chiến dịch”; dòng mô tả tự đổi theo bài đang mở (chọn trong danh sách hoặc vào thẳng ?id=4): “Đang mở bài ‘…’ — N câu hỏi…”, không còn câu chữ kiểu màn hình danh sách. Form làm bài sinh ra từ danh sách câu hỏi (questions) của từng đề — 5 bài mẫu đều là 4P nên có 4 ô Sản phẩm → Giá → Phân phối → Truyền thông, đề có câu hỏi về hành trình khách hàng / phân khúc / thương hiệu sẽ tự có ô tương ứng. Mỗi câu có câu hỏi gợi ý và bộ đếm ký tự (tối thiểu 30 ký tự mỗi câu). Nút “Nộp bài ✓” kiểm tra hợp lệ rồi mở hộp thoại xác nhận, sau đó bài chuyển sang “Đang chờ chấm”. Bài đã chấm hiển thị banner điểm (vd 8,5/10), điểm từng phần, nhận xét của giảng viên, bài làm đã nộp và đáp án tham khảo (4P lấy từ mô tả chiến dịch, hành trình lấy từ Customer Journey, phân khúc lấy từ Bản đồ phân khúc); bài bị từ chối có thể sửa và “Nộp lại bài ✓”.`
       }
     ];
 
@@ -1257,7 +1257,7 @@ https://drive.google.com/drive/folders/xxxxxxxxxxxxxxxx`;
       // Phân khúc khách hàng
       selectedSegmentId: 1,
 
-      // Bài tập thực hành — mặc định chọn bài 4 (Chưa làm) để minh hoạ form phân tích 4P
+      // Bài tập thực hành — mặc định chọn bài 4 (Chưa làm) để minh hoạ form làm bài (bài mẫu có 4 câu hỏi 4P)
       exFilter: 'all',
       exSelectedId: 4,
       exDraft: {},
@@ -1739,13 +1739,13 @@ https://drive.google.com/drive/folders/xxxxxxxxxxxxxxxx`;
       P_KEYS.forEach(k => {
         const len = String(ans[k] || '').trim().length;
         if (len < 30) {
-          errors[k] = `Nhánh ${P_GUIDES[k].name} cần tối thiểu 30 ký tự (hiện có ${len}). Hãy nêu thêm quyết định marketing và lý do.`;
+          errors[k] = `Phần ${P_GUIDES[k].name} cần tối thiểu 30 ký tự (hiện có ${len}). Hãy trả lời rõ ý và nêu lý do.`;
           short += 1;
         }
       });
       if (short) {
         state.exErrors = errors;
-        showToast(`Còn ${short} nhánh chưa đủ 30 ký tự.`);
+        showToast(`Còn ${short} phần chưa đủ 30 ký tự.`);
         renderActiveMockup();
         return;
       }
@@ -2451,14 +2451,14 @@ https://drive.google.com/drive/folders/xxxxxxxxxxxxxxxx`;
                   <textarea id="ex-ans-${ex.id}-${k}" rows="${isMobile ? 3 : 2}" oninput="exInput(${ex.id}, '${k}', this)" placeholder="${g.placeholder}" class="w-full px-2.5 py-1.5 rounded-lg border border-mcBorder bg-white text-[11px] text-mcNavy leading-relaxed">${attr(val)}</textarea>
                   ${errs[k] ? `<p class="text-[10px] text-rose-600 font-semibold">${errs[k]}</p>` : ''}
                   <div class="flex justify-between gap-2 text-[10px] text-slate-500">
-                    <span>Nêu rõ quyết định marketing và lý do phù hợp với phân khúc mục tiêu.</span>
+                    <span>Trả lời đúng trọng tâm câu hỏi, nêu rõ lý do và dẫn chứng từ chiến dịch.</span>
                     <span id="ex-count-${ex.id}-${k}" class="${len >= 30 ? 'text-emerald-600 font-bold' : ''}">${len} ký tự · tối thiểu 30</span>
                   </div>
                 </div>
               `;
             }).join('')}
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200">
-              <p class="text-[10px] text-slate-500 max-w-md">Mỗi nhánh cần tối thiểu 30 ký tự. Sau khi nộp, bài làm chuyển sang trạng thái Đang chờ chấm và bạn chưa thể sửa cho đến khi có kết quả.</p>
+              <p class="text-[10px] text-slate-500 max-w-md">Mỗi câu cần tối thiểu 30 ký tự. Sau khi nộp, bài làm chuyển sang trạng thái Đang chờ chấm và bạn chưa thể sửa cho đến khi có kết quả.</p>
               <button onclick="exSubmit(${ex.id})" class="px-3 py-1.5 rounded-lg bg-mcNavy text-white text-xs font-bold cursor-pointer">${st === 'rejected' ? 'Nộp lại bài ✓' : 'Nộp bài ✓'}</button>
             </div>
           </form>`;
@@ -2467,9 +2467,18 @@ https://drive.google.com/drive/folders/xxxxxxxxxxxxxxxx`;
           ${miniNav(isMobile, 'Sinh viên')}
           <div class="p-4 space-y-3.5">
             <div>
+              <nav aria-label="Đường dẫn điều hướng" class="mb-1.5">
+                <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] font-semibold text-slate-500">
+                  <li><a href="#" onclick="return false" class="text-slate-600 hover:text-mcNavy underline-offset-2 hover:underline">Dashboard</a></li>
+                  <li aria-hidden="true" class="text-slate-400">›</li>
+                  <li><a href="#" onclick="return false" class="text-slate-600 hover:text-mcNavy underline-offset-2 hover:underline">Bài tập</a></li>
+                  <li aria-hidden="true" class="text-slate-400">›</li>
+                  <li aria-current="page" class="font-extrabold text-mcNavy" title="${ex.title}">Bài #${ex.id}</li>
+                </ol>
+              </nav>
               <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mcTeal">Bài tập thực hành</span>
-              <h2 class="text-base font-extrabold text-mcNavy">Bài tập phân tích 4P</h2>
-              <p class="text-[11px] text-slate-500 max-w-xl">Chọn một bài tập, viết phân tích cho từng nhánh Sản phẩm → Giá → Phân phối → Truyền thông rồi nộp bài.</p>
+              <h2 class="text-base font-extrabold text-mcNavy">Bài tập phân tích chiến dịch</h2>
+              <p class="text-[11px] text-slate-500 max-w-xl">Đang mở bài “${ex.title}” — 4 câu hỏi. Trả lời từng câu hỏi theo yêu cầu của đề rồi nộp bài; khi giảng viên chấm xong, bạn sẽ thấy điểm từng phần, nhận xét và đáp án tham khảo từ case study. (5 bài mẫu đều có 4 câu hỏi 4P.)</p>
             </div>
             <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-12'} gap-3 items-start">
               <aside class="${isMobile ? '' : 'col-span-4'} bg-white border border-mcBorder rounded-xl p-3 space-y-2">
@@ -2514,11 +2523,11 @@ https://drive.google.com/drive/folders/xxxxxxxxxxxxxxxx`;
                     <div class="text-2xl font-extrabold">${fmt(ex.score)}<small class="text-xs font-semibold">/10</small></div>
                     <div>
                       <div class="text-xs font-extrabold">Bài làm đã được chấm · ${ex.gradedAt}</div>
-                      <p class="text-[10px] text-slate-100/90">Nộp lúc ${ex.submittedAt}. Xem điểm từng nhánh và nhận xét của giảng viên bên dưới.</p>
+                      <p class="text-[10px] text-slate-100/90">Nộp lúc ${ex.submittedAt}. Xem điểm từng phần và nhận xét của giảng viên bên dưới.</p>
                     </div>
                   </div>
                   <div class="rounded-xl border border-mcBorder p-3 space-y-2">
-                    <div class="text-xs font-extrabold text-mcNavy">Điểm từng nhánh 4P</div>
+                    <div class="text-xs font-extrabold text-mcNavy">Điểm từng phần</div>
                     ${P_KEYS.map(k => {
                       const g = P_GUIDES[k];
                       const val = ex.pScores[k];
@@ -2535,7 +2544,7 @@ https://drive.google.com/drive/folders/xxxxxxxxxxxxxxxx`;
                   ${answerViews}
                   <details class="rounded-lg border border-slate-200 p-2 text-[11px] text-slate-600">
                     <summary class="font-bold text-mcNavy cursor-pointer">📖 Đáp án tham khảo từ case study ${camp.name}</summary>
-                    <p class="italic mt-1">Đây là mô tả 4P gốc của case study, dùng để đối chiếu với bài làm — không phải đáp án duy nhất.</p>
+                    <p class="italic mt-1">Đây là dữ liệu gốc của case study (4P, hành trình khách hàng, phân khúc), dùng để đối chiếu với bài làm — không phải đáp án duy nhất.</p>
                     <div class="mt-1.5 space-y-1 leading-relaxed">${P_KEYS.map(k => `<p><b>${P_GUIDES[k].name}:</b> ${caseMix[k]}</p>`).join('')}</div>
                   </details>
                 ` : ''}

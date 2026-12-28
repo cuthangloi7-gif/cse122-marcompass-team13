@@ -258,6 +258,10 @@
 :root[data-mc-theme="dark"] .mc-p-price { --mc-p-bg: #0f2a22; --mc-p-border: #1f5a49; --mc-p-fg: #34d399; }
 :root[data-mc-theme="dark"] .mc-p-place { --mc-p-bg: #2a2210; --mc-p-border: #6b5518; --mc-p-fg: #fcd34d; }
 :root[data-mc-theme="dark"] .mc-p-promotion { --mc-p-bg: #2a1219; --mc-p-border: #6b1d33; --mc-p-fg: #fda4af; }
+:root[data-mc-theme="dark"] .mc-p-journey { --mc-p-bg: #0c2a3d; --mc-p-border: #155e75; --mc-p-fg: #7dd3fc; }
+:root[data-mc-theme="dark"] .mc-p-segment { --mc-p-bg: #2a1a44; --mc-p-border: #5b21b6; --mc-p-fg: #c4b5fd; }
+:root[data-mc-theme="dark"] .mc-p-brand { --mc-p-bg: #0f2e2b; --mc-p-border: #115e59; --mc-p-fg: #5eead4; }
+:root[data-mc-theme="dark"] .mc-p-generic { --mc-p-bg: #1e293b; --mc-p-border: #334155; --mc-p-fg: #cbd5e1; }
 
 /* ---------- Base ---------- */
 body {
@@ -1362,6 +1366,68 @@ a:hover {
   color: var(--mc-primary);
 }
 
+/* ---------- Breadcrumb (điều hướng ngữ cảnh) ---------- */
+.mc-breadcrumb {
+  margin-bottom: 0.95rem;
+}
+
+.mc-breadcrumb ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.3rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--mc-muted);
+}
+
+.mc-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.mc-breadcrumb li[hidden] {
+  display: none;
+}
+
+.mc-breadcrumb li + li::before {
+  content: "›";
+  color: var(--mc-muted);
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.mc-breadcrumb a {
+  color: var(--mc-ink-soft);
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 0.1rem 0.3rem;
+  margin: -0.1rem -0.05rem;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.mc-breadcrumb a:hover {
+  color: var(--mc-primary-strong);
+  background-color: var(--mc-primary-soft);
+  text-decoration: underline;
+}
+
+.mc-breadcrumb li[aria-current="page"] a {
+  color: var(--mc-ink);
+  font-weight: 800;
+}
+
+.mc-breadcrumb li[aria-current="page"] span {
+  color: var(--mc-ink);
+  font-weight: 800;
+  padding: 0.1rem 0.15rem;
+}
+
 /* ---------- Trang con: page head & khối chung ---------- */
 .mc-page-head {
   background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 55%, #fff1f2 100%);
@@ -1642,6 +1708,10 @@ a:hover {
 .mc-p-price { --mc-p-fg: #047857; --mc-p-bg: #ecfdf5; --mc-p-border: #d1fae5; }
 .mc-p-place { --mc-p-fg: #b45309; --mc-p-bg: #fffbeb; --mc-p-border: #fef3c7; }
 .mc-p-promotion { --mc-p-fg: #be123c; --mc-p-bg: #fff1f2; --mc-p-border: #ffe4e6; }
+.mc-p-journey { --mc-p-fg: #0369a1; --mc-p-bg: #e0f2fe; --mc-p-border: #bae6fd; }
+.mc-p-segment { --mc-p-fg: #7c3aed; --mc-p-bg: #f3e8ff; --mc-p-border: #e9d5ff; }
+.mc-p-brand { --mc-p-fg: #0f766e; --mc-p-bg: #ccfbf1; --mc-p-border: #99f6e4; }
+.mc-p-generic { --mc-p-fg: #475569; --mc-p-bg: #f1f5f9; --mc-p-border: #e2e8f0; }
 
 .mc-p-list {
   list-style: none;
